@@ -1,7 +1,7 @@
 ---
 name: output-eval
 description: "Grade an AI-produced result (answer, code, RAG reply, agent run, copy, UI) before it is handed back or merged: route to the one area that matters, load only that rubric file, return a pass/fail verdict with evidence."
-license: MIT (rubrics in references/ from https://github.com/langchain-ai/openevals, see LICENSE-openevals, except INSTRUCTION_FOLLOWING; routing and judge rules written for Cortexa)
+license: MIT (rubrics in references/ from https://github.com/langchain-ai/openevals, see LICENSE-openevals, except INSTRUCTION_FOLLOWING; routing and judge rules written for Swarmestra)
 ---
 
 TRIGGER: "check/grade/evaluate this AI output", reviewing work another agent produced, gate before done/merge, comparing two outputs.

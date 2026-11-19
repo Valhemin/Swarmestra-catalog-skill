@@ -1,4 +1,4 @@
-<!-- Written for Cortexa (not from openevals). Fill {placeholders}. TRUE = PASS. -->
+<!-- Written for Swarmestra (not from openevals). Fill {placeholders}. TRUE = PASS. -->
 
 You are an expert evaluator. Your task is to judge whether the output follows every explicit instruction in the request.
 

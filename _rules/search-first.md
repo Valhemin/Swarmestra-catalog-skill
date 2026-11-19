@@ -11,7 +11,7 @@ Never open a file to find something. Search first, read only what matches.
 
 ## Tool ladder
 
-1. **rg** — text/regex search (always available in Cortexa agents via PATH)
+1. **rg** — text/regex search (always available in Swarmestra agents via PATH)
 2. **ast-grep / sg** — structural code search (optional; check `command -v sg` first)
 3. **Read** — only after search narrows it to specific lines
 

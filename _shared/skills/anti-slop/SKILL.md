@@ -1,7 +1,7 @@
 ---
 name: anti-slop
 description: "building, redesigning or reviewing a web page or UI so it looks designed, not generated: a hard floor of tells to avoid, plus a checker script to run before handing back"
-license: MIT (rules adapted from https://github.com/Nutlope/hallmark, MIT; checker script written for Cortexa)
+license: MIT (rules adapted from https://github.com/Nutlope/hallmark, MIT; checker script written for Swarmestra)
 ---
 
 TRIGGER: new page, landing page, redesign, or any UI where the result will be judged by how it looks
