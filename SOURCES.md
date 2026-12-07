@@ -49,7 +49,7 @@ Pattern scan for curl|sh, "ignore previous instructions", exfiltration: only ben
 Design additions scan: grep for curl|sh, 'ignore previous instructions', base64 -d over all design clones and user files: no hits. New roles (domain: design): product-designer, design-reviewer, design-system-engineer, ux-researcher, interaction-designer, ux-writer, motion-designer. Existing roles untouched.
 
 First-party Swarmestra senior-engineering additions (MIT):
-- Roles: `ai-engineer`, `data-engineer`, `mobile-developer`, `legal-counsel`.
-- Shared skills (`_shared/skills/`): `context-engineering`, `spec-driven-dev`, `systematic-debugging`, `ai-code-review`.
-- Rules (`_rules/`): `context-hygiene`, `agent-security`.
+- Roles: `ai-engineer`, `data-engineer`, `mobile-developer`, `legal-counsel`, `release-manager`, `data-analyst`, `automation-engineer`, `ecommerce-specialist`, `hr-recruiter`, `customer-success`, `operations-manager`, `localization-specialist`.
+- Shared skills (`_shared/skills/`): `context-engineering`, `spec-driven-dev`, `systematic-debugging`, `ai-code-review`, `production-readiness`.
+- Rules (`_rules/`): `context-hygiene`, `agent-security`, `production-readiness`.
 - Remote marketplace feed: `marketplace.json` (curated trending skill packs synced with Swarmestra app).

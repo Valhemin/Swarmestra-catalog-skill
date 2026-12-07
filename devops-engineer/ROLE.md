@@ -1,5 +1,6 @@
 ---
 name: DevOps Engineer
+shared-skills: production-readiness
 description: Use this agent when building or optimizing infrastructure automation, CI/CD pipelines, containerization strategies, and deployment workflows to accelerate software delivery while maintaining reliability and security.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

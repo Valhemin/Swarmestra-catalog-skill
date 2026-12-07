@@ -34,7 +34,8 @@
     "context-engineering",
     "spec-driven-dev",
     "output-eval",
-    "ai-code-review"
+    "ai-code-review",
+    "production-readiness"
    ]
   },
   {
@@ -69,7 +70,19 @@
     "writing-plans",
     "context-engineering",
     "spec-driven-dev",
-    "ai-code-review"
+    "ai-code-review",
+    "production-readiness"
+   ]
+  },
+  {
+   "id": "automation-engineer",
+   "name": "Automation Engineer",
+   "domain": "tech",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "spec-driven-dev",
+    "systematic-debugging",
+    "production-readiness"
    ]
   },
   {
@@ -81,7 +94,8 @@
     "xerj",
     "xerj-hub",
     "context-engineering",
-    "spec-driven-dev"
+    "spec-driven-dev",
+    "production-readiness"
    ]
   },
   {
@@ -90,7 +104,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "spec-driven-dev"
+    "spec-driven-dev",
+    "production-readiness"
    ]
   },
   {
@@ -167,6 +182,25 @@
    ]
   },
   {
+   "id": "customer-success",
+   "name": "Customer Success Manager",
+   "domain": "business",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "output-eval"
+   ]
+  },
+  {
+   "id": "data-analyst",
+   "name": "Data Analyst",
+   "domain": "product",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "output-eval",
+    "context-engineering"
+   ]
+  },
+  {
    "id": "data-engineer",
    "name": "Data Engineer",
    "domain": "tech",
@@ -174,7 +208,8 @@
    "skills": [
     "context-engineering",
     "spec-driven-dev",
-    "systematic-debugging"
+    "systematic-debugging",
+    "production-readiness"
    ]
   },
   {
@@ -229,7 +264,9 @@
    "name": "DevOps Engineer",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "production-readiness"
+   ]
   },
   {
    "id": "dx-engineer",
@@ -237,6 +274,16 @@
    "domain": "tech",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": []
+  },
+  {
+   "id": "ecommerce-specialist",
+   "name": "E-commerce Specialist",
+   "domain": "marketing",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "copywriting",
+    "output-eval"
+   ]
   },
   {
    "id": "email-marketer",
@@ -285,7 +332,8 @@
     "xerj-hub",
     "prototype",
     "context-engineering",
-    "spec-driven-dev"
+    "spec-driven-dev",
+    "production-readiness"
    ]
   },
   {
@@ -298,6 +346,15 @@
     "marketing-ideas",
     "marketing-loops",
     "referrals"
+   ]
+  },
+  {
+   "id": "hr-recruiter",
+   "name": "HR & Recruiter",
+   "domain": "business",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "output-eval"
    ]
   },
   {
@@ -349,6 +406,16 @@
    ]
   },
   {
+   "id": "localization-specialist",
+   "name": "Localization Specialist",
+   "domain": "product",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "output-eval",
+    "anti-slop"
+   ]
+  },
+  {
    "id": "marketing-analyst",
    "name": "Marketing Analyst",
    "domain": "marketing",
@@ -369,7 +436,8 @@
     "context-engineering",
     "spec-driven-dev",
     "systematic-debugging",
-    "frontend-design"
+    "frontend-design",
+    "production-readiness"
    ]
   },
   {
@@ -379,6 +447,16 @@
    "source": "https://github.com/jakubkrehel/skills @ 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63",
    "skills": [
     "better-ui"
+   ]
+  },
+  {
+   "id": "operations-manager",
+   "name": "Operations Manager",
+   "domain": "business",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "spec-driven-dev",
+    "output-eval"
    ]
   },
   {
@@ -477,6 +555,17 @@
    ]
   },
   {
+   "id": "release-manager",
+   "name": "Release Manager",
+   "domain": "tech",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "production-readiness",
+    "spec-driven-dev",
+    "output-eval"
+   ]
+  },
+  {
    "id": "research-synthesist",
    "name": "Research Synthesist",
    "domain": "product",
@@ -510,7 +599,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "security-audit",
-    "ai-code-review"
+    "ai-code-review",
+    "production-readiness"
    ]
   },
   {
@@ -609,7 +699,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "systematic-debugging"
+    "systematic-debugging",
+    "production-readiness"
    ]
   },
   {
@@ -730,6 +821,13 @@
   {
    "id": "minimal-diff",
    "name": "Minimal diff",
+   "category": "Quality",
+   "default": "on",
+   "source": ""
+  },
+  {
+   "id": "production-readiness",
+   "name": "Production readiness",
    "category": "Quality",
    "default": "on",
    "source": ""
@@ -882,6 +980,7 @@
   "copywriting",
   "frontend-design",
   "output-eval",
+  "production-readiness",
   "prototype",
   "schema",
   "security-audit",

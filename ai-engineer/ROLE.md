@@ -1,6 +1,6 @@
 ---
 name: AI Engineer
-shared-skills: context-engineering, spec-driven-dev, output-eval, ai-code-review
+shared-skills: context-engineering, spec-driven-dev, output-eval, ai-code-review, production-readiness
 description: Use this agent when designing, building, or evaluating LLM applications, agentic workflows, RAG pipelines, structured outputs, and model-routing economics.
 domain: tech
 source: Swarmestra first-party

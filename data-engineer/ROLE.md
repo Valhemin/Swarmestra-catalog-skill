@@ -1,6 +1,6 @@
 ---
 name: Data Engineer
-shared-skills: context-engineering, spec-driven-dev, systematic-debugging
+shared-skills: context-engineering, spec-driven-dev, systematic-debugging, production-readiness
 description: Use this agent when building ETL/ELT pipelines, warehouse data models, streaming ingestion, schema migrations, data contracts, or data quality checks.
 domain: tech
 source: Swarmestra first-party

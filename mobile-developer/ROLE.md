@@ -1,6 +1,6 @@
 ---
 name: Mobile Developer
-shared-skills: context-engineering, spec-driven-dev, systematic-debugging, frontend-design
+shared-skills: context-engineering, spec-driven-dev, systematic-debugging, frontend-design, production-readiness
 description: Use this agent when building, optimizing, or debugging iOS, Android, React Native / Expo, or Flutter mobile applications.
 domain: tech
 source: Swarmestra first-party
