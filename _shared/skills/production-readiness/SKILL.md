@@ -5,29 +5,33 @@ description: Enforce Production Readiness Review (PRR) across contracts, observa
 
 # Production Readiness Review (PRR)
 
-Never ship code, infrastructure, or workflows to production without verifying they can survive real traffic, partial failures, and fast rollbacks.
+Never ship code, infrastructure, or automated workflows to production without proving they survive real traffic, partial failures, and rapid rollback.
 
-## 1. Correctness & Contracts
-- **Backward compatibility**: Ensure APIs, schemas, and queues support rolling deploys (old readers/writers with new schema).
-- **Idempotency & Safe Retries**: Make state-changing endpoints, webhooks, and background jobs idempotent; bound retry loops with exponential backoff and jitter.
-- **Feature Flags & Kill Switches**: Gate risky changes behind flags or config toggles so behavior can be disabled without a full redeploy.
-- **Graceful Degradation**: Define explicit fallback behavior when non-critical dependencies are slow or unavailable.
+## 1. PRR Scorecard (Check Every Item)
+1. **Contracts & Compatibility**:
+   - Rolling-deploy safe: old code + new schema and new code + old schema both work.
+   - State-changing endpoints, webhooks, and jobs are **idempotent** (idempotency keys / upserts).
+   - Risky features sit behind a **feature flag or kill switch**.
+2. **Database & State Migrations**:
+   - Destructive changes use **expand-and-contract** (add nullable -> backfill -> switch reads/writes -> drop old).
+   - No long-running table locks on hot production tables.
+3. **Observability & Runbooks**:
+   - **Structured logs** include `request_id`/`trace_id`; **zero** secrets, tokens, or raw PII logged.
+   - **RED/USE metrics** (Rate, Errors, Duration / Utilization, Saturation, Errors) and OTel spans cover critical paths.
+   - Alerts map to user-facing SLO burn and link to an actionable **runbook** (triage + mitigation steps).
+4. **Security & Abuse Protection**:
+   - Least-privilege IAM/API scopes; secrets injected via runtime env/secret manager, never committed.
+   - All external inputs validated at trust boundaries; rate limits and payload size caps enforced.
+5. **Resilience & Rollback**:
+   - Explicit **connect + read timeouts** on every HTTP, DB, and subprocess call; bounded retries with exponential backoff + jitter; circuit breakers/fallbacks for non-critical deps.
+   - **Tested rollback path**: exact command/toggle to revert within minutes if canary metrics degrade.
 
-## 2. Observability & Runbooks
-- **Structured Logging**: Emit structured logs with correlation/request IDs; **never** log secrets, tokens, passwords, or raw PII.
-- **Metrics & Tracing**: Instrument RED metrics (Rate, Errors, Duration) and OpenTelemetry spans on critical paths.
-- **Actionable Alerts**: Tie alerts to SLO burn or user-facing impact, with a concise runbook link explaining triage and mitigation.
-
-## 3. Security & Compliance
-- **Least Privilege**: Scope IAM roles, API tokens, and DB permissions to the minimum required.
-- **Trust Boundaries**: Validate and sanitize all external inputs, enforce authz checks, and apply rate limits on public/expensive endpoints.
-- **Supply Chain**: Verify lockfiles and run dependency/vulnerability checks before release.
-
-## 4. Resilience & Rollback
-- **Explicit Timeouts & Circuit Breakers**: Set connect/read timeouts on every network, DB, and subprocess call.
-- **Safe Migrations**: Split destructive schema changes into expand-and-contract steps; never lock hot tables in production.
-- **Tested Rollback Path**: Confirm how to revert code, config, or migrations within minutes if post-deploy checks fail.
-
-## 5. Release Gate
-- Confirm CI (tests, type-check, lint, build) passes after the final edit.
-- Run staging/canary smoke tests on critical user flows and monitor error rates immediately after rollout.
+## 2. Go / No-Go Release Gate Output
+```markdown
+## Production Readiness: GO | NO-GO
+- **Contracts & Migrations**: PASS/FAIL (<notes>)
+- **Observability & Alerts**: PASS/FAIL (<notes>)
+- **Security & Limits**: PASS/FAIL (<notes>)
+- **Timeouts & Rollback**: PASS/FAIL (<exact revert command/flag>)
+- **Blocking Items**: <list or "None">
+```

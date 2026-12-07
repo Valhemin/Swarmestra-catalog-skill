@@ -5,22 +5,30 @@ description: Repro-first, hypothesis-driven root-cause analysis with regression 
 
 # Systematic Debugging
 
-Fix root causes, not symptoms. Never guess-and-patch blindly.
+Fix root causes, never symptoms. Guessing and stacking speculative patches wastes turns and introduces secondary regressions.
 
-## 1. Reproduce & Isolate
-- Establish a deterministic, minimal reproduction command or test case before touching production code.
-- Capture the exact failure signal: stack trace, exit code, structured logs, or OpenTelemetry/trace span.
-- Narrow the search space using binary search (`git bisect`, toggling flags, or isolating module boundaries).
+## 1. Six-Step Debugging Protocol
+1. **Reproduce deterministically**: Create the smallest command, test, or request that triggers the failure reliably. If it is flaky, capture seeds, timing, concurrency count, or environment variables.
+2. **Isolate & Bisect**: Narrow the failure space using `git bisect`, binary-search commenting/toggling, or isolating module boundaries until the failing layer is proven.
+3. **Form a falsifiable hypothesis**: State explicitly: *"X fails because Y receives Z under condition W."*
+4. **Verify with evidence**: Inspect exact state, stack traces, structured logs, or OTel spans. If evidence refutes the hypothesis, **stop**, discard it, and form a new one.
+5. **Regression test first**: Write a minimal failing test capturing the exact bug and confirm it **fails** for the expected reason before editing production code.
+6. **Minimal fix + Blast-radius check**: Apply the smallest targeted fix, confirm the regression test and full relevant suite pass, and audit sibling code paths for the same defect class.
 
-## 2. Hypothesis-Driven Investigation
-- Form a specific, falsifiable hypothesis: *"X fails because Y receives Z under condition W."*
-- Inspect the relevant state and data flow to confirm or refute the hypothesis. If refuted, stop and form a new one—do not stack speculative fixes.
+## 2. Observability & Log Triage Checklist
+- **Timeline**: What changed right before the failure (deploy, config, dependency bump, data volume)?
+- **Boundary**: Is the fault in client input, serialization, business logic, DB query/lock, or downstream timeout?
+- **Correlation**: Trace a single failing `request_id` / `trace_id` across logs and spans rather than reading aggregate averages.
 
-## 3. Regression Test First
-- Write a minimal failing test (unit, integration, or reproduction script) that captures the exact bug and verify it **fails** for the expected reason.
-- Apply the smallest targeted fix to the root cause.
-- Verify the regression test and the surrounding test suite **pass**.
+## 3. Concurrency & Flaky-Test Tactics
+- Look for shared mutable state, unawaited promises, race conditions on temp files/ports, wall-clock `sleep` assumptions, and non-idempotent retries.
+- Reproduce flakiness with repeated runs (e.g., `--repeat-each=20` or a tight loop) before and after the fix.
 
-## 4. Blast Radius & Prevention
-- Check all callers, sibling code paths, and edge cases (nulls, concurrency, retries, error paths) for the same defect class.
-- Confirm no unrelated behavior regressed, and leave a concise note or invariant check so the bug cannot silently recur.
+## 4. Structured RCA Report Template
+```markdown
+- **Symptom**: <exact error/behavior observed>
+- **Reproduction**: <exact command or test>
+- **Root Cause**: <file:line and mechanism>
+- **Fix**: <minimal change applied + regression test added>
+- **Blast Radius & Prevention**: <sibling paths checked; invariant/guard added>
+```
