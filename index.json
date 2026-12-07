@@ -40,7 +40,9 @@
    "name": "API Designer",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "spec-driven-dev"
+   ]
   },
   {
    "id": "architect-reviewer",
@@ -52,7 +54,10 @@
     "codebase-design",
     "domain-modeling",
     "improve-codebase-architecture",
-    "writing-plans"
+    "writing-plans",
+    "context-engineering",
+    "spec-driven-dev",
+    "ai-code-review"
    ]
   },
   {
@@ -62,7 +67,9 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "xerj",
-    "xerj-hub"
+    "xerj-hub",
+    "context-engineering",
+    "spec-driven-dev"
    ]
   },
   {
@@ -70,7 +77,9 @@
    "name": "Cloud Architect",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "spec-driven-dev"
+   ]
   },
   {
    "id": "code-reviewer",
@@ -82,7 +91,8 @@
     "requesting-code-review",
     "xerj",
     "xerj-hub",
-    "output-eval"
+    "output-eval",
+    "ai-code-review"
    ]
   },
   {
@@ -159,7 +169,8 @@
    "skills": [
     "systematic-debugging",
     "xerj",
-    "xerj-hub"
+    "xerj-hub",
+    "systematic-debugging"
    ]
   },
   {
@@ -236,7 +247,9 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "frontend-design",
-    "prototype"
+    "prototype",
+    "context-engineering",
+    "spec-driven-dev"
    ]
   },
   {
@@ -247,7 +260,9 @@
    "skills": [
     "xerj",
     "xerj-hub",
-    "prototype"
+    "prototype",
+    "context-engineering",
+    "spec-driven-dev"
    ]
   },
   {
@@ -267,7 +282,9 @@
    "name": "Incident Responder",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "systematic-debugging"
+   ]
   },
   {
    "id": "interaction-designer",
@@ -334,7 +351,9 @@
    "name": "Performance Engineer",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "systematic-debugging"
+   ]
   },
   {
    "id": "product-designer",
@@ -359,7 +378,9 @@
    "name": "Product Manager",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [
+    "spec-driven-dev"
+   ]
   },
   {
    "id": "product-marketer",
@@ -397,7 +418,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "verification-before-completion",
-    "output-eval"
+    "output-eval",
+    "systematic-debugging"
    ]
   },
   {
@@ -405,7 +427,10 @@
    "name": "Refactoring Specialist",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "context-engineering",
+    "ai-code-review"
+   ]
   },
   {
    "id": "research-synthesist",
@@ -413,7 +438,8 @@
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
-    "output-eval"
+    "output-eval",
+    "context-engineering"
    ]
   },
   {
@@ -429,7 +455,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "security-audit"
+    "security-audit",
+    "ai-code-review"
    ]
   },
   {
@@ -438,7 +465,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "security-audit"
+    "security-audit",
+    "ai-code-review"
    ]
   },
   {
@@ -536,7 +564,9 @@
    "name": "SRE Engineer",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "systematic-debugging"
+   ]
   },
   {
    "id": "support-responder",
@@ -561,7 +591,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "test-driven-development",
-    "output-eval"
+    "output-eval",
+    "systematic-debugging"
    ]
   },
   {
@@ -625,9 +656,23 @@
    "source": ""
   },
   {
+   "id": "agent-security",
+   "name": "Agent security",
+   "category": "Security",
+   "default": "on",
+   "source": ""
+  },
+  {
    "id": "ask-before-destructive",
    "name": "Ask before destructive",
    "category": "Safety",
+   "default": "on",
+   "source": ""
+  },
+  {
+   "id": "context-hygiene",
+   "name": "Context hygiene",
+   "category": "Token saving",
    "default": "on",
    "source": ""
   },
@@ -787,13 +832,17 @@
   }
  ],
  "shared": [
+  "ai-code-review",
   "anti-slop",
+  "context-engineering",
   "copywriting",
   "frontend-design",
   "output-eval",
   "prototype",
   "schema",
   "security-audit",
+  "spec-driven-dev",
+  "systematic-debugging",
   "xerj",
   "xerj-hub"
  ]

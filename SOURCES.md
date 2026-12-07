@@ -47,3 +47,8 @@ Notes: roles with `source: coreyhaines31/marketingskills` and no upstream prompt
 Pattern scan for curl|sh, "ignore previous instructions", exfiltration: only benign defensive mentions (pen-test checklist, incident response, guardrail text). None skipped.
 
 Design additions scan: grep for curl|sh, 'ignore previous instructions', base64 -d over all design clones and user files: no hits. New roles (domain: design): product-designer, design-reviewer, design-system-engineer, ux-researcher, interaction-designer, ux-writer, motion-designer. Existing roles untouched.
+
+First-party Swarmestra senior-engineering additions (MIT):
+- Shared skills (`_shared/skills/`): `context-engineering`, `spec-driven-dev`, `systematic-debugging`, `ai-code-review`.
+- Rules (`_rules/`): `context-hygiene`, `agent-security`.
+- Remote marketplace feed: `marketplace.json` (curated trending skill packs synced with Swarmestra app).

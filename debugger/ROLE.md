@@ -1,6 +1,6 @@
 ---
 name: Debugger
-shared-skills: xerj, xerj-hub
+shared-skills: xerj, xerj-hub, systematic-debugging
 description: Use this agent when you need to diagnose and fix bugs, identify root causes of failures, or analyze error logs and stack traces to resolve issues.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

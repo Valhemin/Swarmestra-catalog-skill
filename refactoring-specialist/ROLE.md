@@ -1,5 +1,6 @@
 ---
 name: Refactoring Specialist
+shared-skills: context-engineering, ai-code-review
 description: Use when you need to transform poorly structured, complex, or duplicated code into clean, maintainable systems while preserving all existing behavior.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

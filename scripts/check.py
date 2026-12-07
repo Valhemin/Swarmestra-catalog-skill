@@ -27,5 +27,22 @@ for ref in set(re.findall(r'\b(quality|rag|safety|agent)/([A-Z_]+)\b', open(f'{o
     if not os.path.isfile(f'{oe}/references/{ref[0]}/{ref[1]}.md'): err.append(f'{oe}: route names missing rubric {"/".join(ref)}')
 for f in os.listdir('_rules'):
     if fm(os.path.join('_rules', f)).get('default', 'off') not in ('on', 'off'): err.append(f'_rules/{f}: default must be on|off')
+if os.path.isfile('marketplace.json'):
+    try:
+        mp = json.load(open('marketplace.json', encoding='utf-8'))
+        packs = mp.get('packs') if isinstance(mp, dict) else None
+        if not isinstance(packs, list): err.append('marketplace.json: packs must be a list')
+        else:
+            seen_repos = set()
+            for i, p in enumerate(packs):
+                if not isinstance(p, dict): err.append(f'marketplace.json[{i}]: must be an object'); continue
+                repo, name, when = str(p.get('repo', '')).strip(), str(p.get('name', '')).strip(), str(p.get('when', '')).strip()
+                if not re.match(r'^[\w.-]{1,39}/[\w.-]{1,100}$', repo) or '..' in repo: err.append(f'marketplace.json[{i}]: invalid repo {repo!r}')
+                elif repo in seen_repos: err.append(f'marketplace.json[{i}]: duplicate repo {repo!r}')
+                seen_repos.add(repo)
+                if not re.match(r'^[a-z0-9][a-z0-9._-]{0,60}$', name, re.I): err.append(f'marketplace.json[{i}]: invalid name {name!r}')
+                if not when: err.append(f'marketplace.json[{i}]: missing when')
+    except Exception as e:
+        err.append(f'marketplace.json: {e}')
 print('\n'.join(err) or f'catalog ok: {len(roles)} roles, {len(shared)} shared skills, {len(os.listdir("_rules"))} rules')
 sys.exit(1 if err else 0)

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "packs": [
+    {
+      "name": "awesome-agent-skills",
+      "cat": "Code workflow",
+      "repo": "VoltAgent/awesome-agent-skills",
+      "when": "curated collection of 1,000+ production-ready agent skills across stacks and frameworks",
+      "summary": "VoltAgent curated collection of 1,000+ production-ready agent skills across stacks.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "gstack",
+      "cat": "Code workflow",
+      "repo": "garrytan/gstack",
+      "when": "structured virtual engineering team workflow: plan, engineering review, design, QA, browser automation and shipping",
+      "summary": "Garry Tan toolkit turning coding agents into a full engineering team: Plan, Engineering Review, Design, QA and Ship.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "ponytail",
+      "cat": "Code workflow",
+      "repo": "DietrichGebert/ponytail",
+      "when": "preventing over-engineering with a YAGNI decision ladder before writing code",
+      "summary": "YAGNI decision ladder helping agents avoid over-engineering and unnecessary dependencies.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "caveman",
+      "cat": "Code workflow",
+      "repo": "JuliusBrussee/caveman",
+      "when": "cutting output token usage by ~65% with ultra-concise replies while keeping code exact",
+      "summary": "Cut ~65% output tokens by forcing ultra-concise replies without filler while keeping code quality intact.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "impeccable",
+      "cat": "Design",
+      "repo": "pbakaus/impeccable",
+      "when": "Paul Bakaus anti-slop design & polish skill (/critique, /polish, /animate, /typeset) for layout rhythm, typography and UX craft",
+      "summary": "Paul Bakaus anti-slop design skill (/critique, /polish, /animate, /typeset): audit layout rhythm, typography, contrast and UX craft.",
+      "offsite": "downloads third-party skill pack from GitHub",
+      "trending": true
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "cat": "Design",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "when": "curated UI styles, industry color palettes, font pairings, chart guidelines, UX/accessibility rules and anti-slop frontend design",
+      "summary": "Deep UI/UX design knowledge base: dozens of styles, industry palettes, font pairings, charts, UX/a11y rules and anti-slop for React/Next/Vue/Tailwind.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "web-quality",
+      "cat": "Testing & QA",
+      "repo": "addyosmani/web-quality-skills",
+      "when": "auditing web performance, Core Web Vitals, accessibility and best practices",
+      "summary": "Addy Osmani Lighthouse-style web quality skills: performance, Core Web Vitals, accessibility, basic SEO.",
+      "offsite": "downloads third-party code from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "supabase-skills",
+      "cat": "Cloud & backend",
+      "repo": "supabase/agent-skills",
+      "when": "Postgres schema, queries, RLS and performance on Supabase",
+      "summary": "Official Supabase skills: Postgres best practices, schema, indexes, RLS, query optimization.",
+      "offsite": "downloads third-party code from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "cloudflare-skills",
+      "cat": "Cloud & backend",
+      "repo": "cloudflare/skills",
+      "when": "building or deploying on Cloudflare Workers, Pages, D1, R2, KV, Durable Objects or AI",
+      "summary": "Official Cloudflare skills: build and deploy Workers, Pages, D1/R2/KV, Durable Objects, AI agents.",
+      "offsite": "downloads third-party code from GitHub (Apache-2.0); deploy needs a Cloudflare account",
+      "trending": true
+    },
+    {
+      "name": "vercel-skills",
+      "cat": "Cloud & backend",
+      "repo": "vercel-labs/skills",
+      "when": "Vercel CLI, deployment workflows and skills.sh ecosystem utilities",
+      "summary": "Official Vercel Labs skills & skills.sh CLI workflow utilities for frontend deployments.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "marketingskills",
+      "cat": "Marketing & SEO",
+      "repo": "coreyhaines31/marketingskills",
+      "when": "CRO, copywriting, SEO, analytics and growth engineering workflows (40+ skills)",
+      "summary": "40+ marketing and growth skills: conversion rate optimization (CRO), copywriting, SEO and analytics.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "hindsight",
+      "cat": "Memory & context",
+      "repo": "vectorize-io/hindsight",
+      "when": "long-term agent memory (retain, recall, reflect) that learns across sessions",
+      "summary": "Long-term agent memory system (retain / recall / reflect) that learns from experience and reasons over time.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    }
+  ]
+}
