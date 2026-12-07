@@ -26,6 +26,18 @@
    ]
   },
   {
+   "id": "ai-engineer",
+   "name": "AI Engineer",
+   "domain": "tech",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "context-engineering",
+    "spec-driven-dev",
+    "output-eval",
+    "ai-code-review"
+   ]
+  },
+  {
    "id": "ai-search-optimizer",
    "name": "AI Search Optimizer",
    "domain": "seo",
@@ -152,6 +164,17 @@
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "customer-research"
+   ]
+  },
+  {
+   "id": "data-engineer",
+   "name": "Data Engineer",
+   "domain": "tech",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "context-engineering",
+    "spec-driven-dev",
+    "systematic-debugging"
    ]
   },
   {
@@ -306,6 +329,15 @@
    ]
   },
   {
+   "id": "legal-counsel",
+   "name": "Legal Counsel",
+   "domain": "business",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "output-eval"
+   ]
+  },
+  {
    "id": "link-builder",
    "name": "Link Builder",
    "domain": "seo",
@@ -326,6 +358,18 @@
     "analytics",
     "attribution",
     "conversion-tracking"
+   ]
+  },
+  {
+   "id": "mobile-developer",
+   "name": "Mobile Developer",
+   "domain": "tech",
+   "source": "Swarmestra first-party",
+   "skills": [
+    "context-engineering",
+    "spec-driven-dev",
+    "systematic-debugging",
+    "frontend-design"
    ]
   },
   {

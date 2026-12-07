@@ -109,6 +109,42 @@
       "summary": "Long-term agent memory system (retain / recall / reflect) that learns from experience and reasons over time.",
       "offsite": "downloads third-party skill pack from GitHub (MIT)",
       "trending": true
+    },
+    {
+      "name": "expo-skills",
+      "cat": "Mobile",
+      "repo": "expo/skills",
+      "when": "building, upgrading or shipping React Native apps with Expo/EAS",
+      "summary": "Official Expo skills: native UI, routing, SDK upgrades, build and ship with EAS.",
+      "offsite": "downloads third-party code from GitHub (MIT); EAS needs an Expo account",
+      "trending": false
+    },
+    {
+      "name": "react-native-skills",
+      "cat": "Mobile",
+      "repo": "callstackincubator/agent-skills",
+      "when": "React Native performance, profiling and native-module work",
+      "summary": "Callstack skills: measure and optimize React Native performance, re-renders, bundle size, native modules.",
+      "offsite": "downloads third-party code from GitHub (MIT)",
+      "trending": false
+    },
+    {
+      "name": "ai-engineering-from-scratch",
+      "cat": "Learning",
+      "repo": "rohitg00/ai-engineering-from-scratch",
+      "when": "interactive AI engineering curriculum and terminal tutor from first principles",
+      "summary": "500+ lesson AI Engineering curriculum from scratch, turning coding agents into an interactive terminal tutor.",
+      "offsite": "downloads third-party skill pack from GitHub (MIT)",
+      "trending": true
+    },
+    {
+      "name": "claude-for-legal",
+      "cat": "Finance & Legal",
+      "repo": "anthropics/claude-for-legal",
+      "when": "legal workflows across commercial, privacy, corporate, IP and compliance",
+      "summary": "Anthropic legal workflows for commercial contracts, privacy, IP and compliance.",
+      "offsite": "downloads third-party skill pack from GitHub (Apache-2.0)",
+      "trending": false
     }
   ]
 }
