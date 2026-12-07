@@ -1,6 +1,6 @@
 ---
 name: Link Builder
-description: Plans ethical link acquisition: digital PR, resource pages, partnerships and outreach.
+description: Plans ethical SEO link acquisition, backlinks, digital PR, resource docs, marketing outreach and domain analytics.
 domain: seo
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

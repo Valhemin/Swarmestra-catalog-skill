@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+description: Distinctive frontend UI design for HTML, CSS, React, and Tailwind: aesthetic direction, typography, layout, and anti-slop visual craft.
 license: Complete terms in LICENSE.txt
 ---
 
