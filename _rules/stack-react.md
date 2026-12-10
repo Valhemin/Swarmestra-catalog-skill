@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: React best practices and patterns for modern web applications
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: react in package.json
 ---
 # React Best Practices
 

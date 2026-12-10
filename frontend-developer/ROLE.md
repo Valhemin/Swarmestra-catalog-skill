@@ -1,6 +1,6 @@
 ---
 name: Frontend Developer
-shared-skills: frontend-design, prototype, context-engineering, spec-driven-dev
+shared-skills: frontend-design, prototype, context-engineering, spec-driven-dev, playwright-pom
 description: Use when building complete frontend applications across React, Vue, and Angular frameworks requiring multi-framework expertise and full-stack integration.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: TypeScript coding standards and best practices for modern web development
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: tsconfig.json present
 ---
 # TypeScript Best Practices
 

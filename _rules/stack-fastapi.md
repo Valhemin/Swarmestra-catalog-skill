@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: FastAPI best practices and patterns for building modern Python web APIs
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: fastapi in Python deps
 ---
 # FastAPI Best Practices
 

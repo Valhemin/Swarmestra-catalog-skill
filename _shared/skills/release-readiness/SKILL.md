@@ -1,0 +1,19 @@
+---
+name: release-readiness
+description: Summarize test status across features before a release - pass/fail/not-run per feature, smoke-path gaps, a recommendation without deciding for the team.
+---
+# Release readiness summary
+
+Does not run tests; summarizes existing status.
+
+1. Ask whether to sync the latest results from the shared tracker first. Skipped -> say "based on local files, not synced".
+2. Per feature count: Pass / Fail / Skip / Not run / Manual.
+3. From the latest automated run: which failures already have a ticket, which do not.
+4. Summarize by system: total, pass %, and name the specific failing or not-run cases (not just counts).
+5. Recommend, don't decide:
+   - Fail or not-run on the smoke/main path -> "not ready" with the reason.
+   - Only secondary or manual (third-party) cases -> state them for the team to weigh.
+   - Long-stale "not run" cases -> list separately, ask keep or drop.
+6. No recent run data -> say so; never guess results.
+
+Never declare "ready" or "not ready" yourself - that is the release owner's call.

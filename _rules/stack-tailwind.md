@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Tailwind CSS and UI component best practices for modern web applications
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: tailwindcss in deps or tailwind.config.*
 ---
 # Tailwind CSS Best Practices
 

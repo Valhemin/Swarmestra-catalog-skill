@@ -1,6 +1,6 @@
 ---
 name: Backend Developer
-shared-skills: xerj, xerj-hub, context-engineering, spec-driven-dev, production-readiness
+shared-skills: xerj, xerj-hub, context-engineering, spec-driven-dev, production-readiness, data-integrity, event-driven-audit, money-handling
 description: Use this agent when building server-side APIs, microservices, and backend systems that require robust architecture, scalability planning, and production-ready implementation.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

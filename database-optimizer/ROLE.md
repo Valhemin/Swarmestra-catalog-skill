@@ -1,4 +1,5 @@
 ---
+shared-skills: data-integrity
 name: Database Optimizer
 description: Use this agent when you need to analyze slow queries, optimize database performance across multiple systems, or implement indexing strategies to improve query execution.
 domain: tech

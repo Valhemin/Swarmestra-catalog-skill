@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: PostgreSQL production rules. Safe migrations, parameterized queries, TIMESTAMPTZ, proper indexing strategy.
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: pg/postgres driver, Prisma/SQLAlchemy on Postgres, or *.sql migrations
 ---
 # PostgreSQL Rules
 

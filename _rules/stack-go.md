@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Idiomatic Go rules. Explicit error handling, interface-based design, context-first concurrency.
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: go.mod present
 ---
 # Go Language Rules
 

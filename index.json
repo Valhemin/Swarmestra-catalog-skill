@@ -13,7 +13,10 @@
    "name": "Accessibility Tester",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "test-case-planning",
+    "bug-report-writing"
+   ]
   },
   {
    "id": "ads-specialist",
@@ -35,7 +38,9 @@
     "spec-driven-dev",
     "output-eval",
     "ai-code-review",
-    "production-readiness"
+    "production-readiness",
+    "agent-tool-design",
+    "mcp-gateway-security"
    ]
   },
   {
@@ -54,7 +59,9 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "spec-driven-dev"
+    "spec-driven-dev",
+    "data-integrity",
+    "mcp-gateway-security"
    ]
   },
   {
@@ -71,7 +78,9 @@
     "context-engineering",
     "spec-driven-dev",
     "ai-code-review",
-    "production-readiness"
+    "production-readiness",
+    "event-driven-audit",
+    "data-integrity"
    ]
   },
   {
@@ -95,7 +104,10 @@
     "xerj-hub",
     "context-engineering",
     "spec-driven-dev",
-    "production-readiness"
+    "production-readiness",
+    "data-integrity",
+    "event-driven-audit",
+    "money-handling"
    ]
   },
   {
@@ -217,7 +229,9 @@
    "name": "Database Optimizer",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "data-integrity"
+   ]
   },
   {
    "id": "debugger",
@@ -282,7 +296,8 @@
    "source": "Swarmestra first-party",
    "skills": [
     "copywriting",
-    "output-eval"
+    "output-eval",
+    "money-handling"
    ]
   },
   {
@@ -319,7 +334,8 @@
     "frontend-design",
     "prototype",
     "context-engineering",
-    "spec-driven-dev"
+    "spec-driven-dev",
+    "playwright-pom"
    ]
   },
   {
@@ -333,7 +349,8 @@
     "prototype",
     "context-engineering",
     "spec-driven-dev",
-    "production-readiness"
+    "production-readiness",
+    "data-integrity"
    ]
   },
   {
@@ -541,7 +558,12 @@
    "skills": [
     "verification-before-completion",
     "output-eval",
-    "systematic-debugging"
+    "systematic-debugging",
+    "test-case-planning",
+    "bug-report-writing",
+    "release-readiness",
+    "test-data-cleanup",
+    "playwright-pom"
    ]
   },
   {
@@ -600,7 +622,8 @@
    "skills": [
     "security-audit",
     "ai-code-review",
-    "production-readiness"
+    "production-readiness",
+    "mcp-gateway-security"
    ]
   },
   {
@@ -700,7 +723,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "systematic-debugging",
-    "production-readiness"
+    "production-readiness",
+    "event-driven-audit"
    ]
   },
   {
@@ -727,7 +751,10 @@
    "skills": [
     "test-driven-development",
     "output-eval",
-    "systematic-debugging"
+    "systematic-debugging",
+    "playwright-pom",
+    "test-case-planning",
+    "test-data-cleanup"
    ]
   },
   {
@@ -788,6 +815,8 @@
    "name": "Agent messages",
    "category": "Teamwork",
    "default": "on",
+   "description": "Short, structured messages between agents; side sessions keep each agent's own conversation small",
+   "when": "",
    "source": ""
   },
   {
@@ -795,6 +824,8 @@
    "name": "Agent security",
    "category": "Security",
    "default": "on",
+   "description": "Verify packages before installing, least-privilege tools, untrusted data is not instructions",
+   "when": "",
    "source": ""
   },
   {
@@ -802,6 +833,35 @@
    "name": "Ask before destructive",
    "category": "Safety",
    "default": "on",
+   "description": "Confirm before irreversible git force-push, database table drops, data deletion, or production deploy actions",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "backend-evidence-block",
+   "name": "Evidence block on done",
+   "category": "Quality",
+   "default": "on",
+   "description": "Every \"done\" claim on code work carries a 4-line evidence block with real command output",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "backend-logging-pii",
+   "name": "Logging and PII",
+   "category": "Security",
+   "default": "on",
+   "description": "Structured logs with trace ids, no PII/secrets in logs, evidence, docs or transcripts",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "backend-scope-discipline",
+   "name": "Backend scope discipline",
+   "category": "Workflow",
+   "default": "off",
+   "description": "Legacy-vs-new decision rules, confirm before multi-layer changes, and explicit deviation signals",
+   "when": "shared team backend repo where unrequested refactors cost review time",
    "source": ""
   },
   {
@@ -809,6 +869,26 @@
    "name": "Context hygiene",
    "category": "Token saving",
    "default": "on",
+   "description": "Verify package.json/lockfile versions and docs, curate narrow AI agent context, keep handoffs concise",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "e2e-test-hygiene",
+   "name": "E2E test hygiene",
+   "category": "Testing",
+   "default": "off",
+   "description": "Browser e2e suites - Page Objects, real locators, no sleeps, independent tests, never fake a pass",
+   "when": "playwright, cypress or webdriverio in the project deps, or an e2e/ folder",
+   "source": ""
+  },
+  {
+   "id": "frontend-api-layer",
+   "name": "Frontend API layer",
+   "category": "Structure",
+   "default": "off",
+   "description": "Frontend apps that call an external backend - typed service layer, no raw fetch in components, stay on the existing stack",
+   "when": "web frontend (React/Next/Vue/Svelte) that calls a separate backend API",
    "source": ""
   },
   {
@@ -816,6 +896,8 @@
    "name": "Keep the codebase healthy",
    "category": "Quality",
    "default": "on",
+   "description": "Reuse before adding, small changes, tests with every change, no dead code",
+   "when": "",
    "source": ""
   },
   {
@@ -823,6 +905,17 @@
    "name": "Minimal diff",
    "category": "Quality",
    "default": "on",
+   "description": "Smallest correct change",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "money-safety",
+   "name": "Money safety",
+   "category": "Correctness",
+   "default": "off",
+   "description": "Rules for code that computes prices, discounts, fees, currencies, refunds or balances",
+   "when": "code computes prices, discounts, fees, currency, refunds, wallets or balances",
    "source": ""
   },
   {
@@ -830,6 +923,8 @@
    "name": "Production readiness",
    "category": "Quality",
    "default": "on",
+   "description": "Verify API compatibility, database migrations, timeouts, security, structured logs, and deploy rollback before shipping",
+   "when": "",
    "source": ""
   },
   {
@@ -837,6 +932,8 @@
    "name": "Reply in user language",
    "category": "Language",
    "default": "off",
+   "description": "Answer in the user's language",
+   "when": "user writes in a language other than English",
    "source": ""
   },
   {
@@ -844,6 +941,8 @@
    "name": "Research with a budget",
    "category": "Token saving",
    "default": "on",
+   "description": "Look for existing open source first, keep research small, never invent facts",
+   "when": "",
    "source": ""
   },
   {
@@ -851,6 +950,8 @@
    "name": "Search before reading",
    "category": "Efficiency",
    "default": "on",
+   "description": "Use rg to find symbols before opening files; use ast-grep for structural patterns when available",
+   "when": "",
    "source": ""
   },
   {
@@ -858,6 +959,8 @@
    "name": "Security basics",
    "category": "Security",
    "default": "on",
+   "description": "No secrets, validate input",
+   "when": "",
    "source": ""
   },
   {
@@ -865,6 +968,8 @@
    "name": "Docker",
    "category": "Stack",
    "default": "off",
+   "description": "Docker production rules. Pinned versions, multi-stage builds, non-root user, minimal attack surface.",
+   "when": "Dockerfile or compose file present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -872,6 +977,8 @@
    "name": "FastAPI",
    "category": "Stack",
    "default": "off",
+   "description": "FastAPI best practices and patterns for building modern Python web APIs",
+   "when": "fastapi in Python deps",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -879,13 +986,26 @@
    "name": "Go",
    "category": "Stack",
    "default": "off",
+   "description": "Idiomatic Go rules. Explicit error handling, interface-based design, context-first concurrency.",
+   "when": "go.mod present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
+  },
+  {
+   "id": "stack-mongodb",
+   "name": "MongoDB / Mongoose",
+   "category": "Stack",
+   "default": "off",
+   "description": "Query performance, joins, indexes, pagination and atomic writes for MongoDB backends",
+   "when": "mongoose or mongodb driver in deps",
+   "source": ""
   },
   {
    "id": "stack-nextjs",
    "name": "Next.js",
    "category": "Stack",
    "default": "off",
+   "description": "Next.js with TypeScript and Tailwind UI best practices",
+   "when": "next in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -893,6 +1013,8 @@
    "name": "Node + Express",
    "category": "Stack",
    "default": "off",
+   "description": "Node.js and Express.js best practices for backend development",
+   "when": "express in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -900,6 +1022,8 @@
    "name": "PostgreSQL",
    "category": "Stack",
    "default": "off",
+   "description": "PostgreSQL production rules. Safe migrations, parameterized queries, TIMESTAMPTZ, proper indexing strategy.",
+   "when": "pg/postgres driver, Prisma/SQLAlchemy on Postgres, or *.sql migrations",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -907,6 +1031,8 @@
    "name": "Python",
    "category": "Stack",
    "default": "off",
+   "description": "Python best practices and patterns for modern software development with Flask and SQLite",
+   "when": "pyproject.toml, requirements.txt or setup.py present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -914,6 +1040,8 @@
    "name": "React",
    "category": "Stack",
    "default": "off",
+   "description": "React best practices and patterns for modern web applications",
+   "when": "react in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -921,6 +1049,8 @@
    "name": "Rust",
    "category": "Stack",
    "default": "off",
+   "description": "General Rust rules for safe, idiomatic application and library development",
+   "when": "Cargo.toml present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -928,6 +1058,8 @@
    "name": "Svelte",
    "category": "Stack",
    "default": "off",
+   "description": "Svelte best practices and patterns for modern web applications",
+   "when": "svelte in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -935,6 +1067,8 @@
    "name": "Tailwind CSS",
    "category": "Stack",
    "default": "off",
+   "description": "Tailwind CSS and UI component best practices for modern web applications",
+   "when": "tailwindcss in deps or tailwind.config.*",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -942,6 +1076,8 @@
    "name": "TypeScript",
    "category": "Stack",
    "default": "off",
+   "description": "TypeScript coding standards and best practices for modern web development",
+   "when": "tsconfig.json present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -949,6 +1085,8 @@
    "name": "Vue",
    "category": "Stack",
    "default": "off",
+   "description": "Vue.js best practices and patterns for modern web applications",
+   "when": "vue in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
   {
@@ -956,6 +1094,8 @@
    "name": "Tdd",
    "category": "Testing",
    "default": "off",
+   "description": "Write the failing test first",
+   "when": "the team asks for test-first development",
    "source": ""
   },
   {
@@ -963,6 +1103,8 @@
    "name": "Token lean",
    "category": "Token saving",
    "default": "on",
+   "description": "Search code and git diffs narrowly, avoid re-reading docs, keep AI agent context and replies short",
+   "when": "",
    "source": ""
   },
   {
@@ -970,23 +1112,61 @@
    "name": "Verify before done",
    "category": "Quality",
    "default": "on",
+   "description": "Run the project checks before saying done",
+   "when": "",
    "source": ""
   }
  ],
  "shared": [
+  "agent-tool-design",
   "ai-code-review",
   "anti-slop",
+  "bug-report-writing",
   "context-engineering",
   "copywriting",
+  "data-integrity",
+  "event-driven-audit",
   "frontend-design",
+  "mcp-gateway-security",
+  "money-handling",
   "output-eval",
+  "playwright-pom",
   "production-readiness",
   "prototype",
+  "release-readiness",
   "schema",
   "security-audit",
   "spec-driven-dev",
   "systematic-debugging",
+  "test-case-planning",
+  "test-data-cleanup",
   "xerj",
   "xerj-hub"
- ]
+ ],
+ "skills": {
+  "agent-tool-design": "Make LLM agents fast, correct and safe in production - logic in tools not prompts, filtered outputs, short skills, minimal toolsets, credential isolation, trust tiers, eval cases before changes.",
+  "ai-code-review": "Senior AI-era code review and de-slopping focused on correctness, security boundaries, concurrency, and maintainability.",
+  "anti-slop": "building, redesigning or reviewing a web page or UI so it looks designed, not generated: a hard floor of tells to avoid, plus a checker script to run before handing back",
+  "bug-report-writing": "Write self-contained bug tickets for developers from confirmed failures - one ticket per fix, severity by user impact, expected vs actual in product words.",
+  "context-engineering": "Curate high-signal context, isolate sub-agent state, verify dependency versions, and avoid context drift.",
+  "copywriting": "When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" \"CTA copy,\" \"value proposition,\" \"tagline,\" \"hero section copy,\" \"this copy is weak,\" \"this sounds like AI,\" \"AI slop,\" \"make it sound human,\" or \"help me describe my product.\" Drafts never use AI tells like \"it's not X, it's Y\" reveals, \"no X, no Y, no Z\" lists, or sentences that trail into extra comma clauses. For email copy, see emails. For popup copy, see popups. For editing existing copy, see copy-editing. For the offer underneath the copy (bonuses, guarantees, value framing), see offers. Claims must be supportable, and a declined claim names the evidence that would unlock it. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for.",
+  "data-integrity": "Concurrency-safe and retry-safe writes for backends - optimistic lock guards, multi-document updates without transactions, idempotency, async side effects, reconciliation.",
+  "event-driven-audit": "Audit or design Kafka/queue producers and consumers - delivery guarantees, idempotency, DLQ, partitions, consumer groups, schema evolution, observability.",
+  "frontend-design": "Distinctive frontend UI design for HTML, CSS, React, and Tailwind: aesthetic direction, typography, layout, and anti-slop visual craft.",
+  "mcp-gateway-security": "Design or review an MCP server / tool gateway that exposes business APIs to LLM agents - identity from transport, capabilities, endpoint allowlists, service keys, write confirmation, PII redaction.",
+  "money-handling": "Implement or review pricing, discounts, vouchers, multi-currency conversion, fees, taxes, refunds and settlements without silent money drift.",
+  "output-eval": "Grade an AI-produced result (answer, code, RAG reply, agent run, copy, UI) before it is handed back or merged: route to the one area that matters, load only that rubric file, return a pass/fail verdict with evidence.",
+  "playwright-pom": "Write, refactor and run Playwright e2e tests with Page Objects - real locators only, one behaviour per test, case-ID annotations, run green before handoff.",
+  "production-readiness": "Enforce Production Readiness Review (PRR) across contracts, observability, security, resilience, and rollback before shipping.",
+  "prototype": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+  "release-readiness": "Summarize test status across features before a release - pass/fail/not-run per feature, smoke-path gaps, a recommendation without deciding for the team.",
+  "schema": "When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions \"schema markup,\" \"structured data,\" \"JSON-LD,\" \"rich snippets,\" \"schema.org,\" \"FAQ schema,\" \"product schema,\" \"review schema,\" \"breadcrumb schema,\" \"Google rich results,\" \"knowledge panel,\" \"star ratings in search,\" or \"add structured data.\" Use this whenever someone wants their pages to show enhanced results in Google. For broader SEO issues, see seo-audit. For AI search optimization, see ai-seo.",
+  "security-audit": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+  "spec-driven-dev": "Enforce Specification-Driven Development (SDD), YAGNI architectural governance, and verification gates before coding.",
+  "systematic-debugging": "Repro-first, hypothesis-driven root-cause analysis with regression tests and blast-radius checks.",
+  "test-case-planning": "Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups, stable case IDs.",
+  "test-data-cleanup": "Clean up data that automated tests left on shared or real environments - from a recorded ledger only, per-group confirmation, verify each deletion.",
+  "xerj": "Definition-first code search over locally indexed repos (xerj search / xerj def) and MCP tools",
+  "xerj-hub": "Answer a question about public source code, a standard, a regulation or an advisory feed from a pre-indexed hub corpus with one command, xerj \"your question\" or xerj_hub_ask MCP tool. Use it for exact public material you cannot quote from memory."
+ }
 }

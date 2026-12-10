@@ -1,5 +1,5 @@
 ---
-shared-skills: output-eval, systematic-debugging
+shared-skills: output-eval, systematic-debugging, test-case-planning, bug-report-writing, release-readiness, test-data-cleanup, playwright-pom
 name: QA Engineer
 description: Use this agent when you need comprehensive quality assurance strategy, test planning across the entire development cycle, or quality metrics analysis to improve overall software quality.
 domain: tech

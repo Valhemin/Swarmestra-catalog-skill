@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Vue.js best practices and patterns for modern web applications
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: vue in package.json
 ---
 # Vue.js Best Practices
 

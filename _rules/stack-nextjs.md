@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Next.js with TypeScript and Tailwind UI best practices
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: next in package.json
 ---
 # Next.js Best Practices
 

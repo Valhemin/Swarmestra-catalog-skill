@@ -1,6 +1,6 @@
 ---
 name: Architecture Reviewer
-shared-skills: context-engineering, spec-driven-dev, ai-code-review, production-readiness
+shared-skills: context-engineering, spec-driven-dev, ai-code-review, production-readiness, event-driven-audit, data-integrity
 description: Use this agent when you need to evaluate system design decisions, architectural patterns, and technology choices at the macro level.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

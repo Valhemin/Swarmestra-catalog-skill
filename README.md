@@ -16,3 +16,16 @@ Third-party content is copied as text with its license; see `SOURCES.md` for rep
 `python3 -I scripts/check.py` (also runs in CI on every push): `index.json` matches the folders, every `shared-skills:` entry exists, no symlinks. Swarmestra refuses a tree with symlinks or a bad `index.json`, so a failing check means users keep the previous version.
 
 Protect `main` (Settings > Branches): require a pull request and the `check` workflow. Whatever lands on `main` reaches every user's agents.
+
+## Routing (read this, not the tree)
+
+An agent scans **`index.json` only** to decide what to load; it never walks the folders.
+
+1. Role: pick by `roles[].domain` + `name`; its `skills` list is the whole skill set for that role.
+2. Skill: open `SKILL.md` only when `skills[<id>].description` matches the current task. One skill at a time.
+3. Rules:
+   - `default: on`: always active, kept short and generic (any stack, any domain).
+   - `default: off`: activate only when `when` matches the project (a manifest file, a dependency, or a task type). Detect from `package.json` / `go.mod` / `pyproject.toml` / `Cargo.toml` / Dockerfile before reading code.
+4. Never load a whole category "just in case": every loaded file costs tokens on every turn.
+
+Adding content: an `on` rule must hold for every system; anything tied to a stack, domain or team workflow is `off` with a `when` line.

@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Node.js and Express.js best practices for backend development
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: express in package.json
 ---
 # Node.js and Express.js Best Practices
 

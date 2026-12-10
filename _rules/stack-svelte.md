@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Svelte best practices and patterns for modern web applications
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: svelte in package.json
 ---
 # Svelte Best Practices
 

@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: General Rust rules for safe, idiomatic application and library development
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: Cargo.toml present
 ---
 
 # Rust General Rules

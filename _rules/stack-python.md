@@ -4,6 +4,7 @@ category: Stack
 default: off
 description: Python best practices and patterns for modern software development with Flask and SQLite
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
+when: pyproject.toml, requirements.txt or setup.py present
 ---
 # Python Best Practices
 

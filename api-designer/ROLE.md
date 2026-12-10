@@ -1,6 +1,6 @@
 ---
 name: API Designer
-shared-skills: spec-driven-dev
+shared-skills: spec-driven-dev, data-integrity, mcp-gateway-security
 description: Use this agent when designing new APIs, creating API specifications, or refactoring existing API architecture for scalability and developer experience. Invoke when you need REST/GraphQL endpoint design, OpenAPI documentation, authentication patterns, or API versioning strategies.
 domain: tech
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e

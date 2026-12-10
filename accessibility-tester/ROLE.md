@@ -1,4 +1,5 @@
 ---
+shared-skills: test-case-planning, bug-report-writing
 name: Accessibility Tester
 description: Use this agent when you need comprehensive accessibility testing, WCAG compliance verification, or assessment of assistive technology support.
 domain: tech

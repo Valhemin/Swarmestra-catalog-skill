@@ -53,3 +53,9 @@ First-party Swarmestra senior-engineering additions (MIT):
 - Shared skills (`_shared/skills/`): `context-engineering`, `spec-driven-dev`, `systematic-debugging`, `ai-code-review`, `production-readiness`.
 - Rules (`_rules/`): `context-hygiene`, `agent-security`, `production-readiness`.
 - Remote marketplace feed: `marketplace.json` (curated trending skill packs synced with Swarmestra app).
+
+First-party backend additions (MIT), distilled from internal senior-team backend conventions (Express/Mongo commerce backend, Python MCP gateway, production agent deployment); generalized, no proprietary code or business data:
+- Shared skills: `data-integrity`, `event-driven-audit`, `money-handling`, `mcp-gateway-security`, `agent-tool-design`.
+- Rules: `backend-evidence-block`, `backend-scope-discipline`, `backend-logging-pii`, `stack-mongodb`, `money-safety`.
+
+- QA skills (`test-case-planning`, `playwright-pom`, `bug-report-writing`, `release-readiness`, `test-data-cleanup`) and rules `e2e-test-hygiene`, `frontend-api-layer`: generalized from a first-party team's QA automation (Playwright/POM) and Next.js frontend constitutions; project-specific paths and tooling removed.
