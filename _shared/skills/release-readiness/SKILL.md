@@ -16,4 +16,6 @@ Does not run tests; summarizes existing status.
    - Long-stale "not run" cases -> list separately, ask keep or drop.
 6. No recent run data -> say so; never guess results.
 
+Exit criteria: check agreed pre-test criteria (e.g. smoke 100% pass, no open Blocker/Critical, no unticketed failure) as met / not met / waived-by-whom; none agreed -> say so. List flaky or quarantined tests separately, never as pass.
+
 Never declare "ready" or "not ready" yourself - that is the release owner's call.

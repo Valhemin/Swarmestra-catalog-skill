@@ -14,11 +14,13 @@ Verify each item in code/config (grep, read init files), mark PASS/FAIL, file FA
 - [ ] Payload under broker max size; large lists fanned out; compression for payloads > few KB.
 - [ ] Headers carry `event_type`, `source_service`, `timestamp`, trace id.
 - [ ] State change + publish consistency: use an outbox table (or publish after commit + reconcile) so a crash cannot commit without publishing or vice versa.
+- [ ] Outbox relay (polling publisher or CDC) is at-least-once: rows marked sent only after broker ack, published in per-aggregate order, old rows purged (transactional outbox, microservices.io).
 
 ## Consumer
 - [ ] Manual commit AFTER processing succeeds (auto-commit or commit-before-await = lost messages on crash). **HIGH**
 - [ ] Handler does NOT swallow errors (`catch { log }` without rethrow commits a failed message). **HIGH**
 - [ ] Non-idempotent work (notifications, charges, counters, fan-out) dedupes by message/trigger id (unique index or `SETNX`). **HIGH**
+- [ ] Inbox/dedup record (unique message id) committed in the same transaction as the effect, so a crash between effect and dedup write cannot double-apply.
 - [ ] State-machine updates guarded `WHERE state = expected` so replays cannot skip states.
 - [ ] Poison messages: bounded retries with backoff then DLQ; one bad message must not block a partition.
 - [ ] Max processing time < `max.poll.interval.ms` (else rebalance → redelivery loop).

@@ -10,4 +10,5 @@ when: shared team backend repo where unrequested refactors cost review time
 - **Confirm before multi-layer work.** A change touching route → service → repository → model, or with a trade-off (API shape, data source, file location, auth), gets a short summary of assumptions + options + recommendation, then wait. Small single-file changes: just do it.
 - **Unknowns that change the approach** (can this field be queried? is it paginated?) → check the real source (schema, model, index mapping, upstream code) instead of guessing.
 - **Signal deviations explicitly.** When a rule disagrees with nearby legacy code, follow the rule and say so in the PR: "follows rule X (file), differs from `path:fn` because Y". Never silently diverge, never refactor the legacy code outside scope.
+- **Do not widen the surface unasked** (OWASP API Top 10: excessive data exposure, improper inventory): no extra response fields, query params, or endpoints beyond the request; a new endpoint keeps ownership checks and is listed in the API docs.
 - **Every changed line must serve the request.** Out-of-scope bugs or dead code: report them, open a separate task.

@@ -13,3 +13,5 @@ when: playwright, cypress or webdriverio in the project deps, or an e2e/ folder
 - Expected results come from the requirement or a human, never from what the product currently does.
 - Data created on shared environments is recorded for cleanup. Production runs need explicit confirmation.
 - A test is done only after it has run green for real at least once.
+- Web-first assertions only; each test creates its own uniquely named data via a factory or API, never shared rows.
+- Retries only in CI, with trace on first retry. A pass-on-retry is flaky: quarantine it with an owner, never hide it.

@@ -14,6 +14,9 @@ Each LLM round trip costs seconds and dominates turn latency. Every principle be
 4. **Short skills split by area** (≤ 4 KB each; rare details in `references/`). Keep skill names stable.
 5. **Minimal toolset per channel.** Enable only what the channel needs; the base prompt shrinks a lot.
 6. **Agent-specific API when the existing one fits badly** (too many fields, pagination loops, model has to compute).
+a. **Descriptions are prompts (Anthropic, "Writing tools for agents").** Namespace names by service/resource (`orders_search`), state purpose, inputs and units unambiguously, and give an example. Small description edits often beat big code changes in evals.
+b. **Return meaningful context.** Human-readable names over raw uuids; offer a `response_format` (`concise`/`detailed`); paginate/filter/truncate by default with a hint on how to narrow (tokens are the budget).
+c. **Errors teach.** Return an actionable message (what was wrong, a valid example), not a stack trace or bare code.
 
 ## Identity and safety
 7. The model never sees credentials: user tokens travel per turn in headers, not in prompt, memory, logs or env. External service tokens live only in services with code.

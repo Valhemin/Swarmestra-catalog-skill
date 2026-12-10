@@ -25,6 +25,11 @@ Do not split for: different field, data value, case, or screen size with the sam
 - Per case: Expected (from the case table, full sentence), Actual (from the screenshot, in product words), account and environment used (from run logs or test-user fixtures, never from memory; missing -> "unknown").
 - Visible-significant spaces as `␠`. Bullets, not tables (they break when pasted).
 
+## Make it actionable (Bugzilla/Atlassian practice)
+- Steps run from a clean state; note reproducibility (always / sometimes / once, with rate) and what you already ruled out (other browser, account, build).
+- Include build/version, platform and the smallest input that triggers it; attach evidence (screenshot, console/network error, trace) as links, not pasted logs.
+- State the observed behavior only; keep fix suggestions out of the summary.
+
 ## Never
 State a root cause you only see from outside. Assign by default to QA when the owner is ambiguous - say "unclear" and what to look at. Invent data. File an environment problem as a product bug.
 

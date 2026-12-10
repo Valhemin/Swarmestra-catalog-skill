@@ -8,6 +8,9 @@ when: code computes prices, discounts, fees, currency, refunds, wallets or balan
 - Store and compute money in integer minor units or a decimal type; never binary floats for accumulation. Round once, at a defined step, with a defined mode.
 - Keep separate tracks separate (e.g. seller/settlement amount vs buyer-facing amount). Never derive one track from the other by converting back; compute both from source values in the same function.
 - A new fee/tax/discount must be applied in every track/branch that computes totals; missing one branch silently skews money.
+- Currency exponent comes from ISO 4217 (JPY 0, USD 2, KWD 3); store the currency code beside every amount and never add amounts of different currencies.
+- Default rounding is half-even (banker's) where regulators or finance do not mandate half-up; whichever is chosen, document it and use it everywhere.
+- Splitting an amount across parts: allocate the remainder (largest remainder) so parts sum to the total.
 - Name variables by role (`sellerAmount`, `buyerAmount`), not by field suffix.
 - Markups/multipliers apply by money TYPE (goods price vs fee vs voucher value), not by call site. Keep each constant separate and multiply in the documented order; merged constants change the last bits.
 - Discount thresholds are measured on the base of whoever pays the discount. Document the reason next to the code so nobody "fixes it for consistency".

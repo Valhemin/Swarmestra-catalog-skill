@@ -17,6 +17,9 @@ The gateway is a NARROW proxy: it calls allowlisted upstream endpoints, does not
 - Identity comes ONLY from the transport (env var for stdio, headers for HTTP), never from tool arguments or the model.
 - Three modes are enough: `anonymous` (public data), `delegated_user` (the user's own token), `service` (service key). Roles like seller/admin are delegated users with different capabilities.
 - With delegation: the user token says WHO, the service key says WHAT the agent may do for them.
+- Token passthrough is forbidden (MCP security best practices): never forward a client token the gateway did not mint for itself; validate `aud`/resource on every inbound token, and call upstream with a separate credential.
+- Confused deputy: a gateway fronting third-party OAuth with a static client id must obtain per-client user consent before forwarding to the upstream authorization server; validate `redirect_uri` exactly and bind `state` to the session.
+- Session ids are not authentication: verify every request, use non-guessable ids bound to the user.
 - Do not verify upstream JWT signatures by default (that means holding the upstream secret); decode only for hints/expiry. Upstream 401 → `authentication_required`.
 
 ## Capabilities
@@ -44,5 +47,6 @@ The gateway is a NARROW proxy: it calls allowlisted upstream endpoints, does not
 ## Review checklist
 - [ ] Any path where identity comes from `arguments`? (must be none)
 - [ ] Every new tool: endpoint in allowlist, capability declared, projection, test that forbidden paths (`/admin`, `/internal`) are blocked?
+- [ ] No token passthrough; inbound audience validated?
 - [ ] Writes have confirmation + idempotency + audit?
 - [ ] Logs/evidence/tests free of real tokens and PII?

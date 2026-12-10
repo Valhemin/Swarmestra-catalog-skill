@@ -37,6 +37,8 @@ If a real transaction is available and the team uses it, prefer it; otherwise th
 ## 4. Idempotency for non-idempotent operations
 Payment captures, refunds, `$inc` counters, sending messages, webhooks, consumer handlers:
 - Accept an idempotency key (header or derived from event id); store it with a unique index or `SETNX` + TTL; return the stored result on replay.
+- Key semantics (Stripe idempotency keys): scope per client + endpoint; store a hash of the request payload with the key; same key + different payload → 422, same key still in flight → 409; replay returns the first stored response, including its error. Expire keys after a window (e.g. 24h).
+- Consumers of at-least-once delivery: an inbox table with a unique message id, written in the SAME transaction as the effect, makes redelivery a no-op (inbox pattern, microservices.io).
 - Webhooks: verify signature, dedupe by provider event id, process async, reply 2xx fast.
 
 ## 5. Review checklist
@@ -46,4 +48,5 @@ Payment captures, refunds, `$inc` counters, sending messages, webhooks, consumer
 - [ ] Side effects async and outside the critical path?
 - [ ] Non-idempotent ops dedupe by key?
 - [ ] Counters/inventory via atomic operators, never read-modify-save?
+- [ ] Idempotency key bound to payload hash and scoped per client?
 - [ ] Reconcile path exists for partial failures?

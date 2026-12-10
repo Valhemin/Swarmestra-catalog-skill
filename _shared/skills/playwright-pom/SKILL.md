@@ -23,6 +23,8 @@ description: Write, refactor and run Playwright e2e tests with Page Objects - re
 - Independent tests, any order, no shared data between tests. Each test checks one behaviour and has an assertion.
 - Auto-waiting assertions only; no `waitForTimeout`. No `test.only`; `test.skip` needs a reason.
 - Multi-step flow: write the end-to-end spec first, then per-screen edge cases entering via direct state setup.
+- Isolation: each test builds its own data through a factory/API with unique values (no shared rows) and gets a fresh browser context.
+- Prefer web-first assertions (`await expect(locator).toBeVisible()`), never `expect(await locator.isVisible())`.
 - Created real data -> record it (type, id, how to delete) for cleanup.
 
 ## Refactoring a generated raw spec
@@ -35,6 +37,11 @@ Move locators into the Page Object, group consecutive actions into intent method
 4. Production target -> confirm first (tests create real data). Never commit a temporary base URL.
 5. Read the machine summary (JSON reporter), not raw logs or traces. Group failures by cause; read at most a couple of diagnostics per cause.
 6. Keep the case table in step with the specs in the same change (every automated row has a spec, every spec id has a row).
+
+## Flakiness policy
+- Retries only in CI (1-2) with `trace: 'on-first-retry'`; a test that passes on retry is flaky, not green: report it.
+- Quarantine a flaky test (tagged, tracked with an owner and deadline, run outside the blocking gate); never silently retry or skip it. Fix causes: shared state, unawaited async, time, network, order.
+- Shard large suites across CI machines and merge the reports; keep workers independent.
 
 ## Feature removed or redesigned
 Ask first: removed (delete specs, pages, archive cases) or redesigned (update in place)? Never delete on assumption.

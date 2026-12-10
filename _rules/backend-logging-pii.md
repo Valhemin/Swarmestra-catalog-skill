@@ -10,5 +10,7 @@ description: Structured logs with trace ids, no PII/secrets in logs, evidence, d
 - Always include context ids (`user_id`, `order_id`, `request_id`/trace id) so a request can be followed across services and queues.
 - NEVER log: passwords (even hashed), tokens, API keys, OTPs, full national id/phone/address, card/bank data, full request bodies that contain PII. Log field names, masked values, or derived data (`email_domain`).
 - Redact at the logger level too (filter on `Authorization`, JWT patterns, email, phone, keys named token/secret/cookie), including tracebacks. Quiet HTTP client logs that print URLs with query strings.
+- Per the OWASP Logging Cheat Sheet, always log: authn/authz failures, input validation failures, privilege/admin actions, and security config changes. Include UTC timestamp, source, outcome.
+- Neutralize user-controlled values against log injection (strip CR/LF, encode); logs are untrusted input to viewers.
 - Wrap secrets in a type whose `repr`/`toString` hides the value; never put secrets in error details returned to callers.
 - Evidence, progress notes, test fixtures and commit messages go to git and transcripts: same rules apply. Test data uses fake emails/phones.

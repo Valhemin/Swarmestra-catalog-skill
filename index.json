@@ -1164,7 +1164,7 @@
   "security-audit": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
   "spec-driven-dev": "Enforce Specification-Driven Development (SDD), YAGNI architectural governance, and verification gates before coding.",
   "systematic-debugging": "Repro-first, hypothesis-driven root-cause analysis with regression tests and blast-radius checks.",
-  "test-case-planning": "Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups, stable case IDs.",
+  "test-case-planning": "Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups with ISTQB design techniques, stable case IDs.",
   "test-data-cleanup": "Clean up data that automated tests left on shared or real environments - from a recorded ledger only, per-group confirmation, verify each deletion.",
   "xerj": "Definition-first code search over locally indexed repos (xerj search / xerj def) and MCP tools",
   "xerj-hub": "Answer a question about public source code, a standard, a regulation or an advisory feed from a pre-indexed hub corpus with one command, xerj \"your question\" or xerj_hub_ask MCP tool. Use it for exact public material you cannot quote from memory."

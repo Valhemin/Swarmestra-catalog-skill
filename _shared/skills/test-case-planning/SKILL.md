@@ -1,6 +1,6 @@
 ---
 name: test-case-planning
-description: Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups, stable case IDs.
+description: Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups with ISTQB design techniques, stable case IDs.
 ---
 # Test-case planning (no code at this stage)
 
@@ -34,6 +34,12 @@ Columns: `Case ID | Title | Steps | Expected | Risk | Automated | Result | Notes
 ## The 7 edge-case groups
 1. Happy path. 2. Empty / missing required. 3. Wrong format (invalid email, negative number, special chars). 4. Boundaries (min/max length, 0, max quantity). 5. Special account/data states (locked, expired, deleted, duplicate). 6. System/network errors (timeout, 5xx) - only if an API result surfaces in the UI. 7. Access control (no permission, logged out).
 Responsive: ask whether this needs a full breakpoint sweep (new screen) or just mobile/tablet/desktop renders. Mobile vs desktop differences -> needs clarification, not a verdict.
+
+## Pick a technique per input (ISTQB)
+- Ranges/limits: equivalence partitions (one valid, one invalid each) plus boundary values (min-1, min, max, max+1).
+- Several conditions combining to one outcome (roles x state x flag): decision table, one case per distinct rule.
+- Status lifecycles (order, account): state transitions; cover each valid transition once and try the invalid ones.
+- Test low-level cases at the cheapest layer (unit/API); keep the table's UI cases for user flows (test pyramid).
 
 ## Reviewing someone else's case list
 Read the requirement and the existing specs first (name the files read). Output `| # | Group | Existing case | Suggested case |` plus "Needs clarification". Out-of-scope case -> ask, don't drop or add silently. Risks outside the 7 groups -> raise for a human, not a mandatory case.

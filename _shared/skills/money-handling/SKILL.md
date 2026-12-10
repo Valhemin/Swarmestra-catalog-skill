@@ -16,6 +16,9 @@ Apply the `money-safety` rule; this skill is the working method.
 ## Implementing
 - One conversion module with few explicit functions (e.g. `toMarket`, `toMarketGoodsPrice`, `fromMarketGoodsPrice`); never inline `x * rate`.
 - Removing a markup has its own inverse; a plain reverse conversion does not remove it, by design. Round-trips are not identity.
+- Represent money as a value object (amount + currency, Fowler's Money pattern): arithmetic across currencies throws; comparisons and sums stay inside the type.
+- Splitting (fees, discounts across lines, installments): allocate by largest remainder so parts sum exactly to the total; never round each part independently.
+- Decimals come from ISO 4217 minor units per currency (JPY 0, USD 2, KWD 3), not a global `* 100`.
 - Per-market config in one table (currency, decimals, taxes with min values, lead times, surcharges); markets differ, do not assume uniform tax.
 - Type guards for "is supported market" so config lookups need no casts.
 - Keep shipping-carrier axis separate from market/currency axis even if they coincide today.
@@ -23,6 +26,6 @@ Apply the `money-safety` rule; this skill is the working method.
 ## Verifying
 - Golden tests with real-looking cases per market and per voucher type; a red snapshot means stop and get a ruling.
 - Parity test: preview total == checkout total for the same cart.
-- Edge cases: zero, minimum unit, rounding boundaries, cap hit exactly, discount > subtotal, multiple vouchers stacking order, refund of partially discounted items.
+- Edge cases: allocation remainder (100 split 3 ways), zero-decimal and three-decimal currencies, zero, minimum unit, rounding boundaries, cap hit exactly, discount > subtotal, multiple vouchers stacking order, refund of partially discounted items.
 - Update API contract docs for every money field added/changed.
 - Claims that "X is currently wrong" must be verified against code (`grep`, `git show`) before acting; survey docs go stale.
