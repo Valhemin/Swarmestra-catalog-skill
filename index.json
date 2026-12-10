@@ -61,7 +61,8 @@
    "skills": [
     "spec-driven-dev",
     "data-integrity",
-    "mcp-gateway-security"
+    "mcp-gateway-security",
+    "contract-testing"
    ]
   },
   {
@@ -80,7 +81,9 @@
     "ai-code-review",
     "production-readiness",
     "event-driven-audit",
-    "data-integrity"
+    "data-integrity",
+    "degradation-and-gray-release",
+    "cache-consistency"
    ]
   },
   {
@@ -107,7 +110,10 @@
     "production-readiness",
     "data-integrity",
     "event-driven-audit",
-    "money-handling"
+    "money-handling",
+    "cache-consistency",
+    "degradation-and-gray-release",
+    "contract-testing"
    ]
   },
   {
@@ -335,7 +341,8 @@
     "prototype",
     "context-engineering",
     "spec-driven-dev",
-    "playwright-pom"
+    "playwright-pom",
+    "contract-testing"
    ]
   },
   {
@@ -563,7 +570,9 @@
     "bug-report-writing",
     "release-readiness",
     "test-data-cleanup",
-    "playwright-pom"
+    "playwright-pom",
+    "degradation-and-gray-release",
+    "contract-testing"
    ]
   },
   {
@@ -724,7 +733,9 @@
    "skills": [
     "systematic-debugging",
     "production-readiness",
-    "event-driven-audit"
+    "event-driven-audit",
+    "degradation-and-gray-release",
+    "cache-consistency"
    ]
   },
   {
@@ -841,18 +852,18 @@
    "id": "backend-evidence-block",
    "name": "Evidence block on done",
    "category": "Quality",
-   "default": "on",
+   "default": "off",
    "description": "Every \"done\" claim on code work carries a 4-line evidence block with real command output",
-   "when": "",
+   "when": "team wants a fixed 4-line evidence block (Swarmestra already injects its own evidence rule)",
    "source": ""
   },
   {
    "id": "backend-logging-pii",
    "name": "Logging and PII",
    "category": "Security",
-   "default": "on",
+   "default": "off",
    "description": "Structured logs with trace ids, no PII/secrets in logs, evidence, docs or transcripts",
-   "when": "",
+   "when": "code that writes logs: services, workers, APIs",
    "source": ""
   },
   {
@@ -959,7 +970,7 @@
    "name": "Security basics",
    "category": "Security",
    "default": "on",
-   "description": "No secrets, validate input",
+   "description": "No secrets, validate input, authorize every access, no PII in logs",
    "when": "",
    "source": ""
   },
@@ -1122,9 +1133,12 @@
   "ai-code-review",
   "anti-slop",
   "bug-report-writing",
+  "cache-consistency",
   "context-engineering",
+  "contract-testing",
   "copywriting",
   "data-integrity",
+  "degradation-and-gray-release",
   "event-driven-audit",
   "frontend-design",
   "mcp-gateway-security",
@@ -1148,9 +1162,12 @@
   "ai-code-review": "Senior AI-era code review and de-slopping focused on correctness, security boundaries, concurrency, and maintainability.",
   "anti-slop": "building, redesigning or reviewing a web page or UI so it looks designed, not generated: a hard floor of tells to avoid, plus a checker script to run before handing back",
   "bug-report-writing": "Write self-contained bug tickets for developers from confirmed failures - one ticket per fix, severity by user impact, expected vs actual in product words.",
+  "cache-consistency": "Cache-aside correctness, stampede/penetration/avalanche defences, distributed locks with fencing, and hot-inventory (flash sale) write paths.",
   "context-engineering": "Curate high-signal context, isolate sub-agent state, verify dependency versions, and avoid context drift.",
+  "contract-testing": "Consumer-driven contract tests and compatibility checks for service and API boundaries, so services deploy independently without shared end-to-end stands.",
   "copywriting": "When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" \"CTA copy,\" \"value proposition,\" \"tagline,\" \"hero section copy,\" \"this copy is weak,\" \"this sounds like AI,\" \"AI slop,\" \"make it sound human,\" or \"help me describe my product.\" Drafts never use AI tells like \"it's not X, it's Y\" reveals, \"no X, no Y, no Z\" lists, or sentences that trail into extra comma clauses. For email copy, see emails. For popup copy, see popups. For editing existing copy, see copy-editing. For the offer underneath the copy (bonuses, guarantees, value framing), see offers. Claims must be supportable, and a declined claim names the evidence that would unlock it. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for.",
   "data-integrity": "Concurrency-safe and retry-safe writes for backends - optimistic lock guards, multi-document updates without transactions, idempotency, async side effects, reconciliation.",
+  "degradation-and-gray-release": "Circuit breaking, graceful degradation, rate limiting, gray (canary) release and full-link load testing for services that must stay up under failure and change.",
   "event-driven-audit": "Audit or design Kafka/queue producers and consumers - delivery guarantees, idempotency, DLQ, partitions, consumer groups, schema evolution, observability.",
   "frontend-design": "Distinctive frontend UI design for HTML, CSS, React, and Tailwind: aesthetic direction, typography, layout, and anti-slop visual craft.",
   "mcp-gateway-security": "Design or review an MCP server / tool gateway that exposes business APIs to LLM agents - identity from transport, capabilities, endpoint allowlists, service keys, write confirmation, PII redaction.",

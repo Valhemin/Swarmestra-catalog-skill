@@ -41,6 +41,14 @@ Responsive: ask whether this needs a full breakpoint sweep (new screen) or just 
 - Status lifecycles (order, account): state transitions; cover each valid transition once and try the invalid ones.
 - Test low-level cases at the cheapest layer (unit/API); keep the table's UI cases for user flows (test pyramid).
 
+## Add when relevant
+- Idempotency and concurrency: same request twice, double click, two users on the last item; expected result is one effect.
+- Money/stock cases: rounding boundary, refund after partial discount, state after timeout or lost callback.
+- Test data tiers: keep base data (static fixtures), per-test data (factory) and environment config separate; derive cases from real incident and production-bug history (regression-first), and tag each case with its layer.
+
+## Microservice layering
+For service-to-service behaviour pick the layer deliberately: unit and component tests (service with its own DB and stubbed neighbours) carry most cases; consumer-driven contract tests cover the interface (see `contract-testing`); keep few end-to-end flows on a shared stand. Prefer a disposable per-run environment (containers) over a long-lived shared stand that accumulates dirty state.
+
 ## Reviewing someone else's case list
 Read the requirement and the existing specs first (name the files read). Output `| # | Group | Existing case | Suggested case |` plus "Needs clarification". Out-of-scope case -> ask, don't drop or add silently. Risks outside the 7 groups -> raise for a human, not a mandatory case.
 

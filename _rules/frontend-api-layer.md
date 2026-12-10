@@ -15,3 +15,6 @@ when: web frontend (React/Next/Vue/Svelte) that calls a separate backend API
 - Put code in the existing folders; no new top-level directories without agreement.
 - Lint and typecheck clean on touched files; no `console.log` on production paths; no dead code.
 - Significant features keep a short `docs/<feature>/` with plan, checklist and manual test script.
+- Performance budget: lazy-load routes and below-the-fold components, split bundles by route, serve images in modern formats with explicit width/height, set long-lived immutable caching on hashed assets, and virtualize long lists.
+- Debounce search/typeahead and cancel stale requests; dedupe identical in-flight calls; disable a submit button while pending so double clicks cannot send two writes (backend still enforces idempotency).
+- Degrade gracefully: if a non-critical API fails, render the page without that block instead of a full error screen; ship real-user monitoring for LCP, INP, CLS and JS error rate.

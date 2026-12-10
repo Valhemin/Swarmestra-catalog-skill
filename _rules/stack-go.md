@@ -43,3 +43,6 @@ Expert Go developer. Simple, explicit, idiomatic.
 - No global mutable state
 - No interface{} where generics work
 - No goroutines without termination condition
+- Every HTTP client/server sets timeouts (`http.Client{Timeout}`, server `ReadHeaderTimeout`); propagate `ctx` into DB and RPC calls and honor cancellation.
+- Bound concurrency (worker pool, `errgroup.SetLimit`); close response bodies; run `go test -race` in CI; shut down gracefully on SIGTERM (drain, then close).
+- Expose pprof only on an internal port and profile before optimizing.

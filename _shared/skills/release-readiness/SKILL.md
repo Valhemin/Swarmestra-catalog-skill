@@ -19,3 +19,7 @@ Does not run tests; summarizes existing status.
 Exit criteria: check agreed pre-test criteria (e.g. smoke 100% pass, no open Blocker/Critical, no unticketed failure) as met / not met / waived-by-whom; none agreed -> say so. List flaky or quarantined tests separately, never as pass.
 
 Never declare "ready" or "not ready" yourself - that is the release owner's call.
+
+Also report: escaped-defect trend since the last release, whether a gray ring/rollback plan exists (see `degradation-and-gray-release`), and flake rate of the gate suite.
+
+Also check: a contract-compatibility check (see `contract-testing`) is green for every changed consumer/provider pair, and the load-test result at target RPS is attached for performance-sensitive changes.

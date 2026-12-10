@@ -35,3 +35,11 @@ Never ship code, infrastructure, or automated workflows to production without pr
 - **Timeouts & Rollback**: PASS/FAIL (<exact revert command/flag>)
 - **Blocking Items**: <list or "None">
 ```
+
+## 4. SRE practice (Yandex SRE handbook, public postmortems)
+- Define SLIs from the user's view (successful requests, latency under a threshold) with an error budget; when the budget is spent, freeze risky releases until it recovers.
+- Postmortems are blameless and end in owned, dated action items; classify each as detect / mitigate / prevent and track them to closure. Mitigate first (rollback, switch, drain a zone), diagnose after.
+- Keep capacity headroom to survive the loss of one availability zone; verify with a drill, not a spreadsheet.
+
+## 3. Related
+Dependency fallbacks, rollout rings and capacity proof: see `degradation-and-gray-release`. Caches and locks: `cache-consistency`.

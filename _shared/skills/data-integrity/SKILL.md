@@ -50,3 +50,12 @@ Payment captures, refunds, `$inc` counters, sending messages, webhooks, consumer
 - [ ] Counters/inventory via atomic operators, never read-modify-save?
 - [ ] Idempotency key bound to payload hash and scoped per client?
 - [ ] Reconcile path exists for partial failures?
+
+## 6. Reconciliation (对账) for money and stock
+- Run a scheduled T+1 (or intraday) job comparing three sources: own ledger, internal order/stock state, and the external channel statement (payment provider, carrier, partner). Match on a shared business key, then compare amount, currency and status.
+- Classify differences: missing on one side, amount mismatch, status mismatch, duplicate. Auto-repair only the safe class (replay an idempotent callback or query the provider); everything else goes to a ticket queue with an owner and age alert.
+- Repairs are compensating entries, never edits of posted records; the ledger stays append-only and double-entry sums to zero.
+- Pair every async payment/refund with a timeout "query the provider" job so a lost callback cannot leave an order pending forever.
+- For caches, locks and hot stock see `cache-consistency`.
+- Payments are a state machine with a terminal-state table: allow only listed transitions (e.g. created -> authorized -> captured -> refunded), treat a late or out-of-order callback as a no-op or a reconcile trigger, and never regress a terminal state (payment-platform engineering on Habr).
+- Outbox relay: write the event row in the same transaction as the state change and publish with a poller using `FOR UPDATE SKIP LOCKED`; consumers stay idempotent because the relay is at-least-once.

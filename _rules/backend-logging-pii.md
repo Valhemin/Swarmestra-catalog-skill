@@ -1,8 +1,9 @@
 ---
 name: Logging and PII
 category: Security
-default: on
+default: off
 description: Structured logs with trace ids, no PII/secrets in logs, evidence, docs or transcripts
+when: code that writes logs: services, workers, APIs
 ---
 - Use the project's structured logger, never `console.log`/`print` in production paths.
 - Levels: `error` = needs investigation (5xx, integration failure, data corruption); `warn` = recovered/degraded path; `info` = business events (state transitions, payments, auth); `debug` = dev only.
@@ -14,3 +15,5 @@ description: Structured logs with trace ids, no PII/secrets in logs, evidence, d
 - Neutralize user-controlled values against log injection (strip CR/LF, encode); logs are untrusted input to viewers.
 - Wrap secrets in a type whose `repr`/`toString` hides the value; never put secrets in error details returned to callers.
 - Evidence, progress notes, test fixtures and commit messages go to git and transcripts: same rules apply. Test data uses fake emails/phones.
+- Log exceptions once, at the layer that handles them, with the cause chain and key args; do not log-and-rethrow at every layer. Never swallow an exception with an empty catch.
+- Use placeholders/parameterized messages rather than string concatenation; guard expensive debug payloads by level. Keep the full trace id on error responses for support, but never the stack trace or SQL.

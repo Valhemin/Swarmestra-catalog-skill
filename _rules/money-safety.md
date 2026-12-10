@@ -18,3 +18,4 @@ when: code computes prices, discounts, fees, currency, refunds, wallets or balan
 - Preview/quote and checkout must use the same formulas and bases; test parity between them.
 - Any formula change needs golden/snapshot tests. A red snapshot means numbers changed: stop and ask for a ruling, never update the snapshot to make it green.
 - If the formula is duplicated in another service, change both and say so.
+- Every payment/refund path needs an idempotency key, a timeout-and-query job for lost callbacks, and a periodic reconciliation against the external statement; fix differences by compensating entries, never by editing posted records.

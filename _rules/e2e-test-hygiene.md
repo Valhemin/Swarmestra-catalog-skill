@@ -15,3 +15,6 @@ when: playwright, cypress or webdriverio in the project deps, or an e2e/ folder
 - A test is done only after it has run green for real at least once.
 - Web-first assertions only; each test creates its own uniquely named data via a factory or API, never shared rows.
 - Retries only in CI, with trace on first retry. A pass-on-retry is flaky: quarantine it with an owner, never hide it.
+- Stub third-party services at the network layer; mock the clock for time-based rules; seed state through APIs rather than long UI paths.
+- Track flake rate and suite duration; failures are triaged by cause (product bug, test bug, environment, data) so they get owners.
+- Do not use e2e to verify service interfaces; cover those with contract tests and keep e2e for a few critical user journeys.

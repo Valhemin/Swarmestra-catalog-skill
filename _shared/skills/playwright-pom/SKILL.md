@@ -45,3 +45,7 @@ Move locators into the Page Object, group consecutive actions into intent method
 
 ## Feature removed or redesigned
 Ask first: removed (delete specs, pages, archive cases) or redesigned (update in place)? Never delete on assumption.
+
+## Stability extras
+- Stub or record third-party calls (payment, SMS, maps) at the network layer; assert on your own contract, not the vendor sandbox's uptime.
+- Mock the clock for time rules; seed state through API, not through long UI paths. Track suite duration and flake rate per test as metrics; a test above its time budget is split or moved down the pyramid.

@@ -29,3 +29,18 @@ An agent scans **`index.json` only** to decide what to load; it never walks the 
 4. Never load a whole category "just in case": every loaded file costs tokens on every turn.
 
 Adding content: an `on` rule must hold for every system; anything tied to a stack, domain or team workflow is `off` with a `when` line.
+
+## Standard flow (what runs by default)
+
+| Stage | Covered by |
+|---|---|
+| Clarify, criteria | app task router (criteria for non-trivial tasks), `CLARIFY:` marker; skill `spec-driven-dev` |
+| Plan | app plan-first gate (standard/risky tasks) |
+| Implement small | rules `minimal-diff`, `keep-codebase-healthy`; app code-discipline rule |
+| Test | `keep-codebase-healthy`, `verify-before-done`; stack auto-rules (`e2e-test-hygiene`, `tdd` on request); skills `test-case-planning`, `playwright-pom`, `contract-testing` |
+| Review | app self-review of the diff; independent review on risky tasks; skill `ai-code-review` |
+| Verify | app evidence rule + verifier; `verify-before-done` |
+| Security | `security-basics`, `agent-security`; skill `security-audit` |
+| Ship | `production-readiness`; skills `release-readiness`, `degradation-and-gray-release` |
+
+Default-on rules stay short and generic because they load on every turn. App built-ins are not repeated here.
