@@ -9,7 +9,7 @@ Use when two services (or a frontend and its API) evolve separately and break ea
 
 ## Method
 - The consumer records the requests it makes and the response fields it actually uses (consumer-driven contract, e.g. Pact). Only used fields are pinned, so providers stay free to add fields.
-- The provider verifies every published consumer contract in its own CI against a real instance with stubbed dependencies; a red verification blocks the merge.
+- The provider verifies every published consumer contract in its own CI against a real provider instance (Pact replays each recorded request and checks the response contains at least the expected data; stub the provider's own downstream calls); a red verification blocks the merge.
 - Publish contracts to a broker keyed by version/branch. Before deploy ask "can I deploy this version to this environment" (consumer and provider versions both verified) instead of running a shared end-to-end stand.
 - Messages and events get contracts too: schema registry with a compatibility mode (backward for consumers-first, full when both sides roll independently); never reuse or retype a field number or name.
 - HTTP APIs: diff the OpenAPI/proto spec on each PR and fail on breaking changes (removed field, narrowed type, new required input, changed enum meaning).

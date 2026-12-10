@@ -21,7 +21,7 @@ Use when adding a cache, a lock, or a counter/inventory path that must survive t
 
 ## Distributed locks
 - Prefer avoiding the lock: unique constraint, guarded update (`data-integrity`) or a queue per key.
-- If a lock is required: unique owner token, TTL longer than the worst critical section, release only if the token matches (atomic script), and a fencing token (monotonic version) checked by the resource, because TTL expiry or GC pauses can let two holders overlap.
+- If a lock is required: unique owner token, TTL longer than the worst critical section, release only if the token matches (atomic script), and a fencing token (monotonic version) checked by the resource, because TTL expiry, GC pauses or a failover to an asynchronously replicated Redis replica can let two holders overlap (Redis docs and Kleppmann's critique of Redlock; Redis TTLs also use the wall clock). If an occasional double holder is unacceptable, rely on the resource's own check, not the lock alone.
 - Lock failure must fail closed (reject or retry later), never proceed unlocked. Use the same lock key granularity as the invariant, no coarser.
 
 ## Hot inventory / flash sale (seckill)

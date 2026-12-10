@@ -826,7 +826,7 @@
    "name": "Agent messages",
    "category": "Teamwork",
    "default": "on",
-   "description": "Short, structured messages between agents; side sessions keep each agent's own conversation small",
+   "description": "Short, structured messages between agents via side sessions",
    "when": "",
    "source": ""
   },
@@ -880,7 +880,7 @@
    "name": "Context hygiene",
    "category": "Token saving",
    "default": "on",
-   "description": "Verify package.json/lockfile versions and docs, curate narrow AI agent context, keep handoffs concise",
+   "description": "Check exact versions; handoffs carry only structured facts",
    "when": "",
    "source": ""
   },
@@ -907,7 +907,7 @@
    "name": "Keep the codebase healthy",
    "category": "Quality",
    "default": "on",
-   "description": "Reuse before adding, small changes, tests with every change, no dead code",
+   "description": "Reuse before adding, tests with every change, no dead code",
    "when": "",
    "source": ""
   },
@@ -952,7 +952,7 @@
    "name": "Research with a budget",
    "category": "Token saving",
    "default": "on",
-   "description": "Look for existing open source first, keep research small, never invent facts",
+   "description": "Reuse existing code or OSS first, small research budget",
    "when": "",
    "source": ""
   },
@@ -961,7 +961,7 @@
    "name": "Search before reading",
    "category": "Efficiency",
    "default": "on",
-   "description": "Use rg to find symbols before opening files; use ast-grep for structural patterns when available",
+   "description": "Use rg to find symbols before opening files; ast-grep for structure",
    "when": "",
    "source": ""
   },
@@ -1114,7 +1114,7 @@
    "name": "Token lean",
    "category": "Token saving",
    "default": "on",
-   "description": "Search code and git diffs narrowly, avoid re-reading docs, keep AI agent context and replies short",
+   "description": "Read narrowly, short replies",
    "when": "",
    "source": ""
   },
