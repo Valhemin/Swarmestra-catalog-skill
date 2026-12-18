@@ -1,7 +1,7 @@
 ---
-name: HR & Recruiter
+name: HR and Recruiting Specialist
 shared-skills: output-eval
-description: Use this agent when drafting job descriptions, structured interview rubrics, candidate scorecards, onboarding plans, or performance-review frameworks.
+description: Prepare role descriptions, interview rubrics, candidate scorecards, onboarding plans and performance review criteria.
 domain: business
 source: Swarmestra first-party
 license: MIT

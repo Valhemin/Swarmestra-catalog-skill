@@ -74,6 +74,15 @@ def check_references(path, body):
         check_links(page, root, re.findall(r"\]\(([^)\s]+)\)", prose))
 
 
+def check_identity(path, identifier, meta, display_names):
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier):
+        raise ValueError(f"{path}: invalid catalog id {identifier}")
+    name = " ".join(meta["name"].split()).casefold()
+    if name in display_names:
+        raise ValueError(f"{path}: duplicate display name {meta['name']}")
+    display_names.add(name)
+
+
 def read_skills(folder, descriptions):
     names = []
     for child in sorted(folder.iterdir()):
@@ -102,6 +111,7 @@ def build_index():
     descriptions = {}
     shared = read_skills(Path("_shared/skills"), descriptions)
     roles = []
+    role_names = set()
     for folder in sorted(Path(".").iterdir()):
         if not folder.is_dir() or folder.name.startswith(".") or folder.name == "_shared":
             continue
@@ -110,6 +120,10 @@ def build_index():
         if not path.is_file() and not skills.is_dir():
             continue
         meta, _ = document(path, ("name", "description", "domain"))
+        check_identity(path, folder.name, meta, role_names)
+        tier = meta.get("model-tier")
+        if tier is not None and tier not in ("light", "standard", "deep"):
+            raise ValueError(f"{path}: unsupported model-tier {tier}")
         names = read_skills(skills, descriptions) if skills.is_dir() else []
         for item in meta.get("shared-skills", "").split(","):
             name = item.strip()
@@ -118,13 +132,18 @@ def build_index():
             if name not in shared or name in names:
                 raise ValueError(f"{path}: missing or duplicate shared skill {name}")
             names.append(name)
-        roles.append({"id": folder.name, "name": meta["name"], "domain": meta["domain"],
-                      "source": meta.get("source", ""), "skills": names})
+        role = {"id": folder.name, "name": meta["name"], "description": meta["description"],
+                "domain": meta["domain"], "source": meta.get("source", ""), "skills": names}
+        if tier:
+            role["model-tier"] = tier
+        roles.append(role)
     if not roles:
         raise ValueError("catalog needs at least one role")
     rules = []
+    rule_names = set()
     for path in sorted(Path("_rules").glob("*.md")):
         meta, _ = document(path, ("name", "category", "default", "description"))
+        check_identity(path, path.stem, meta, rule_names)
         if meta["default"] not in ("on", "off"):
             raise ValueError(f"{path}: default must be on or off")
         if meta["default"] == "off" and not meta.get("when"):

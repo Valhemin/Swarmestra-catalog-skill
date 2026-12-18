@@ -16,6 +16,8 @@ Câu trả lời quyết định cách ứng dụng tránh đặt trùng giờ. 
 
 Nếu bạn đang cân nhắc các phương án, chỉ cần nói “Tôi muốn trao đổi về ý tưởng trước, chưa cần viết mã.”
 
+**Ứng dụng có giúp nhân viên tiệm tóc tiết kiệm thời gian không?** Trợ lý có thể bắt đầu với một lịch trống, thiết lập giờ mở cửa rồi kiểm tra xem khách và nhân viên có thấy cùng một cuộc hẹn hay không. Tiệm có thể so sánh thời gian nhân viên dành cho việc đặt lịch trên mỗi 100 cuộc hẹn được xác nhận trước và sau khi đưa ứng dụng vào sử dụng. [Đánh giá hiệu quả của sản phẩm](_shared/skills/idea-to-app/references/product-validation.md)
+
 ## Theo dõi hoạt động và chuẩn bị phát hành
 
 **Khách thường dừng ở bước nào?** Trợ lý có thể đối chiếu số lượt bắt đầu đặt lịch, chọn giờ và nhận xác nhận với số lịch thực sự đã lưu. Trợ lý dùng dữ liệu mẫu để phát hiện các sự kiện bị bỏ sót, ghi trùng hoặc vẫn được gửi sau khi khách từ chối theo dõi. Bạn cần cho phép thu thập dữ liệu phân tích tùy chọn. Hệ thống cũng phải tôn trọng lựa chọn của từng khách hàng. [Cách đo lường](_shared/skills/product-telemetry/SKILL.md) · [Kiểm tra cách ghi nhận sự kiện](_shared/skills/product-telemetry/references/verification.md)
@@ -43,7 +45,7 @@ Nếu bạn đang cân nhắc các phương án, chỉ cần nói “Tôi muốn
 
 Khi bạn chọn một vai trò, Swarmestra đọc `ROLE.md` và sao chép toàn bộ thư mục của từng kỹ năng riêng cũng như các kỹ năng dùng chung được liệt kê trong `shared-skills`. Chẳng hạn, [Architecture Reviewer](architect-reviewer/ROLE.md) có kỹ năng riêng về [mô hình hóa nghiệp vụ](architect-reviewer/skills/domain-modeling/SKILL.md) và dùng chung [kỹ năng quản lý ngữ cảnh](_shared/skills/context-engineering/SKILL.md) với các vai trò khác. Việc gọi từng kỹ năng phụ thuộc vào yêu cầu, mô hình và cấu hình của công cụ đang sử dụng.
 
-Bạn có thể tra cứu vai trò theo `domain` và `name` trong `roles[]` của [index.json](index.json). Mỗi `id` tương ứng với một thư mục. Trường `skills` của vai trò liệt kê các kỹ năng có sẵn. Ở phiên bản 1 của định dạng chỉ mục, `skills[id]` ở cấp cao nhất chứa mô tả kỹ năng. Nếu ID nằm trong `shared`, hãy xem `_shared/skills/<id>/SKILL.md`. Các kỹ năng riêng nằm ở `<role>/skills/<id>/SKILL.md`.
+Bạn có thể tra cứu vai trò theo tên (`name`), lĩnh vực (`domain`) hoặc mô tả (`description`) trong `roles[]` của [index.json](index.json). Mỗi `id` tương ứng với một thư mục. Một số vai trò có thêm trường `model-tier` để gợi ý mức năng lực cần thiết (`light`, `standard` hoặc `deep`). Bạn chọn mô hình trong công cụ đang dùng. Trường `skills` của vai trò liệt kê các kỹ năng có sẵn. Ở phiên bản 1 của định dạng chỉ mục, `skills[id]` ở cấp cao nhất chứa mô tả kỹ năng. Nếu ID nằm trong `shared`, hãy xem `_shared/skills/<id>/SKILL.md`. Các kỹ năng riêng nằm ở `<role>/skills/<id>/SKILL.md`.
 
 Ứng dụng Swarmestra trên máy tính đồng bộ thư viện từ nhánh mặc định của kho mã. Bạn cũng có thể cài riêng các gói của bên thứ ba được liệt kê trong [marketplace.json](marketplace.json).
 
@@ -56,13 +58,39 @@ Mỗi [quy tắc](_rules) lấy tên tệp làm ID, bỏ phần mở rộng `.md
 
 Với mỗi yêu cầu, bộ định tuyến lọc các quy tắc đang bật dựa trên tên, phần mở đầu, thông tin định tuyến và đặc điểm của dự án. Nếu một quy tắc cần áp dụng cho mọi yêu cầu, hãy bật và ghim quy tắc đó trong không gian làm việc.
 
+## Dùng một vai trò trong công cụ AI khác
+
+[Công cụ xuất cấu hình](scripts/export.py) tạo thư mục dự án mới cho vai trò bạn chọn. Ví dụ, để bắt đầu xây dựng ứng dụng đặt lịch với Codex và React, hãy chạy lệnh sau từ thư mục gốc của thư viện. Bạn cần Python 3.9 trở lên.
+
+```sh
+python3 -I scripts/export.py codex fullstack-developer ../salon-codex --rule stack-react
+```
+
+Mở thư mục `salon-codex` vừa tạo trong Codex và bắt đầu một phiên mới. Kiểm tra xem hướng dẫn dự án đã ghi đúng vai trò Fullstack Developer và danh sách kỹ năng đã có `idea-to-app` chưa. Sau đó, bạn có thể dùng yêu cầu đặt lịch ở đầu bài.
+
+Để dùng công cụ khác, thay `codex` bằng giá trị ở cột thứ hai và chọn một thư mục mới nằm ngoài thư viện. Với dự án có sẵn, hãy xuất cấu hình ra thư mục riêng, đọc lại hướng dẫn rồi hợp nhất các tệp cần thiết, bao gồm cả thư mục ẩn và giấy phép đi kèm.
+
+| Công cụ | Tham số | Tệp hướng dẫn dự án | Thư mục kỹ năng |
+|---|---|---|---|
+| Codex | `codex` | `AGENTS.md` | `.agents/skills` |
+| Claude Code | `claude` | `CLAUDE.md` | `.claude/skills` |
+| Gemini CLI | `gemini` | `GEMINI.md` | `.gemini/skills` |
+| GitHub Copilot | `copilot` | `.github/copilot-instructions.md` | `.github/skills` |
+| Cursor | `cursor` | `AGENTS.md` | `.cursor/skills` |
+| OpenCode | `opencode` | `AGENTS.md` | `.opencode/skills` |
+| Antigravity | `antigravity` | `GEMINI.md` | `.agents/skills` |
+
+Bản xuất gồm hướng dẫn cho vai trò, các quy tắc bật mặc định và toàn bộ kỹ năng của vai trò cùng tài liệu đi kèm. Bạn có thể thêm từng quy tắc bằng cách lặp lại `--rule` hoặc bỏ tùy chọn này để dùng cấu hình mặc định. Danh sách quy tắc được chốt khi xuất. Ứng dụng Swarmestra trên máy tính có thể chọn quy tắc theo từng yêu cầu và đồng bộ các bản cập nhật. Bạn quản lý tài khoản, mô hình và quyền truy cập trong công cụ đang dùng.
+
+Với Gemini CLI, Copilot và Antigravity, các kỹ năng chỉ dùng khi bạn yêu cầu được lưu trong `.swarmestra/manual/`. Khi cần, hãy yêu cầu trợ lý đọc đúng đường dẫn ghi trong tệp hướng dẫn dự án.
+
 ## Đóng góp cho thư viện
 
 Xem [hướng dẫn dành cho người đóng góp và trợ lý AI](AGENTS.md) trước khi chỉnh sửa. Hãy sửa tệp nguồn rồi tạo lại chỉ mục. Với nội dung kế thừa, giữ giấy phép đi kèm và cập nhật [danh sách nguồn](SOURCES.md).
 
 | Nội dung | Cách khai báo |
 |---|---|
-| Vai trò | Tạo `<id>/ROLE.md` với `name`, `description`, `domain` và phần hướng dẫn. Ghi `shared-skills` trên một dòng, phân cách các ID bằng dấu phẩy. |
+| Vai trò | Chọn tên hiển thị riêng và ID viết thường, dùng dấu gạch nối giữa các từ. Tạo `<id>/ROLE.md` với `name`, `description`, `domain` và phần hướng dẫn. Ghi `shared-skills` trên một dòng, phân cách các ID bằng dấu phẩy. |
 | Kỹ năng | Dùng ID duy nhất trong thư viện, tối đa 64 ký tự, gồm chữ thường ASCII, chữ số và dấu gạch nối giữa các từ. Đặt `name` trùng tên thư mục. Trong `description`, mô tả công việc và thời điểm sử dụng trên một dòng. |
 | Quy tắc | Khai báo `name`, `category`, `description`, `default` và thêm `when` nếu mặc định tắt. |
 
@@ -90,7 +118,7 @@ Bài [kiểm thử tích hợp](tests/desktop-routing.mjs) cần Node.js 24 và 
 node tests/desktop-routing.mjs /path/to/desktop
 ```
 
-Bài kiểm thử mô phỏng môi trường Electron và dùng thư mục tạm để đối chiếu các tệp trong `.agents/skills` và `.claude/skills`. Các tình huống kiểm thử bao gồm chuyển vai trò, kiểm tra kỹ năng có sẵn và chọn quy tắc cho yêu cầu bằng tiếng Việt hoặc tiếng Anh. Bài kiểm thử cũng xét các yêu cầu ngoài phạm vi và thiết lập riêng của từng không gian làm việc.
+Trong môi trường Electron mô phỏng, bộ kiểm thử đối chiếu các tệp trong `.agents/skills` và `.claude/skills` với hướng dẫn mà Swarmestra chuẩn bị cho từng công cụ. Các tình huống bằng tiếng Việt và tiếng Anh kiểm tra cách ứng dụng chuyển vai trò, cung cấp kỹ năng và chọn quy tắc, kể cả khi yêu cầu nằm ngoài phạm vi hoặc dự án có thiết lập riêng. Để đánh giá câu trả lời của mô hình, hãy làm theo hướng dẫn ở phần tiếp theo.
 
 Để thử thay đổi cục bộ, bài kiểm thử dùng bộ nhớ đệm mới và đặt `SWARMESTRA_CATALOG` trỏ đến thư mục thư viện đang chỉnh sửa. Khi chạy ứng dụng từ mã nguồn, bản đã đồng bộ trong bộ nhớ đệm được ưu tiên hơn đường dẫn này.
 
@@ -103,7 +131,7 @@ Mỗi dòng trong bộ tình huống kiểm thử có hai yêu cầu. Trợ lý 
 3. Đối chiếu tệp đầu ra hoặc trạng thái thực tế với `expected`. Chỉ dùng đáp án khi chấm kết quả. Với `near_miss`, đánh giá theo chính yêu cầu đó.
 4. Khi so sánh hai phiên bản, giữ nguyên mô hình, quyền truy cập và dữ liệu đầu vào. Ghi nhận cả những lần chạy bị chặn, gọi nhầm hoặc bỏ sót kỹ năng.
 
-Kỹ năng `improve-codebase-architecture` dùng `disable-model-invocation: true` cho Claude Code và `policy.allow_implicit_invocation: false` trong `agents/openai.yaml` cho Codex. Một số công cụ chỉ hỗ trợ các trường chuẩn của Agent Skills nên có thể báo lỗi với trường riêng của Claude Code.
+Kỹ năng `improve-codebase-architecture` dùng `disable-model-invocation: true` cho Claude Code, Cursor, OpenCode và `policy.allow_implicit_invocation: false` trong `agents/openai.yaml` cho Codex. Một số công cụ chỉ hỗ trợ các trường chuẩn của Agent Skills nên có thể báo lỗi khi gặp trường mở rộng này.
 
 ### Đối chiếu kết quả đã chấm
 
@@ -122,4 +150,4 @@ Trong một thư mục kiểm thử riêng, lưu mỗi lượt chạy thành m�
 python3 -I scripts/eval.py runs.jsonl --skill agent-evals --trials 3
 ```
 
-Bỏ `--skill agent-evals` để kiểm tra toàn bộ thư viện. Lệnh trả về mã khác 0 nếu thiếu lượt chạy, có lượt bị chặn, trợ lý chọn sai kỹ năng hoặc kết quả không đạt. Một lượt có thể vừa chọn sai kỹ năng vừa cho kết quả không đạt.
+Bỏ `--skill agent-evals` để kiểm tra toàn bộ thư viện. Lệnh trả về mã khác 0 nếu thiếu lượt chạy, có lượt bị chặn, trợ lý chọn sai kỹ năng hoặc kết quả không đạt. Mỗi lượt chạy cần có tệp bằng chứng riêng. Công cụ sẽ báo lỗi nếu nhiều lượt cùng trỏ đến một tệp, kể cả qua liên kết cứng. Khi chấm, hãy đối chiếu nội dung tệp với nhật ký thực thi. Một lượt có thể vừa chọn sai kỹ năng vừa cho kết quả không đạt.

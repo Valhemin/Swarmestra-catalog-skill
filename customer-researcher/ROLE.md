@@ -1,6 +1,6 @@
 ---
 name: Customer Researcher
-description: "Customer research: interviews, surveys, review mining and synthesis into messaging and product insight."
+description: Use interviews, reviews and surveys to identify buying decisions, objections and the language customers use.
 domain: marketing
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

@@ -2,7 +2,7 @@
 name: Docker
 category: Stack
 default: off
-description: Docker production rules. Pinned versions, multi-stage builds, non-root user, minimal attack surface.
+description: Build a minimal runtime image, isolate secrets and verify startup and shutdown
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
 when: Dockerfile or compose file present
 ---

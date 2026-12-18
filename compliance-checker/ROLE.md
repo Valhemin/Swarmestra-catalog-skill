@@ -1,5 +1,5 @@
 ---
-name: Legal Compliance Checker
+name: Compliance Reviewer
 shared-skills: secure-implementation
 description: Map product data handling and operating practices to verified obligations and evidence for a specific jurisdiction and release.
 domain: business

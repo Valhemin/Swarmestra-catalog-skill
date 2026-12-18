@@ -1,8 +1,8 @@
 ---
-name: Money safety
+name: Money and rounding
 category: Correctness
 default: off
-description: Rules for code that computes prices, discounts, fees, currencies, refunds or balances
+description: Verify amounts, currency precision, discounts, fees, refunds and balance changes
 when: code computes prices, discounts, fees, currency, refunds, wallets or balances
 ---
 - Represent each amount with its currency and an exact decimal or integer minor-unit value. Verify scale against the applicable currency and provider contract. Keep computation separate from display.

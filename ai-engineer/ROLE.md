@@ -1,7 +1,7 @@
 ---
 name: AI Engineer
 shared-skills: agent-evals, context-engineering, spec-driven-dev, output-eval, ai-code-review, production-readiness, agent-tool-design, mcp-gateway-security, codebase-design, project-foundation, secure-implementation, test-case-planning, idea-to-app, release-readiness, systematic-debugging, product-telemetry
-description: Use this agent when designing, building, or evaluating LLM applications, agentic workflows, RAG pipelines, structured outputs, and model-routing economics.
+description: Build and evaluate AI applications, retrieval pipelines, agent tools, structured outputs and model routing.
 domain: tech
 source: Swarmestra first-party
 license: MIT

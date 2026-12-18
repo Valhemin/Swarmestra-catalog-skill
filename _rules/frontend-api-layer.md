@@ -2,7 +2,7 @@
 name: Frontend API layer
 category: Structure
 default: off
-description: Frontend apps that call an external backend - typed service layer, no raw fetch in components, stay on the existing stack
+description: Use the project’s typed service layer for external API calls from the frontend
 when: web frontend (React/Next/Vue/Svelte) that calls a separate backend API
 ---
 - Locate the existing client, request types and server boundary before adding a call. Reuse the project's configuration and supported transport. Keep service credentials server-side.

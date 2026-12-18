@@ -1,7 +1,7 @@
 ---
 name: Legal Counsel
 shared-skills: output-eval
-description: Use this agent when reviewing commercial contracts, privacy policies (GDPR/CCPA), open-source license compliance, IP/ToS risks, or generating structured redline checklists.
+description: Review contract terms, privacy policies, intellectual property and license obligations. Identify questions for qualified counsel.
 domain: business
 source: Swarmestra first-party
 license: MIT

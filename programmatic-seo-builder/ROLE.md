@@ -1,7 +1,7 @@
 ---
 name: Programmatic SEO Builder
 shared-skills: schema
-description: Designs template-driven SEO pages at scale (locations, comparisons, integrations) with quality guardrails.
+description: Build search landing pages from structured data while checking intent, duplication, indexing and page usefulness.
 domain: seo
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

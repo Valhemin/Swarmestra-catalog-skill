@@ -7,7 +7,9 @@ Read the requested task, then look up the role and available skills in [index.js
 | Task | Start here | Verify |
 |---|---|---|
 | Role discovery or install | [Index builder](scripts/index.py) and the affected ROLE.md | One shared implementation, installed resources, no broken skill names |
+| Standalone clients | [Role exporter](scripts/export.py) and [desktop integration](tests/desktop-routing.mjs) | Confirm client discovery paths, explicit invocation, default and selected rules, complete resources and existing project protection. Test model outcomes separately |
 | Plain-language app request | [Idea to app](_shared/skills/idea-to-app/SKILL.md) and [booking example](_shared/skills/idea-to-app/references/booking.md) | One role can deliver, test and explain launch gaps. Exploration respects its scope |
+| Product value and first use | [Product validation](_shared/skills/idea-to-app/references/product-validation.md) | Compare with current practice, try setup without preloaded records, check the recipient's view and distinguish user feedback from a rehearsal |
 | New project | [Project foundation](_shared/skills/project-foundation/SKILL.md) and [first feature](_shared/skills/project-foundation/references/first-feature.md) | Clean setup, main action and recovery |
 | Code, comments and API docs | [Implementation guide](_shared/skills/codebase-design/references/implementation.md) | Examples match behavior, important constraints are explicit |
 | Feature, module or route | [Modular rule](_rules/modular-design.md) and [codebase design](_shared/skills/codebase-design/SKILL.md) | Public entry, allowed dependencies, existing callers |

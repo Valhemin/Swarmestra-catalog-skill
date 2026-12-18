@@ -30,16 +30,25 @@ registerHooks({
 })
 
 process.env.SWARMESTRA_CATALOG = catalog
-const { valid } = await load('catalog')
+const { valid, REPO } = await load('catalog')
+const { claudeSystemPrompt } = await load('prompt-profile')
+const { claudeArgs } = await load('runtime')
+const { PROVIDERS } = await load('providers')
 const { installSkills, MANIFEST } = await load('roles')
 const { registerMainLibrary } = await load('main-library')
 const { createChatRoutes } = await load('main-routes')
 const { EXT_DEFAULTS, setItem, pinKey } = await load('extensions')
-const { parseMarketplaceFeed } = await load('marketplace')
+const { parseMarketplaceFeed, MARKETPLACE_URL } = await load('marketplace')
 
 const booking = 'Mình chỉ có ý tưởng làm app đặt lịch cho tiệm tóc, làm giúp mình'
 const cases = [
   [booking, 'project-start'],
+  ['Tôi muốn làm phần mềm quản lý kho cho cửa hàng', 'project-start'],
+  ['Tạo ứng dụng quản lý phòng trọ', 'project-start'],
+  ['Mình muốn làm một ứng dụng ghi chú cá nhân', 'project-start'],
+  ['Xây dựng sản phẩm từ ý tưởng này giúp mình', 'project-start'],
+  ['Can we open the app to customers?', 'production-readiness'],
+  ['Ứng dụng đã sẵn sàng đón khách chưa?', 'production-readiness'],
   ['đủ những gì cần thiết khi đưa sản phẩm lên production chưa', 'production-readiness'],
   ['Có thể mở bán cho mọi người chưa?', 'production-readiness'],
   ['Is my app ready to go live?', 'production-readiness'],
@@ -107,6 +116,8 @@ function verifyRules(library, workspace) {
   for (const row of index.rules) {
     assert.equal(rules.get(row.id)?.name, row.name, row.id)
     assert.equal(rules.get(row.id).defaultOn, row.default === 'on', row.id)
+    assert.equal(rules.get(row.id).description, row.description, row.id)
+    assert.equal(rules.get(row.id).category, row.category, row.id)
   }
   const prompt = task => library.rulesPrompt(workspace, 'codex', task, workspace)
   const includes = (result, id) => {
@@ -122,7 +133,7 @@ function verifyRules(library, workspace) {
       }
     }
   }
-  for (const task of ['Hãy nghĩ ý tưởng marketing cho tiệm tóc', 'Brainstorm a product name']) {
+  for (const task of ['Hãy nghĩ ý tưởng marketing cho tiệm tóc', 'Brainstorm a product name', 'Đặt tên sản phẩm']) {
     assert.ok(!includes(prompt(task), 'project-start'), task + ' triggered app setup')
   }
   return (task, id) => includes(prompt(task), id)
@@ -139,6 +150,12 @@ function verifyInstallations(library, workspace) {
   for (const expected of index.roles) {
     const role = roles.find(item => item.id === expected.id)
     assert.ok(role, expected.id)
+    for (const field of ['name', 'description', 'domain', 'source']) {
+      assert.equal(role[field], expected[field], role.id + ' ' + field)
+    }
+    assert.equal(role.modelTier, expected['model-tier'], role.id)
+    const raw = readFileSync(join(catalog, role.id, 'ROLE.md'), 'utf8').replaceAll('\r\n', '\n')
+    assert.equal(role.prompt, raw.slice(raw.indexOf('\n---\n') + 5).trim(), role.id)
     assert.deepEqual(role.skillDirs.map(dir => basename(dir)).sort(), [...expected.skills].sort())
     installSkills(role, workspace)
     const prompts = scenarios.filter(scenario => scenario.role === role.id)
@@ -187,7 +204,7 @@ function verifyInstallations(library, workspace) {
   library.applyForOtherCli(workspace, workspace, booking, builder)
   const active = join(workspace, '.agents/skills')
   for (const resource of [
-    'idea-to-app/SKILL.md', 'idea-to-app/references/booking.md',
+    'idea-to-app/SKILL.md', 'idea-to-app/references/booking.md', 'idea-to-app/references/product-validation.md',
     'project-foundation/SKILL.md', 'secure-implementation/SKILL.md',
     'test-case-planning/scripts/check_suite.py', 'release-readiness/scripts/check_evidence.py',
     'production-readiness/references/rollout.md', 'production-readiness/references/deployment.md',
@@ -199,10 +216,39 @@ function verifyInstallations(library, workspace) {
   return { roles: roles.length, installations, files, scenarioPairs: exercised.size }
 }
 
+async function verifyProviderHandoff(library, workspace) {
+  const role = library.roles().find(item => item.id === 'fullstack-developer')
+  const rule = library.allRules().find(item => item.id === 'project-start')
+  const clients = new Set([...Object.keys(PROVIDERS), 'gemini', 'github-copilot-cli', 'antigravity-acp'])
+  for (const id of clients) {
+    const cwd = mkdtempSync(join(workspace, 'client-'))
+    installSkills(role, cwd)
+    await library.applyExtensions(cwd, cwd, id, role, false, booking)
+    const prefix = id === 'claude' ? '.claude' : '.agents'
+    const installed = join(cwd, prefix, 'skills', 'idea-to-app', 'SKILL.md')
+    assert.ok(readFileSync(installed, 'utf8').includes(index.skills['idea-to-app']), id)
+    const prompt = library.rulesPrompt(cwd, id, booking, cwd)
+    if (id === 'claude') {
+      assert.equal(prompt, '')
+      const systemPrompt = claudeSystemPrompt({ role: role.prompt, safety: 'Respect the requested scope.' })
+      const args = claudeArgs({ mode: 'ask', systemPrompt, rulesFile: join(cwd, '.claude', library.RULES_FILE) })
+      const position = args.indexOf('--append-system-prompt')
+      assert.ok(position >= 0)
+      assert.ok(args[position + 1].includes(role.prompt))
+      assert.ok(args[position + 1].includes(rule.text))
+    } else {
+      assert.ok(prompt.includes(rule.text), id + ' missed project-start')
+    }
+  }
+  return clients.size
+}
+
 const scratch = mkdtempSync(join(tmpdir(), 'catalog-desktop-'))
 const workspace = mkdtempSync(join(scratch, 'project-'))
 const routes = createChatRoutes({ routeDir: () => scratch })
 try {
+  assert.equal(REPO, 'Valhemin/Swarmestra-catalog-skill')
+  assert.equal(MARKETPLACE_URL, 'https://raw.githubusercontent.com/' + REPO + '/main/marketplace.json')
   assert.ok(valid(catalog))
   const feed = readJson(join(catalog, 'marketplace.json'))
   assert.equal(parseMarketplaceFeed(feed).length, feed.packs.length)
@@ -217,12 +263,15 @@ try {
     exclude: () => {},
   })
   const results = verifyInstallations(library, workspace)
+  process.env.SWARMESTRA_E2E = '1'
+  process.env.SWARMESTRA_FAKE_CLAUDE = '1'
+  const providerHandoffs = await verifyProviderHandoff(library, scratch)
   const selected = verifyRules(library, workspace)
   settings = setItem(settings, pinKey('rule:modular-design'), true, workspace)
   assert.ok(selected('Prepare a sales email', 'modular-design'), 'pinned rule missing')
   settings = setItem(settings, 'rule:modular-design', false, workspace)
   assert.ok(!selected('Refactor API routes', 'modular-design'), 'workspace opt-out ignored')
-  console.log('Desktop catalog OK', { ...results, tasks: cases.length, overrides: 2 })
+  console.log('Desktop catalog OK', { ...results, providerHandoffs, tasks: cases.length, overrides: 2 })
 } finally {
   routes.clearSaveTimer()
   rmSync(scratch, { recursive: true, force: true })

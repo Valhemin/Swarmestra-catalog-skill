@@ -4,36 +4,45 @@
   {
    "id": "ab-test-analyst",
    "name": "A/B Test Analyst",
+   "description": "Assess a controlled experiment, check assignment and uncertainty, and recommend whether to expand a variant, investigate or collect more data.",
    "domain": "marketing",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "product-telemetry"
-   ]
+    "product-telemetry",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "accessibility-tester",
    "name": "Accessibility Tester",
+   "description": "Verify accessibility of components and end-to-end journeys with keyboard, assistive technology and automated checks.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "test-case-planning",
     "bug-report-writing",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "ads-specialist",
    "name": "Ads Specialist",
+   "description": "Choose paid acquisition channels and plan campaigns, budgets, creative tests and conversion measurement.",
    "domain": "marketing",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "ad-creative",
-    "ads"
-   ]
+    "ads",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "ai-engineer",
    "name": "AI Engineer",
+   "description": "Build and evaluate AI applications, retrieval pipelines, agent tools, structured outputs and model routing.",
    "domain": "tech",
    "source": "Swarmestra first-party",
    "skills": [
@@ -53,21 +62,25 @@
     "release-readiness",
     "systematic-debugging",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "ai-search-optimizer",
    "name": "AI Search Optimizer",
+   "description": "Improve how AI search systems find and cite content, then measure changes against a repeatable set of queries.",
    "domain": "seo",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "ai-seo",
     "schema"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "api-designer",
    "name": "API Designer",
+   "description": "Design versioned API contracts, route conventions, authorization and migration paths for existing and new consumers.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -78,11 +91,13 @@
     "codebase-design",
     "secure-implementation",
     "test-case-planning"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "architect-reviewer",
    "name": "Architecture Reviewer",
+   "description": "Review module boundaries, dependency direction, system trade-offs, scale and migration risk.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -102,11 +117,13 @@
     "app-hardening",
     "project-foundation",
     "secure-implementation"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "automation-engineer",
    "name": "Automation Engineer",
+   "description": "Build or repair workflow automations, webhooks, CI bots and integrations across services such as n8n, Zapier and Make.",
    "domain": "tech",
    "source": "Swarmestra first-party",
    "skills": [
@@ -116,11 +133,13 @@
     "secure-implementation",
     "test-case-planning",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "backend-developer",
    "name": "Backend Developer",
+   "description": "Implement and repair server APIs, business rules, persistence, jobs and service integrations.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -144,22 +163,26 @@
     "idea-to-app",
     "release-readiness",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "cloud-architect",
    "name": "Cloud Architect",
+   "description": "Design cloud boundaries, capacity, access controls and recoverable migration paths from actual workload constraints.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "spec-driven-dev",
     "production-readiness",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "code-reviewer",
    "name": "Code Reviewer",
+   "description": "Review a diff for correctness, maintainability, compatibility, security and missing behavioral tests.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -173,50 +196,60 @@
     "app-hardening",
     "secure-implementation",
     "test-case-planning"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "competitive-analyst",
    "name": "Competitive Analyst",
+   "description": "Compare competitors and their positioning, product capabilities, pricing and evidence-backed implications.",
    "domain": "marketing",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "competitor-profiling",
     "competitors"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "compliance-checker",
-   "name": "Legal Compliance Checker",
+   "name": "Compliance Reviewer",
+   "description": "Map product data handling and operating practices to verified obligations and evidence for a specific jurisdiction and release.",
    "domain": "business",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
     "secure-implementation"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "content-marketer",
    "name": "Content Marketer",
+   "description": "Plan an editorial strategy and adapt verifiable source material for search, email and social channels.",
    "domain": "marketing",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
    "skills": [
     "content-strategy"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "copywriter",
    "name": "Copywriter",
+   "description": "Draft or edit marketing copy, headlines, value propositions and calls to action for a specific audience and offer.",
    "domain": "media",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "copy-editing",
     "copywriting",
     "output-eval"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "cro-specialist",
    "name": "Conversion Optimizer (CRO)",
+   "description": "Identify friction in landing pages, registration, onboarding and paywalls. Prioritize changes and define conversion experiments.",
    "domain": "marketing",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
@@ -224,40 +257,49 @@
     "onboarding",
     "paywalls",
     "popups",
-    "signup"
-   ]
+    "signup",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "customer-researcher",
    "name": "Customer Researcher",
+   "description": "Use interviews, reviews and surveys to identify buying decisions, objections and the language customers use.",
    "domain": "marketing",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "customer-research"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "customer-success",
    "name": "Customer Success Manager",
+   "description": "Plan customer onboarding, adoption reviews, renewals and responses to accounts showing signs of churn.",
    "domain": "business",
    "source": "Swarmestra first-party",
    "skills": [
     "output-eval"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "data-analyst",
    "name": "Data Analyst",
+   "description": "Write analytical SQL, investigate metric changes and explain funnel, cohort and retention results with explicit denominators.",
    "domain": "product",
    "source": "Swarmestra first-party",
    "skills": [
     "output-eval",
     "context-engineering"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "data-engineer",
    "name": "Data Engineer",
+   "description": "Build and verify batch or streaming pipelines, warehouse models, migrations, data contracts and quality checks.",
    "domain": "tech",
    "source": "Swarmestra first-party",
    "skills": [
@@ -268,21 +310,25 @@
     "secure-implementation",
     "test-case-planning",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "database-optimizer",
    "name": "Database Optimizer",
+   "description": "Diagnose query latency, contention and scaling problems while preserving correctness and compatibility.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "data-integrity",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "debugger",
    "name": "Debugger",
+   "description": "Reproduce a defect, isolate its cause and verify a targeted repair across affected callers.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -290,11 +336,13 @@
     "xerj-hub",
     "systematic-debugging",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "design-reviewer",
    "name": "Design Reviewer",
+   "description": "Review interface usability, accessibility, visual consistency and missing states using a working screen, screenshot or diff.",
    "domain": "design",
    "source": "aicoworker (user library); https://github.com/cuellarfr/design-skills @ 7e25e66e87f64f9d3dea22198f9e29937e7c48f5; https://github.com/humbleteam/design-review @ d1e2e8593c5d29d6fd36cf3891a67b2b4f5fd3a9; https://github.com/jakubkrehel/skills @ 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63",
    "skills": [
@@ -306,11 +354,13 @@
     "visual-design-critique",
     "visual-qa-playwright",
     "anti-slop"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "design-system-engineer",
    "name": "Design System Engineer",
+   "description": "Develop and maintain design tokens, shared component contracts, themes, contribution rules and DESIGN.md.",
    "domain": "design",
    "source": "aicoworker (user library); https://github.com/cuellarfr/design-skills @ 7e25e66e87f64f9d3dea22198f9e29937e7c48f5; https://github.com/nextlevelbuilder/ui-ux-pro-max-skill @ 28327f2f214d31bbd7555ed0c012a5df6484ed96; https://github.com/anthropics/skills @ dbd4588f9e1033efb41dad4bef2f7947c8993d44",
    "skills": [
@@ -319,11 +369,13 @@
     "theme-factory",
     "token-architecture",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "devops-engineer",
    "name": "DevOps Engineer",
+   "description": "Build and verify CI pipelines, infrastructure changes, artifact provenance and recoverable deployments.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -333,61 +385,74 @@
     "release-readiness",
     "test-case-planning",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "dx-engineer",
    "name": "DX Engineer",
+   "description": "Improve developer onboarding, SDK ergonomics, project navigation and feedback from build or test tools.",
    "domain": "tech",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
     "context-engineering",
     "codebase-design",
     "project-foundation"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "ecommerce-specialist",
    "name": "E-commerce Specialist",
+   "description": "Improve storefronts, product pages, merchandising, checkout and post-purchase retention using sales and customer evidence.",
    "domain": "marketing",
    "source": "Swarmestra first-party",
    "skills": [
     "copywriting",
     "output-eval",
     "money-handling"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "email-marketer",
    "name": "Email Marketer",
+   "description": "Plan lifecycle campaigns and prospecting sequences with audience rules, deliverability checks and measurable outcomes.",
    "domain": "marketing",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "cold-email",
     "emails",
-    "sms"
-   ]
+    "sms",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "feedback-synthesizer",
    "name": "Feedback Synthesizer",
+   "description": "Group user feedback by outcome and impact, distinguish defects from requests and turn evidence into verifiable product changes.",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
     "bug-report-writing",
     "test-case-planning"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "financial-analyst",
    "name": "Financial Analyst",
+   "description": "Build and reconcile forecasts, cash flow models, budgets and variance analyses. Show assumptions and sensitivity to key inputs.",
    "domain": "business",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "frontend-developer",
    "name": "Frontend Developer",
+   "description": "Build or fix web screens, reusable components, navigation and client data flows within an existing design system.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -407,11 +472,13 @@
     "idea-to-app",
     "release-readiness",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "fullstack-developer",
    "name": "Fullstack Developer",
+   "description": "Build a working app from a plain-language idea or repair a feature across UI, API and storage. Own testing, security and release assessment.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -437,104 +504,125 @@
     "test-data-cleanup",
     "ai-code-review",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "growth-marketer",
    "name": "Growth Marketer",
+   "description": "Design and measure acquisition, retention and referral loops for a particular product and audience.",
    "domain": "marketing",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "launch",
     "marketing-ideas",
     "marketing-loops",
-    "referrals"
-   ]
+    "referrals",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "hr-recruiter",
-   "name": "HR & Recruiter",
+   "name": "HR and Recruiting Specialist",
+   "description": "Prepare role descriptions, interview rubrics, candidate scorecards, onboarding plans and performance review criteria.",
    "domain": "business",
    "source": "Swarmestra first-party",
    "skills": [
     "output-eval"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "incident-responder",
    "name": "Incident Responder",
+   "description": "Coordinate an operational or security incident, preserve evidence, limit impact and verify recovery.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "systematic-debugging",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "interaction-designer",
    "name": "Interaction Designer",
+   "description": "Specify navigation, input, focus, feedback and recovery across keyboard, touch and responsive layouts.",
    "domain": "design",
    "source": "https://github.com/cuellarfr/design-skills @ 7e25e66e87f64f9d3dea22198f9e29937e7c48f5; https://github.com/jakubkrehel/skills @ 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63",
    "skills": [
     "better-layout",
     "interaction-design"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "landing-page-copywriter",
    "name": "Landing Page Copywriter",
+   "description": "Write or improve landing-page copy, calls to action and funnel messaging for a defined audience and offer.",
    "domain": "marketing",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "copywriting"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "legal-counsel",
    "name": "Legal Counsel",
+   "description": "Review contract terms, privacy policies, intellectual property and license obligations. Identify questions for qualified counsel.",
    "domain": "business",
    "source": "Swarmestra first-party",
    "skills": [
     "output-eval"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "link-builder",
    "name": "Link Builder",
+   "description": "Find relevant editorial link opportunities, assess referring domains and draft outreach based on verifiable public mentions.",
    "domain": "seo",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "directory-submissions",
     "link-building",
     "public-relations"
-   ]
+   ],
+   "model-tier": "light"
   },
   {
    "id": "localization-specialist",
    "name": "Localization Specialist",
+   "description": "Localize interfaces, documentation and campaigns. Verify terminology, plural forms, right-to-left layouts and locale-specific formatting.",
    "domain": "product",
    "source": "Swarmestra first-party",
    "skills": [
     "output-eval",
     "anti-slop"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "marketing-analyst",
    "name": "Marketing Analyst",
+   "description": "Plan campaign tracking, compare attribution sources, reconcile conversions and interpret controlled experiments.",
    "domain": "marketing",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
-    "ab-testing",
     "analytics",
     "attribution",
     "conversion-tracking",
-    "product-telemetry"
-   ]
+    "product-telemetry",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "mobile-developer",
    "name": "Mobile Developer",
+   "description": "Build, optimize and troubleshoot iOS, Android, React Native, Expo and Flutter applications on supported devices.",
    "domain": "tech",
    "source": "Swarmestra first-party",
    "skills": [
@@ -551,50 +639,60 @@
     "idea-to-app",
     "release-readiness",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "motion-designer",
    "name": "Motion Designer",
+   "description": "Specify and review transitions, timing, interaction feedback, rendering cost and reduced-motion behavior.",
    "domain": "design",
    "source": "https://github.com/jakubkrehel/skills @ 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63",
    "skills": [
     "better-ui"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "operations-manager",
    "name": "Operations Manager",
+   "description": "Map business processes, define operating procedures, compare vendors and plan staffing against service commitments.",
    "domain": "business",
    "source": "Swarmestra first-party",
    "skills": [
     "spec-driven-dev",
     "output-eval"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "penetration-tester",
    "name": "Penetration Tester",
+   "description": "Validate defensive controls in approved test fixtures and verify remediation against explicit security requirements.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "security-audit",
     "app-hardening"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "performance-engineer",
    "name": "Performance Engineer",
+   "description": "Profile a slow user flow, isolate bottlenecks and measure improvements under a representative workload.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "systematic-debugging",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "product-designer",
    "name": "Product Designer",
+   "description": "Design a product journey from the initial user need through screen states, visual direction and implementation specifications.",
    "domain": "design",
    "source": "aicoworker (user library)",
    "skills": [
@@ -610,11 +708,13 @@
     "ui-ux-spec",
     "codebase-design",
     "idea-to-app"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "product-manager",
    "name": "Product Manager",
+   "description": "Turn user needs into product decisions, testable requirements, prioritized roadmaps and measurable launches.",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
@@ -622,33 +722,40 @@
     "idea-to-app",
     "test-case-planning",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "product-marketer",
    "name": "Product Marketer",
+   "description": "Define positioning, pricing, messaging and launch plans for a product and its target customers.",
    "domain": "marketing",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "marketing-psychology",
     "offers",
     "pricing",
-    "product-marketing"
-   ]
+    "product-marketing",
+    "ab-testing"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "programmatic-seo-builder",
    "name": "Programmatic SEO Builder",
+   "description": "Build search landing pages from structured data while checking intent, duplication, indexing and page usefulness.",
    "domain": "seo",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "programmatic-seo",
     "schema"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "project-manager",
-   "name": "Senior Project Manager",
+   "name": "Project Manager",
+   "description": "Plan a new product or existing change around user outcomes, dependencies, verification and release risk.",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
@@ -656,11 +763,13 @@
     "spec-driven-dev",
     "test-case-planning",
     "release-readiness"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "qa-expert",
    "name": "QA Engineer",
+   "description": "Plan risk-based QA, verify critical user journeys and reconcile release evidence for a specific build.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -679,11 +788,13 @@
     "production-readiness",
     "secure-implementation",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "refactoring-specialist",
    "name": "Refactoring Specialist",
+   "description": "Simplify duplicated logic, fragmented UI and tangled dependencies while preserving public behavior.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -692,11 +803,13 @@
     "codebase-design",
     "systematic-debugging",
     "contract-testing"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "release-manager",
    "name": "Release Manager",
+   "description": "Coordinate release evidence, compatibility checks, staged rollout, recovery and verified release notes.",
    "domain": "tech",
    "source": "Swarmestra first-party",
    "skills": [
@@ -708,39 +821,47 @@
     "degradation-and-gray-release",
     "test-case-planning",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "research-synthesist",
-   "name": "Research Synthesist",
+   "name": "Research Synthesis Specialist",
+   "description": "Compare sources, assess evidence quality and explain where findings agree, conflict or leave a decision uncertain.",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
     "output-eval",
     "context-engineering"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "sales-engineer",
    "name": "Sales Engineer",
+   "description": "Translate a buyer’s requirements into a technical demonstration, proof of concept and verifiable acceptance criteria.",
    "domain": "business",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "security-auditor",
    "name": "Security Auditor",
+   "description": "Review supplied control evidence, release security, access policy and compliance gaps in read-only mode.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "security-audit",
     "ai-code-review",
     "app-hardening"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "security-engineer",
    "name": "Security Engineer",
+   "description": "Implement and verify defensive controls for applications, access boundaries, CI, packages and updates.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -753,101 +874,129 @@
     "secure-implementation",
     "test-case-planning",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "seo-authority-builder",
    "name": "SEO Authority Builder",
+   "description": "Check whether author credentials, original evidence, citations and disclosures support a page’s claims.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-cannibalization-detector",
-   "name": "SEO Cannibalization Checker",
+   "name": "SEO Content Overlap Analyst",
+   "description": "Compare competing pages for search intent overlap and assess whether to differentiate, consolidate or monitor them.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-content-auditor",
    "name": "SEO Content Auditor",
+   "description": "Audit an existing article for usefulness, accuracy, originality and coverage of the reader’s search intent.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-content-planner",
    "name": "SEO Content Planner",
+   "description": "Plan search topics, briefs, internal links and a publishing schedule from audience needs and existing coverage.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-content-refresher",
    "name": "SEO Content Refresher",
+   "description": "Update aging articles by checking facts, sources, examples and changes in reader intent.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-content-writer",
    "name": "SEO Content Writer",
+   "description": "Write a source-backed article that answers a search query and fits an approved audience, brief and editorial voice.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-keyword-strategist",
    "name": "SEO Keyword Strategist",
+   "description": "Group queries by reader intent and map them to existing pages, new content needs and natural terminology.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "standard"
   },
   {
    "id": "seo-meta-optimizer",
    "name": "SEO Meta Optimizer",
+   "description": "Draft distinct page titles and meta descriptions that reflect visible content and compare how they appear in search.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "light"
   },
   {
    "id": "seo-snippet-hunter",
-   "name": "SEO Snippet Optimizer",
+   "name": "SEO Search Snippet Specialist",
+   "description": "Structure concise answers, steps and comparisons for search results and check whether the page supports each answer.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [],
+   "model-tier": "light"
   },
   {
    "id": "seo-specialist",
    "name": "SEO Specialist",
+   "description": "Audit organic discovery, crawlability, information architecture and structured data for a site or page.",
    "domain": "seo",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "seo-audit",
     "site-architecture",
     "schema"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "seo-structure-architect",
    "name": "SEO Structure Architect",
+   "description": "Improve page headings, internal links and structured data to help readers and search engines navigate related content.",
    "domain": "seo",
    "source": "https://github.com/wshobson/agents @ 0874a27b17a22e2b7c2e2bcd725768e0803cad06",
-   "skills": []
+   "skills": [
+    "schema"
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "social-media-manager",
    "name": "Social Media Manager",
+   "description": "Adapt an approved idea into posts and publishing calendars for specific social channels and audiences.",
    "domain": "media",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "social"
-   ]
+   ],
+   "model-tier": "light"
   },
   {
    "id": "sre-engineer",
-   "name": "SRE Engineer",
+   "name": "Site Reliability Engineer",
+   "description": "Define reliability targets, diagnose service degradation and verify capacity, alerting and recovery.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -856,32 +1005,39 @@
     "event-driven-audit",
     "degradation-and-gray-release",
     "cache-consistency",
+    "data-integrity",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "deep"
   },
   {
    "id": "support-responder",
-   "name": "Support Responder",
+   "name": "Customer Support Specialist",
+   "description": "Help users recover from product problems, verify outcomes and prepare private, actionable support escalations.",
    "domain": "business",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
     "bug-report-writing",
     "systematic-debugging"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "technical-writer",
    "name": "Technical Writer",
+   "description": "Maintain project instructions, AI reading routes, setup guides, API references and developer documentation.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "output-eval",
     "context-engineering"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "test-automator",
    "name": "Test Automation Engineer",
+   "description": "Implement maintainable unit, contract, integration and end-to-end tests for real product flows.",
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
@@ -897,68 +1053,79 @@
     "secure-implementation",
     "release-readiness",
     "product-telemetry"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "ui-designer",
    "name": "UI Designer",
+   "description": "Design and implement consistent product screens, components and web pages using the product’s visual language.",
    "domain": "media",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e; anti-slop skill adapted from https://github.com/Nutlope/hallmark (MIT)",
    "skills": [
     "frontend-design",
     "anti-slop",
     "codebase-design"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "ux-researcher",
    "name": "UX Researcher",
+   "description": "Plan usability research, synthesize observations, map user journeys and prioritize product questions.",
    "domain": "design",
    "source": "https://github.com/cuellarfr/design-skills @ 7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
    "skills": [
     "journey-mapping",
     "ux-research",
     "ux-strategy"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "ux-writer",
    "name": "UX Writer",
+   "description": "Write and review product labels, hints, errors, confirmations and onboarding copy across interface states.",
    "domain": "design",
    "source": "https://github.com/content-designer/ux-writing-skill @ 98cacde4ba2dd10ed28df43a8d53eef1e321c539; https://github.com/jakubkrehel/skills @ 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63",
    "skills": [
     "better-writing",
     "ux-writing"
-   ]
+   ],
+   "model-tier": "light"
   },
   {
    "id": "video-marketer",
    "name": "Video Marketer",
+   "description": "Prepare hooks, scripts, storyboards, shot lists and editing briefs for ads, product demos and social video.",
    "domain": "media",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "image",
     "video"
-   ]
+   ],
+   "model-tier": "standard"
   },
   {
    "id": "visual-designer",
    "name": "Visual Designer",
+   "description": "Create static artwork, posters and campaign visuals using the approved brand, composition and export requirements.",
    "domain": "media",
    "source": "https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b",
    "skills": [
     "brand-guidelines",
     "canvas-design"
-   ]
+   ],
+   "model-tier": "standard"
   }
  ],
  "rules": [
   {
    "id": "agent-messages",
-   "name": "Agent messages",
+   "name": "Agent communication",
    "category": "Teamwork",
    "default": "on",
-   "description": "Short, structured messages between agents via side sessions",
+   "description": "Exchange scoped tasks, evidence and replies when collaboration is authorized",
    "when": "",
    "source": ""
   },
@@ -982,28 +1149,28 @@
   },
   {
    "id": "ask-before-destructive",
-   "name": "Ask before destructive",
+   "name": "Authorization for consequential actions",
    "category": "Safety",
    "default": "on",
-   "description": "Require scoped authorization for destructive and external actions",
+   "description": "Check authorization before destructive changes, external messages, spending or publication",
    "when": "",
    "source": ""
   },
   {
    "id": "backend-evidence-block",
-   "name": "Evidence block on done",
+   "name": "Verification summary",
    "category": "Quality",
    "default": "off",
-   "description": "Four-line handoff with observed checks and remaining gaps",
+   "description": "Summarize changes, checks, observed results and remaining gaps in four lines",
    "when": "team wants a fixed 4-line evidence block (Swarmestra already injects its own evidence rule)",
    "source": ""
   },
   {
    "id": "backend-logging-pii",
-   "name": "Logging and PII",
+   "name": "Logging and sensitive data",
    "category": "Security",
    "default": "off",
-   "description": "Structured logs with trace ids, no PII/secrets in logs, evidence, docs or transcripts",
+   "description": "Use structured logs and trace IDs while keeping private data and secrets out of diagnostics",
    "when": "services, workers or APIs that write logs",
    "source": ""
   },
@@ -1039,7 +1206,7 @@
    "name": "Frontend API layer",
    "category": "Structure",
    "default": "off",
-   "description": "Frontend apps that call an external backend - typed service layer, no raw fetch in components, stay on the existing stack",
+   "description": "Use the project’s typed service layer for external API calls from the frontend",
    "when": "web frontend (React/Next/Vue/Svelte) that calls a separate backend API",
    "source": ""
   },
@@ -1063,10 +1230,10 @@
   },
   {
    "id": "minimal-diff",
-   "name": "Minimal diff",
+   "name": "Focused changes",
    "category": "Quality",
    "default": "on",
-   "description": "Smallest correct change",
+   "description": "Limit changes to the behavior, dependencies and tests needed for the request",
    "when": "",
    "source": ""
   },
@@ -1081,10 +1248,10 @@
   },
   {
    "id": "money-safety",
-   "name": "Money safety",
+   "name": "Money and rounding",
    "category": "Correctness",
    "default": "off",
-   "description": "Rules for code that computes prices, discounts, fees, currencies, refunds or balances",
+   "description": "Verify amounts, currency precision, discounts, fees, refunds and balance changes",
    "when": "code computes prices, discounts, fees, currency, refunds, wallets or balances",
    "source": ""
   },
@@ -1117,10 +1284,10 @@
   },
   {
    "id": "reply-in-user-language",
-   "name": "Reply in user language",
+   "name": "Reply in the user’s language",
    "category": "Language",
    "default": "off",
-   "description": "Answer in the user's language",
+   "description": "Use the user’s language for explanations and handoff instructions",
    "when": "user writes in a language other than English",
    "source": ""
   },
@@ -1156,7 +1323,7 @@
    "name": "Docker",
    "category": "Stack",
    "default": "off",
-   "description": "Docker production rules. Pinned versions, multi-stage builds, non-root user, minimal attack surface.",
+   "description": "Build a minimal runtime image, isolate secrets and verify startup and shutdown",
    "when": "Dockerfile or compose file present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1279,10 +1446,10 @@
   },
   {
    "id": "tdd",
-   "name": "Tdd",
+   "name": "Test-driven development (TDD)",
    "category": "Testing",
    "default": "off",
-   "description": "Write the failing test first",
+   "description": "Reproduce the missing behavior with a failing test before implementing the fix",
    "when": "the team asks for test-first development",
    "source": ""
   },
@@ -1297,10 +1464,10 @@
   },
   {
    "id": "token-lean",
-   "name": "Token lean",
+   "name": "Concise context and replies",
    "category": "Token saving",
    "default": "on",
-   "description": "Read narrowly, short replies",
+   "description": "Read relevant material, preserve evidence and summarize long results",
    "when": "",
    "source": ""
   },
@@ -1315,6 +1482,7 @@
   }
  ],
  "shared": [
+  "ab-testing",
   "agent-evals",
   "agent-tool-design",
   "ai-code-review",
@@ -1402,7 +1570,7 @@
   "frontend-design": "Implement a responsive web interface from a brief using the product’s components, typography, tokens and visual direction.",
   "humbleteam-design-review": "Score a screenshot, page or variant comparison on a 0–4 scale and justify prioritized design decisions with visible evidence.",
   "icon-svg-generator": "Create scalable SVG app icons or favicons with a clear silhouette, valid viewBox and small-size legibility.",
-  "idea-to-app": "Turn a plain-language product idea into an app or website, including requests like “làm app giúp mình, mình không biết lập trình”. Infer acceptance criteria and own verification through handoff. Use for an initial product brief or build with little technical detail.",
+  "idea-to-app": "Turn a plain-language product idea into an app or website, including requests like “làm app giúp mình, mình không biết lập trình”. Infer acceptance criteria and own verification through handoff. Use for a new product, first-use checks or questions about whether the app solves the user's problem.",
   "image": "Create or revise marketing imagery from a visual brief and approved references. Specify crop, brand fidelity and export checks.",
   "improve-codebase-architecture": "On explicit request, identify concrete module boundaries to simplify and compare small migration options with the current design.",
   "interaction-design": "Specify how gestures, keyboard actions, feedback, transitions and recovery work through an interactive flow.",

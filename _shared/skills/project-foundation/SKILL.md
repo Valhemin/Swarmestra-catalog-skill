@@ -27,7 +27,7 @@ For the first important action define the durable success signal, one failure si
 
 ## Build and verify
 
-Implement one complete path using the actual entry point. Exercise the agreed failure, verify its state, then the successful action and its durable outcome. Keep controlled substitutes at external boundaries. Use the [worked example](references/first-feature.md) for a concrete design and checks.
+Implement one complete path using the actual entry point. Exercise the agreed failure, verify its state, then the successful action and its durable outcome. In a fresh workspace check how the first user supplies any required data through supported setup. For each handoff sign in separately as the receiving user and reopen the result. Seeded records can hide missing setup or access steps. Keep controlled substitutes at external boundaries. Use the [worked example](references/first-feature.md) for a concrete design and checks.
 
 Before the first CI run, map each critical behavior and supported platform to an independently expected case. Automate setup, isolated data, assertions, failure capture and cleanup. Check that the expected tests actually ran. Preserve initial failures and diagnose retry-only passes.
 

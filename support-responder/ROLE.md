@@ -1,5 +1,5 @@
 ---
-name: Support Responder
+name: Customer Support Specialist
 shared-skills: bug-report-writing, systematic-debugging
 description: Help users recover from product problems, verify outcomes and prepare private, actionable support escalations.
 domain: business

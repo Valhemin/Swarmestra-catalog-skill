@@ -1,7 +1,7 @@
 ---
 name: E-commerce Specialist
 shared-skills: copywriting, output-eval, money-handling
-description: Use this agent when optimizing online storefronts, product detail pages, checkout conversion, pricing/bundling, catalog merchandising, or post-purchase retention.
+description: Improve storefronts, product pages, merchandising, checkout and post-purchase retention using sales and customer evidence.
 domain: marketing
 source: Swarmestra first-party
 license: MIT

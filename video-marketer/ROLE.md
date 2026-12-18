@@ -1,6 +1,6 @@
 ---
 name: Video Marketer
-description: "Plans and scripts marketing video: hooks, scripts, storyboards, shot lists and edits for ads, social and product demos."
+description: Prepare hooks, scripts, storyboards, shot lists and editing briefs for ads, product demos and social video.
 domain: media
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

@@ -1,7 +1,7 @@
 ---
 name: Operations Manager
 shared-skills: spec-driven-dev, output-eval
-description: Use this agent when designing Standard Operating Procedures (SOPs), mapping business processes, evaluating vendors, tracking SLAs, or planning team capacity.
+description: Map business processes, define operating procedures, compare vendors and plan staffing against service commitments.
 domain: business
 source: Swarmestra first-party
 license: MIT

@@ -51,31 +51,42 @@ def check_row(row, results, cases, trials):
     if row["grade"] not in ("pass", "fail", "blocked"):
         raise ValueError("expected pass, fail or blocked")
     directory = results.parent
-    evidence = (directory / row["evidence"]).resolve()
-    if directory not in evidence.parents or not evidence.is_file() or not evidence.stat().st_size:
-        raise ValueError("expected a nonempty evidence file in the results directory")
+    relative_path = Path(row["evidence"])
+    if relative_path.is_absolute():
+        raise ValueError("expected a relative evidence path")
+    evidence = (directory / relative_path).resolve()
+    if directory not in evidence.parents or not evidence.is_file():
+        raise ValueError("expected an evidence file in the results directory")
     if evidence.samefile(results):
         raise ValueError("results require separate evidence")
-    return key, trial
+    # Alternate names and hard links still refer to the same trial artifact.
+    info = evidence.stat()
+    if not info.st_size:
+        raise ValueError("empty evidence file")
+    return key, trial, (info.st_dev, info.st_ino)
 
 
 def evaluate(path, skill, trials):
     cases = load_cases(skill)
     seen = set()
+    evidence_files = set()
     counts = Counter()
     run = None
     with path.open(encoding="utf-8") as stream:
         for number, line in enumerate(stream, 1):
             try:
                 row = json.loads(line, object_pairs_hook=unique_fields)
-                key, trial = check_row(row, path, cases, trials)
+                key, trial, file_id = check_row(row, path, cases, trials)
                 identity = (row["model"], row["revision"])
                 if run and run != identity:
                     raise ValueError("model or revision changed within one run")
                 run = identity
                 if (key, trial) in seen:
                     raise ValueError("duplicate trial")
+                if file_id in evidence_files:
+                    raise ValueError("reused evidence file across trials")
                 seen.add((key, trial))
+                evidence_files.add(file_id)
             except (ValueError, OSError) as error:
                 raise ValueError(f"line {number}: {error}") from error
 

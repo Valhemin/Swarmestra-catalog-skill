@@ -1,8 +1,8 @@
 ---
-name: Evidence block on done
+name: Verification summary
 category: Quality
 default: off
-description: Four-line handoff with observed checks and remaining gaps
+description: Summarize changes, checks, observed results and remaining gaps in four lines
 when: team wants a fixed 4-line evidence block (Swarmestra already injects its own evidence rule)
 ---
 When a team requests a fixed handoff, finish with four short lines. Include safe excerpts only.

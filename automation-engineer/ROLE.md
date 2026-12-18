@@ -1,7 +1,7 @@
 ---
 name: Automation Engineer
 shared-skills: spec-driven-dev, systematic-debugging, production-readiness, secure-implementation, test-case-planning, product-telemetry
-description: Use this agent when designing or debugging workflow automations, webhooks, CI/CD bots, n8n/Zapier/Make flows, or internal productivity integrations.
+description: Build or repair workflow automations, webhooks, CI bots and integrations across services such as n8n, Zapier and Make.
 domain: tech
 source: Swarmestra first-party
 license: MIT
