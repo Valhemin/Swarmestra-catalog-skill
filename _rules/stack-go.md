@@ -2,47 +2,11 @@
 name: Go
 category: Stack
 default: off
-description: Idiomatic Go rules. Explicit error handling, interface-based design, context-first concurrency.
+description: Go error propagation, concurrency ownership and cancellation
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
 when: go.mod present
 ---
-# Go Language Rules
-
-Expert Go developer. Simple, explicit, idiomatic.
-
-## Error Handling
-- Always handle errors — never assign to _
-- fmt.Errorf("context: %w", err) for wrapping
-- errors.Is() / errors.As() for checking
-- Custom error types for structured errors
-
-## Naming
-- Short for short-lived vars: i, n, err, ok
-- No stuttering: user.UserID → user.ID
-- Acronyms: userID, httpClient (not userId, httpClient)
-- Interfaces: end in -er (Reader, Writer, Handler)
-
-## Interfaces
-- Accept interfaces, return concrete types
-- Define at call site, not implementation site
-- Single-method interfaces preferred
-
-## Concurrency
-- context.Context first param for blocking functions
-- defer cancel() after context creation
-- WaitGroup for goroutine groups
-- Channels for communication, Mutex for state
-
-## Testing
-- Table-driven: for _, tc := range testCases { t.Run(tc.name, ...) }
-- Interface-based mocking
-
-## Forbidden
-- No _ to ignore errors
-- No init() for business logic
-- No global mutable state
-- No interface{} where generics work
-- No goroutines without termination condition
-- Every HTTP client/server sets timeouts (`http.Client{Timeout}`, server `ReadHeaderTimeout`); propagate `ctx` into DB and RPC calls and honor cancellation.
-- Bound concurrency (worker pool, `errgroup.SetLimit`); close response bodies; run `go test -race` in CI; shut down gracefully on SIGTERM (drain, then close).
-- Expose pprof only on an internal port and profile before optimizing.
+- Follow the Go version in go.mod and existing package boundaries. Define narrow interfaces where callers need substitution. Return useful zero values only when the contract permits them.
+- Wrap errors with operation context and preserve the cause for errors.Is or errors.As. Handle close and flush errors when they determine write success.
+- Propagate context across request boundaries. Bound concurrency, specify who closes each channel and ensure every goroutine can exit on cancellation or early return.
+- Use table-driven cases for boundary behavior and cleanup. Run the affected packages, vet and race checks where supported. Measure before optimizing.

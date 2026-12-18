@@ -2,7 +2,7 @@
 
 Load this to establish or diagnose the conversion moment. Section 1 is the lead-gen problem (success must be inferred from a browser signal, and every tool signals differently); it carries literal, grep-able strings for working from (A) form mechanics, (B) static page source, (C) a headless browser, and (D) a codebase. Section 2 covers the moments this repo ships tested detectors for. Section 3 is the long tail. Section 4 is ecommerce, where the problem mostly does not exist.
 
-**Fix assets.** When a finding here names a missing or wrong detection hook, the fix usually already exists in this skill. Tested listeners for 22 form and booking tools and 4 universal patterns (26 in all) live in `../assets/snippets/` (paste-in JS) and `../assets/gtm-recipes/detect/` (importable GTM containers), both pushing the canonical dataLayer event names listed in `../assets/gtm-recipes/event-map.json` (for example `gravity_form_submitted`, `typeform_form_submitted`, `calendly_event_scheduled`). Diagnose against those exact names, fix by installing those exact assets.
+Verify the installed integration and use its documented completion signal. Test with the site’s existing tag setup before rollout.
 
 ## 1. Lead gen
 
@@ -168,52 +168,9 @@ grep -rn "utm_source" -- **/*form*                              # hidden-field c
 ```
 Cross-check: dataLayer event names pushed in code must EXACTLY match predicate strings in the fetched gtm.js container - mismatch (`formSubmitted` in code vs `form_submit` in GTM) = complete silent failure.
 
-## 2. Shipped detectors: tested snippet plus importable GTM recipe
+## 2. Verify the completion event
 
-Build a merged container for any of these against any destination:
-
-```
-python3 ../scripts/build_recipe.py --tool <slug> --send <google-ads|ga4|meta|linkedin|tiktok|microsoft> [ids] -o import-me.json
-```
-
-| Slug | Tool | Moment | dataLayer event |
-|---|---|---|---|
-| `acuity-scheduling` | Acuity Scheduling | meeting booked | `acuity_appointment_scheduled` |
-| `cal-com` | Cal.com | meeting booked | `calcom_booking_successful` |
-| `calendly` | Calendly | meeting booked | `calendly_event_scheduled` |
-| `contact-form-7` | Contact Form 7 | form submission | `contact_form_7_submitted` |
-| `divi-forms` | Divi Forms | form submission | `divi_form_submitted` |
-| `elementor-forms` | Elementor Forms | form submission | `elementor_form_submitted` |
-| `fluent-forms` | Fluent Forms | form submission | `fluent_forms_submitted` |
-| `formidable-forms` | Formidable Forms | form submission | `formidable_forms_submitted` |
-| `forminator` | Forminator | form submission | `forminator_form_submitted` |
-| `framer-forms` | Framer Forms | form submission | `framer_form_submitted` |
-| `gravity-forms` | Gravity Forms | form submission | `gravity_form_submitted` |
-| `hubspot-forms` | HubSpot Forms | form submission | `hubspot_form_submitted` |
-| `jotform` | Jotform | form submission | `jotform_form_submitted` |
-| `ninja-forms` | Ninja Forms | form submission | `ninja_forms_submitted` |
-| `squarespace-forms` | Squarespace Forms | form submission | `squarespace_form_submitted` |
-| `tally` | Tally | form submission | `tally_form_submitted` |
-| `typeform` | Typeform | form submission | `typeform_form_submitted` |
-| `webflow-forms` | Webflow Forms | form submission | `webflow_form_submitted` |
-| `wix-forms` | Wix Forms | form submission | `wix_form_submitted` |
-| `wix-scheduling` | Wix Bookings | booking made | `wix_appointment_scheduled` |
-| `wpforms` | WPForms | form submission | `wpforms_form_submitted` |
-| `ws-form` | WS Form | form submission | `ws_form_submitted` |
-
-**Detection confidence.** Most of these fire on the tool's own success event or on a
-confirmed success state, which is exact. `acuity-scheduling` fires only when the snippet
-Acuity runs after a booking reports it, so it needs that snippet in Acuity too, and it
-counts package and gift certificate purchases unless the trigger filters `acuity_type` to
-`appointment`. `cal-com` also counts bookings still waiting for
-the host to confirm, marked `booking_status` `PENDING`. `hubspot-forms` also counts
-submissions HubSpot's bot filter files under Spam. `framer-forms` fires when Framer's own form
-endpoint answers its request with success. `squarespace-forms` fires only once Squarespace
-confirms the save, through its own success markers or its save request, never on the
-submit alone. `wix-forms` fires when Wix's own thank-you
-message appears inside the form, which Wix shows only after the entry is saved. It covers
-Wix's current forms with an inline thank-you message, not older Wix contact forms or forms
-set to go to another page after submitting.
+Identify the active version and compare a rejected submission, accepted submission and replay. Map the observed event to one destination action. Use approved test data and compare actual receipt against the application record.
 
 ## Universal patterns
 
@@ -250,44 +207,9 @@ Memberships Pro, Ultimate Member, Easy Digital Downloads.
 ThriveCart, ClickFunnels checkout.
 
 
-## The install shapes
+## Integration choices
 
-Work out which one applies, then act.
-
-**Shape 1. A page listener works.** The tool renders in the page and emits something
-observable: its own JS event, a success callback, or a success element appearing. Use
-`generic-ajax-form`, or write a named detector following any shipped snippet.
-
-**Shape 2. Same domain, but the moment is not a form submit.** An enrolment, a membership
-signup, a course completion. There is usually no submit event to hook. Use
-`thank-you-page` against the post-enrolment URL, or a platform hook if one exists.
-
-**Shape 3. Half the code has to go inside the vendor's own tool.** Classic Pardot forms
-are iframes served from a Salesforce domain, so nothing on the parent page can see inside
-them. The fix is code pasted into the vendor's own thank-you or completion field that
-messages out to the parent page, plus a listener that catches it. `acuity-scheduling` is
-the shipped example (`acuity-scheduling-field.html` goes in Acuity's Custom Conversion
-Tracking field, `acuity-scheduling.js` catches its message). Walk the user through
-the vendor screen; there is no snippet-only answer.
-
-**Shape 3b. The moment only the backend knows.** A SaaS signup, an account created, a
-lead an API received. No browser event exists at all, so no snippet applies and
-no GTM recipe can help. The backend has to report it (direct platform APIs or a managed
-tool that pairs a backend event with the browser's click IDs, see `server-side.md`), and
-the click ID has to be carried across from the browser session separately. Ecommerce
-purchases are not this shape; they route through `ecommerce-platforms.md`.
-
-**Shape 4. The conversion happens on a domain the user does not own.** Kajabi, Teachable,
-Thinkific, ThriveCart, hosted checkouts. Several provide a checkout tracking code field,
-so a pixel can fire. **What cannot cross is the click ID**, because it lives in a cookie
-on the user's own domain and is unreadable from the vendor's. The sale records with no
-click attached, so the ad platform cannot attribute it.
-
-Be straight about this. It is not a configuration mistake and no snippet fixes it. The
-options are cross-domain linking where the vendor supports it, or server-side capture that
-carries the identifier server to server (`server-side.md`). This is the strongest
-genuine case for server-side tracking in this skill, so it is also the one where any
-recommendation must be most carefully earned rather than assumed.
+Use a documented success event, a verified redirect or a server-side confirmation tied to a unique record. For cross-origin embeds use only a documented integration with validated sender and payload. Treat a resize or click as insufficient evidence of completion.
 
 ## When nothing here fits
 

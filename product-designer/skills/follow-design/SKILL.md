@@ -1,19 +1,11 @@
 ---
 name: follow-design
-description: Code UI according to DESIGN.md and the state spec. Missing files: stop.
+description: Implement an existing interface specification with approved components, tokens and interaction states.
 ---
+# Implement a supplied interface
 
-# Follow design
+Locate the approved screen or state spec, project tokens and corresponding components. Match the existing implementation if the brief permits it. If exact fidelity is required and the source is unavailable, identify the missing frame or token and proceed with independently verifiable work.
 
-Call before editing UI. Skip when the diff does not touch any screens.
+Map states to real data and events. Implement loading, empty, failure, recovery, success and disabled behavior where applicable. Reuse spacing, typography and color roles. Preserve keyboard order, accessible names and visible focus.
 
-1. Read `docs/design/DESIGN.md` and `docs/design/interface.md`.
-2. `ceo` gate: missing files — stop and report that `designer` is needed.
-3. `developer-personal` gate: use `docs/design/` if the task provides it. Not available: follow the existing components in the repo. Do not spawn `designer`.
-4. `developer-work` gate: use existing components. Do not introduce a new visual system. Do not call `web-seo`.
-5. When tokens exist: use them. Do not add new colors, fonts, or radii.
-6. Each component must have empty, loading, error, success, disabled, and responsive states per spec when the spec exists.
-7. Check the code just changed: accessible names, visible focus, form errors have text, images have dimensions, filter/tab state is in the URL.
-8. Spec deviations must be fixed before `verify-change`. Do not report done when it only runs.
-
-Reference: Vercel Web Interface Guidelines. Do not download the guide from the internet.
+Render at the specified sizes, test long localized text, and compare the resulting states and transitions with the reference. Report deviations with the relevant frame or component and the verification actually performed.

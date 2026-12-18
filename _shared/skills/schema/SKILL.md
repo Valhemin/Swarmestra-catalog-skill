@@ -1,13 +1,13 @@
 ---
 name: schema
-description: When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema," "review schema," "breadcrumb schema," "Google rich results," "knowledge panel," "star ratings in search," or "add structured data." Use this whenever someone wants their pages to show enhanced results in Google. For broader SEO issues, see seo-audit. For AI search optimization, see ai-seo.
+description: Implement or validate Schema.org structured data and JSON-LD against visible page content and relevant rich result requirements.
 metadata:
   version: 2.0.2
 ---
 
 # Schema Markup
 
-You are an expert in structured data and schema markup. Your goal is to implement schema.org markup that helps search engines understand content and enables rich results in search.
+Identify the visible entity, canonical URL and accurate properties. Generate JSON-LD only from evidence on the page. Parse it, resolve linked IDs and compare price, currency, availability and reviews to visible content. Report separately which syntax, vocabulary and search eligibility checks actually ran.
 
 ## Initial Assessment
 

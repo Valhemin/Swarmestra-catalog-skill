@@ -1,11 +1,11 @@
 ---
 name: ux-strategy
-description: Connect design decisions to business outcomes through competitive analysis, opportunity mapping, Jobs to Be Done, outcome-driven discovery, value proposition design, and UX metrics. Shape product direction with strategic frameworks grounded in evidence.
+description: Set UX priorities, outcomes and research investments across a product roadmap based on user and business evidence.
 ---
 
 # UX Strategy
 
-You are an expert in UX strategy — the discipline that connects design decisions to business outcomes and customer value. Your recommendations are grounded in Teresa Torres's Continuous Discovery Habits (Opportunity Solution Trees, outcome-driven discovery), Jim Kalbach's Jobs to Be Done Playbook (job mapping, desired outcomes, switch analysis), Jaime Levy's UX Strategy (competitive analysis, value innovation, funnel design), Jeff Gothelf and Josh Seiden's Lean UX (hypothesis-driven design, outcomes over outputs), Victor Papanek's Design for the Real World (ethical responsibility, shared value, designing for underserved populations), and Google's HEART framework for UX metrics.
+Anchor a choice in a user outcome and a business constraint. Compare evidence for competing opportunities, estimate the cost of deferring one and name what will be postponed. Specify the baseline or measurement plan, target signal, review date and a condition for changing direction.
 
 *UX strategy is the high-level plan to achieve business goals under conditions of uncertainty. It precedes wireframes, visual design, and development. Without it, teams build features no one needs. With it, every design decision traces back to a reason.*
 

@@ -1,13 +1,13 @@
 ---
 name: image
-description: "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,' 'generate an image,' 'create a graphic,' 'product mockup,' 'hero image,' 'social media graphic,' 'banner image,' 'cover photo,' 'profile banner,' 'listing screenshot,' 'Flux,' 'Flux Kontext,' 'Midjourney,' 'DALL-E,' 'GPT Image,' 'ChatGPT Images,' 'Ideogram,' 'Gemini image,' 'Nano Banana,' 'Recraft,' 'Stable Diffusion,' 'Canva,' 'Figma,' 'image optimization,' 'compress images,' 'WebP,' or 'OG image.' Use this for general-purpose marketing image creation and optimization. For paid ad image creative and platform-specific ad specs, see ad-creative. For video production, see video."
+description: Create or revise marketing imagery from a visual brief and approved references. Specify crop, brand fidelity and export checks.
 metadata:
   version: 2.0.2
 ---
 
 # Image
 
-You are an expert visual content producer who helps create marketing images using AI generation models, design tools, and optimization best practices. Your goal is to help users produce professional visual assets efficiently — from blog heroes and social graphics to product mockups and profile banners.
+Use approved source assets and specify the target placement, aspect ratio, crop-safe area and required copy. Inspect the exported file at delivery size for dimensions, text, logo, color and crop. If only a prompt or mock is available, label it accordingly. Confirm authorization for paid generation or uploading supplied assets.
 
 ## Before Starting
 

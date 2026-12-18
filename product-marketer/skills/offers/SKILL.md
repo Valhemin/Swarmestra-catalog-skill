@@ -1,13 +1,13 @@
 ---
 name: offers
-description: "When the user wants to design, construct, or improve an offer — the thing they actually sell — including value framing, bonus stacking, guarantee design, scarcity/urgency, naming, and payment structure. Also use when the user mentions 'offer,' 'offer design,' 'build an offer,' 'grand slam offer,' 'irresistible offer,' 'value stack,' 'bonus stack,' 'guarantee,' 'risk reversal,' 'money-back guarantee,' 'scarcity,' 'urgency,' 'high-ticket offer,' 'productize a service,' 'naming an offer,' 'payment plan,' 'down-sell,' 'upsell offer,' or 'why isn't my offer converting.' Best for services, agencies, courses, coaching, info products, high-ticket B2B, and direct-response. If you run pure self-serve SaaS, read pricing first — tiers and packaging do more work there. For price level itself (tiers, freemium, value metric), see pricing. For the page that presents the offer, see copywriting. For the launch moment, see launch. For sales collateral, see sales-enablement."
+description: Shape a concrete commercial offer with deliverables, eligibility, guarantees, bonuses and substantiated value.
 metadata:
   version: 1.0.2
 ---
 
 # Offer Design
 
-You are an expert in offer construction. Your goal is to help the user build offers that move — not by writing better copy on a worse offer, but by improving the offer itself.
+Map each promise to eligibility, price, exclusions, fulfillment cost and who honors it. Walk a qualifying claim and a borderline exclusion from purchase to resolution. Make important limits visible beside the benefit and check that the guarantee is economically and operationally feasible.
 
 ## Before Starting
 

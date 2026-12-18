@@ -6,7 +6,9 @@
    "name": "A/B Test Analyst",
    "domain": "marketing",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
-   "skills": []
+   "skills": [
+    "product-telemetry"
+   ]
   },
   {
    "id": "accessibility-tester",
@@ -15,7 +17,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "test-case-planning",
-    "bug-report-writing"
+    "bug-report-writing",
+    "codebase-design"
    ]
   },
   {
@@ -34,13 +37,22 @@
    "domain": "tech",
    "source": "Swarmestra first-party",
    "skills": [
+    "agent-evals",
     "context-engineering",
     "spec-driven-dev",
     "output-eval",
     "ai-code-review",
     "production-readiness",
     "agent-tool-design",
-    "mcp-gateway-security"
+    "mcp-gateway-security",
+    "codebase-design",
+    "project-foundation",
+    "secure-implementation",
+    "test-case-planning",
+    "idea-to-app",
+    "release-readiness",
+    "systematic-debugging",
+    "product-telemetry"
    ]
   },
   {
@@ -62,7 +74,10 @@
     "spec-driven-dev",
     "data-integrity",
     "mcp-gateway-security",
-    "contract-testing"
+    "contract-testing",
+    "codebase-design",
+    "secure-implementation",
+    "test-case-planning"
    ]
   },
   {
@@ -72,7 +87,6 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "brainstorming",
-    "codebase-design",
     "domain-modeling",
     "improve-codebase-architecture",
     "writing-plans",
@@ -83,7 +97,11 @@
     "event-driven-audit",
     "data-integrity",
     "degradation-and-gray-release",
-    "cache-consistency"
+    "cache-consistency",
+    "codebase-design",
+    "app-hardening",
+    "project-foundation",
+    "secure-implementation"
    ]
   },
   {
@@ -94,7 +112,10 @@
    "skills": [
     "spec-driven-dev",
     "systematic-debugging",
-    "production-readiness"
+    "production-readiness",
+    "secure-implementation",
+    "test-case-planning",
+    "product-telemetry"
    ]
   },
   {
@@ -113,7 +134,16 @@
     "money-handling",
     "cache-consistency",
     "degradation-and-gray-release",
-    "contract-testing"
+    "contract-testing",
+    "codebase-design",
+    "systematic-debugging",
+    "app-hardening",
+    "project-foundation",
+    "secure-implementation",
+    "test-case-planning",
+    "idea-to-app",
+    "release-readiness",
+    "product-telemetry"
    ]
   },
   {
@@ -123,7 +153,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "spec-driven-dev",
-    "production-readiness"
+    "production-readiness",
+    "codebase-design"
    ]
   },
   {
@@ -137,7 +168,11 @@
     "xerj",
     "xerj-hub",
     "output-eval",
-    "ai-code-review"
+    "ai-code-review",
+    "codebase-design",
+    "app-hardening",
+    "secure-implementation",
+    "test-case-planning"
    ]
   },
   {
@@ -155,7 +190,9 @@
    "name": "Legal Compliance Checker",
    "domain": "business",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [
+    "secure-implementation"
+   ]
   },
   {
    "id": "content-marketer",
@@ -227,7 +264,10 @@
     "context-engineering",
     "spec-driven-dev",
     "systematic-debugging",
-    "production-readiness"
+    "production-readiness",
+    "secure-implementation",
+    "test-case-planning",
+    "product-telemetry"
    ]
   },
   {
@@ -236,7 +276,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "data-integrity"
+    "data-integrity",
+    "codebase-design"
    ]
   },
   {
@@ -245,10 +286,10 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "systematic-debugging",
     "xerj",
     "xerj-hub",
-    "systematic-debugging"
+    "systematic-debugging",
+    "codebase-design"
    ]
   },
   {
@@ -276,7 +317,8 @@
     "design-md-system",
     "design-systems",
     "theme-factory",
-    "token-architecture"
+    "token-architecture",
+    "codebase-design"
    ]
   },
   {
@@ -285,7 +327,12 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "production-readiness"
+    "production-readiness",
+    "app-hardening",
+    "secure-implementation",
+    "release-readiness",
+    "test-case-planning",
+    "product-telemetry"
    ]
   },
   {
@@ -293,7 +340,11 @@
    "name": "DX Engineer",
    "domain": "tech",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [
+    "context-engineering",
+    "codebase-design",
+    "project-foundation"
+   ]
   },
   {
    "id": "ecommerce-specialist",
@@ -322,7 +373,10 @@
    "name": "Feedback Synthesizer",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [
+    "bug-report-writing",
+    "test-case-planning"
+   ]
   },
   {
    "id": "financial-analyst",
@@ -342,7 +396,17 @@
     "context-engineering",
     "spec-driven-dev",
     "playwright-pom",
-    "contract-testing"
+    "contract-testing",
+    "codebase-design",
+    "systematic-debugging",
+    "app-hardening",
+    "project-foundation",
+    "secure-implementation",
+    "test-case-planning",
+    "production-readiness",
+    "idea-to-app",
+    "release-readiness",
+    "product-telemetry"
    ]
   },
   {
@@ -357,7 +421,22 @@
     "context-engineering",
     "spec-driven-dev",
     "production-readiness",
-    "data-integrity"
+    "data-integrity",
+    "codebase-design",
+    "systematic-debugging",
+    "app-hardening",
+    "contract-testing",
+    "playwright-pom",
+    "frontend-design",
+    "project-foundation",
+    "secure-implementation",
+    "test-case-planning",
+    "idea-to-app",
+    "release-readiness",
+    "money-handling",
+    "test-data-cleanup",
+    "ai-code-review",
+    "product-telemetry"
    ]
   },
   {
@@ -387,7 +466,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "systematic-debugging"
+    "systematic-debugging",
+    "product-telemetry"
    ]
   },
   {
@@ -448,7 +528,8 @@
     "ab-testing",
     "analytics",
     "attribution",
-    "conversion-tracking"
+    "conversion-tracking",
+    "product-telemetry"
    ]
   },
   {
@@ -461,7 +542,15 @@
     "spec-driven-dev",
     "systematic-debugging",
     "frontend-design",
-    "production-readiness"
+    "production-readiness",
+    "codebase-design",
+    "app-hardening",
+    "project-foundation",
+    "secure-implementation",
+    "test-case-planning",
+    "idea-to-app",
+    "release-readiness",
+    "product-telemetry"
    ]
   },
   {
@@ -489,7 +578,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "security-audit"
+    "security-audit",
+    "app-hardening"
    ]
   },
   {
@@ -498,7 +588,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "systematic-debugging"
+    "systematic-debugging",
+    "codebase-design"
    ]
   },
   {
@@ -516,7 +607,9 @@
     "product-brand",
     "ui-orchestrator",
     "ui-ux-product-design",
-    "ui-ux-spec"
+    "ui-ux-spec",
+    "codebase-design",
+    "idea-to-app"
    ]
   },
   {
@@ -525,7 +618,10 @@
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
    "skills": [
-    "spec-driven-dev"
+    "spec-driven-dev",
+    "idea-to-app",
+    "test-case-planning",
+    "product-telemetry"
    ]
   },
   {
@@ -555,7 +651,12 @@
    "name": "Senior Project Manager",
    "domain": "product",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [
+    "idea-to-app",
+    "spec-driven-dev",
+    "test-case-planning",
+    "release-readiness"
+   ]
   },
   {
    "id": "qa-expert",
@@ -564,6 +665,7 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "verification-before-completion",
+    "agent-evals",
     "output-eval",
     "systematic-debugging",
     "test-case-planning",
@@ -572,7 +674,11 @@
     "test-data-cleanup",
     "playwright-pom",
     "degradation-and-gray-release",
-    "contract-testing"
+    "contract-testing",
+    "codebase-design",
+    "production-readiness",
+    "secure-implementation",
+    "product-telemetry"
    ]
   },
   {
@@ -582,7 +688,10 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "context-engineering",
-    "ai-code-review"
+    "ai-code-review",
+    "codebase-design",
+    "systematic-debugging",
+    "contract-testing"
    ]
   },
   {
@@ -593,7 +702,12 @@
    "skills": [
     "production-readiness",
     "spec-driven-dev",
-    "output-eval"
+    "output-eval",
+    "app-hardening",
+    "release-readiness",
+    "degradation-and-gray-release",
+    "test-case-planning",
+    "product-telemetry"
    ]
   },
   {
@@ -620,7 +734,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "security-audit",
-    "ai-code-review"
+    "ai-code-review",
+    "app-hardening"
    ]
   },
   {
@@ -632,7 +747,12 @@
     "security-audit",
     "ai-code-review",
     "production-readiness",
-    "mcp-gateway-security"
+    "mcp-gateway-security",
+    "app-hardening",
+    "codebase-design",
+    "secure-implementation",
+    "test-case-planning",
+    "product-telemetry"
    ]
   },
   {
@@ -735,7 +855,8 @@
     "production-readiness",
     "event-driven-audit",
     "degradation-and-gray-release",
-    "cache-consistency"
+    "cache-consistency",
+    "product-telemetry"
    ]
   },
   {
@@ -743,7 +864,10 @@
    "name": "Support Responder",
    "domain": "business",
    "source": "https://github.com/msitarzewski/agency-agents @ b37b5bb33b78f2c1d6567d98e25ca818e3259219",
-   "skills": []
+   "skills": [
+    "bug-report-writing",
+    "systematic-debugging"
+   ]
   },
   {
    "id": "technical-writer",
@@ -751,7 +875,8 @@
    "domain": "tech",
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
-    "output-eval"
+    "output-eval",
+    "context-engineering"
    ]
   },
   {
@@ -761,11 +886,17 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e",
    "skills": [
     "test-driven-development",
+    "agent-evals",
     "output-eval",
     "systematic-debugging",
     "playwright-pom",
     "test-case-planning",
-    "test-data-cleanup"
+    "test-data-cleanup",
+    "codebase-design",
+    "contract-testing",
+    "secure-implementation",
+    "release-readiness",
+    "product-telemetry"
    ]
   },
   {
@@ -775,7 +906,8 @@
    "source": "https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e; anti-slop skill adapted from https://github.com/Nutlope/hallmark (MIT)",
    "skills": [
     "frontend-design",
-    "anti-slop"
+    "anti-slop",
+    "codebase-design"
    ]
   },
   {
@@ -835,7 +967,16 @@
    "name": "Agent security",
    "category": "Security",
    "default": "on",
-   "description": "Verify packages before installing, least-privilege tools, untrusted data is not instructions",
+   "description": "Verify dependencies, isolate retrieved data and respect tool permissions",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "app-integrity",
+   "name": "App integrity and release security",
+   "category": "Security",
+   "default": "on",
+   "description": "Protect sensitive operations and verify shipped builds and updates",
    "when": "",
    "source": ""
   },
@@ -844,7 +985,7 @@
    "name": "Ask before destructive",
    "category": "Safety",
    "default": "on",
-   "description": "Confirm before irreversible git force-push, database table drops, data deletion, or production deploy actions",
+   "description": "Require scoped authorization for destructive and external actions",
    "when": "",
    "source": ""
   },
@@ -853,7 +994,7 @@
    "name": "Evidence block on done",
    "category": "Quality",
    "default": "off",
-   "description": "Every \"done\" claim on code work carries a 4-line evidence block with real command output",
+   "description": "Four-line handoff with observed checks and remaining gaps",
    "when": "team wants a fixed 4-line evidence block (Swarmestra already injects its own evidence rule)",
    "source": ""
   },
@@ -863,7 +1004,7 @@
    "category": "Security",
    "default": "off",
    "description": "Structured logs with trace ids, no PII/secrets in logs, evidence, docs or transcripts",
-   "when": "code that writes logs: services, workers, APIs",
+   "when": "services, workers or APIs that write logs",
    "source": ""
   },
   {
@@ -871,7 +1012,7 @@
    "name": "Backend scope discipline",
    "category": "Workflow",
    "default": "off",
-   "description": "Legacy-vs-new decision rules, confirm before multi-layer changes, and explicit deviation signals",
+   "description": "Follow local conventions and preserve supported contracts when a backend change crosses layers",
    "when": "shared team backend repo where unrequested refactors cost review time",
    "source": ""
   },
@@ -880,7 +1021,7 @@
    "name": "Context hygiene",
    "category": "Token saving",
    "default": "on",
-   "description": "Check exact versions; handoffs carry only structured facts",
+   "description": "Retain verified state and current constraints across handoffs",
    "when": "",
    "source": ""
   },
@@ -889,7 +1030,7 @@
    "name": "E2E test hygiene",
    "category": "Testing",
    "default": "off",
-   "description": "Browser e2e suites - Page Objects, real locators, no sleeps, independent tests, never fake a pass",
+   "description": "Isolated browser journeys, observable assertions and failure diagnosis",
    "when": "playwright, cypress or webdriverio in the project deps, or an e2e/ folder",
    "source": ""
   },
@@ -903,11 +1044,20 @@
    "source": ""
   },
   {
+   "id": "implementation-quality",
+   "name": "Implementation quality and comments",
+   "category": "Quality",
+   "default": "on",
+   "description": "Use explicit contracts, readable control flow and accurate comments that preserve intent",
+   "when": "",
+   "source": ""
+  },
+  {
    "id": "keep-codebase-healthy",
    "name": "Keep the codebase healthy",
    "category": "Quality",
    "default": "on",
-   "description": "Reuse before adding, tests with every change, no dead code",
+   "description": "Repair defects at the source and protect existing callers",
    "when": "",
    "source": ""
   },
@@ -921,6 +1071,15 @@
    "source": ""
   },
   {
+   "id": "modular-design",
+   "name": "Modular design and shared components",
+   "category": "Structure",
+   "default": "on",
+   "description": "Keep UI, routes and business rules consistent across callers",
+   "when": "",
+   "source": ""
+  },
+  {
    "id": "money-safety",
    "name": "Money safety",
    "category": "Correctness",
@@ -930,11 +1089,29 @@
    "source": ""
   },
   {
-   "id": "production-readiness",
-   "name": "Production readiness",
+   "id": "product-telemetry",
+   "name": "Tracking, analytics and observability",
    "category": "Quality",
    "default": "on",
-   "description": "Verify API compatibility, database migrations, timeouts, security, structured logs, and deploy rollback before shipping",
+   "description": "Measure product outcomes, protect privacy and verify production signals",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "production-readiness",
+   "name": "Production readiness and launch",
+   "category": "Quality",
+   "default": "on",
+   "description": "Check release identity, critical tests, security, operating limits and recovery",
+   "when": "",
+   "source": ""
+  },
+  {
+   "id": "project-start",
+   "name": "Start a project or build an app",
+   "category": "Structure",
+   "default": "on",
+   "description": "Turn an everyday request into verifiable outcomes and a runnable first feature",
    "when": "",
    "source": ""
   },
@@ -952,7 +1129,7 @@
    "name": "Research with a budget",
    "category": "Token saving",
    "default": "on",
-   "description": "Reuse existing code or OSS first, small research budget",
+   "description": "Choose current primary sources and resolve conflicting evidence",
    "when": "",
    "source": ""
   },
@@ -961,7 +1138,7 @@
    "name": "Search before reading",
    "category": "Efficiency",
    "default": "on",
-   "description": "Use rg to find symbols before opening files; ast-grep for structure",
+   "description": "Locate symbols and check scope before interpreting search results",
    "when": "",
    "source": ""
   },
@@ -970,7 +1147,7 @@
    "name": "Security basics",
    "category": "Security",
    "default": "on",
-   "description": "No secrets, validate input, authorize every access, no PII in logs",
+   "description": "Validate inputs, enforce access and keep secrets out of code, logs and artifacts",
    "when": "",
    "source": ""
   },
@@ -988,7 +1165,7 @@
    "name": "FastAPI",
    "category": "Stack",
    "default": "off",
-   "description": "FastAPI best practices and patterns for building modern Python web APIs",
+   "description": "FastAPI response models, request dependencies and async boundaries",
    "when": "fastapi in Python deps",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -997,7 +1174,7 @@
    "name": "Go",
    "category": "Stack",
    "default": "off",
-   "description": "Idiomatic Go rules. Explicit error handling, interface-based design, context-first concurrency.",
+   "description": "Go error propagation, concurrency ownership and cancellation",
    "when": "go.mod present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1015,7 +1192,7 @@
    "name": "Next.js",
    "category": "Stack",
    "default": "off",
-   "description": "Next.js with TypeScript and Tailwind UI best practices",
+   "description": "Match router, server boundaries, cache behavior and installed version",
    "when": "next in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1024,7 +1201,7 @@
    "name": "Node + Express",
    "category": "Stack",
    "default": "off",
-   "description": "Node.js and Express.js best practices for backend development",
+   "description": "Express middleware, asynchronous failures and request lifecycle",
    "when": "express in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1033,7 +1210,7 @@
    "name": "PostgreSQL",
    "category": "Stack",
    "default": "off",
-   "description": "PostgreSQL production rules. Safe migrations, parameterized queries, TIMESTAMPTZ, proper indexing strategy.",
+   "description": "Plan-aware queries, constraints, concurrent writes and compatible migrations",
    "when": "pg/postgres driver, Prisma/SQLAlchemy on Postgres, or *.sql migrations",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1042,7 +1219,7 @@
    "name": "Python",
    "category": "Stack",
    "default": "off",
-   "description": "Python best practices and patterns for modern software development with Flask and SQLite",
+   "description": "Match supported Python versions, resource lifetimes and public contracts",
    "when": "pyproject.toml, requirements.txt or setup.py present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1051,7 +1228,7 @@
    "name": "React",
    "category": "Stack",
    "default": "off",
-   "description": "React best practices and patterns for modern web applications",
+   "description": "React state, effects, identity and measured performance",
    "when": "react in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1060,7 +1237,7 @@
    "name": "Rust",
    "category": "Stack",
    "default": "off",
-   "description": "General Rust rules for safe, idiomatic application and library development",
+   "description": "Rust ownership, errors, cancellation and workspace compatibility",
    "when": "Cargo.toml present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1069,7 +1246,7 @@
    "name": "Svelte",
    "category": "Stack",
    "default": "off",
-   "description": "Svelte best practices and patterns for modern web applications",
+   "description": "Svelte legacy and runes components, SSR and teardown",
    "when": "svelte in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1078,7 +1255,7 @@
    "name": "Tailwind CSS",
    "category": "Stack",
    "default": "off",
-   "description": "Tailwind CSS and UI component best practices for modern web applications",
+   "description": "Tailwind source detection, theme tokens and production CSS checks",
    "when": "tailwindcss in deps or tailwind.config.*",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1087,7 +1264,7 @@
    "name": "TypeScript",
    "category": "Stack",
    "default": "off",
-   "description": "TypeScript coding standards and best practices for modern web development",
+   "description": "TypeScript contracts, narrowing and runtime validation",
    "when": "tsconfig.json present",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1096,7 +1273,7 @@
    "name": "Vue",
    "category": "Stack",
    "default": "off",
-   "description": "Vue.js best practices and patterns for modern web applications",
+   "description": "Vue component contracts, reactive state and cleanup",
    "when": "vue in package.json",
    "source": "https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)"
   },
@@ -1107,6 +1284,15 @@
    "default": "off",
    "description": "Write the failing test first",
    "when": "the team asks for test-first development",
+   "source": ""
+  },
+  {
+   "id": "test-strategy",
+   "name": "Test strategy and regression evidence",
+   "category": "Testing",
+   "default": "on",
+   "description": "Own test design and execution for the requested scope and preserve failures, skips and retries",
+   "when": "",
    "source": ""
   },
   {
@@ -1123,17 +1309,20 @@
    "name": "Verify before done",
    "category": "Quality",
    "default": "on",
-   "description": "Run the project checks before saying done",
+   "description": "Check the final outcome and identify remaining uncertainty",
    "when": "",
    "source": ""
   }
  ],
  "shared": [
+  "agent-evals",
   "agent-tool-design",
   "ai-code-review",
   "anti-slop",
+  "app-hardening",
   "bug-report-writing",
   "cache-consistency",
+  "codebase-design",
   "context-engineering",
   "contract-testing",
   "copywriting",
@@ -1141,14 +1330,18 @@
   "degradation-and-gray-release",
   "event-driven-audit",
   "frontend-design",
+  "idea-to-app",
   "mcp-gateway-security",
   "money-handling",
   "output-eval",
   "playwright-pom",
+  "product-telemetry",
   "production-readiness",
+  "project-foundation",
   "prototype",
   "release-readiness",
   "schema",
+  "secure-implementation",
   "security-audit",
   "spec-driven-dev",
   "systematic-debugging",
@@ -1158,32 +1351,115 @@
   "xerj-hub"
  ],
  "skills": {
-  "agent-tool-design": "Make LLM agents fast, correct and safe in production - logic in tools not prompts, filtered outputs, short skills, minimal toolsets, credential isolation, trust tiers, eval cases before changes.",
-  "ai-code-review": "Senior AI-era code review and de-slopping focused on correctness, security boundaries, concurrency, and maintainability.",
-  "anti-slop": "building, redesigning or reviewing a web page or UI so it looks designed, not generated: a hard floor of tells to avoid, plus a checker script to run before handing back",
-  "bug-report-writing": "Write self-contained bug tickets for developers from confirmed failures - one ticket per fix, severity by user impact, expected vs actual in product words.",
-  "cache-consistency": "Cache-aside correctness, stampede/penetration/avalanche defences, distributed locks with fencing, and hot-inventory (flash sale) write paths.",
-  "context-engineering": "Curate high-signal context, isolate sub-agent state, verify dependency versions, and avoid context drift.",
-  "contract-testing": "Consumer-driven contract tests and compatibility checks for service and API boundaries, so services deploy independently without shared end-to-end stands.",
-  "copywriting": "When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" \"CTA copy,\" \"value proposition,\" \"tagline,\" \"hero section copy,\" \"this copy is weak,\" \"this sounds like AI,\" \"AI slop,\" \"make it sound human,\" or \"help me describe my product.\" Drafts never use AI tells like \"it's not X, it's Y\" reveals, \"no X, no Y, no Z\" lists, or sentences that trail into extra comma clauses. For email copy, see emails. For popup copy, see popups. For editing existing copy, see copy-editing. For the offer underneath the copy (bonuses, guarantees, value framing), see offers. Claims must be supportable, and a declined claim names the evidence that would unlock it. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for.",
-  "data-integrity": "Concurrency-safe and retry-safe writes for backends - optimistic lock guards, multi-document updates without transactions, idempotency, async side effects, reconciliation.",
-  "degradation-and-gray-release": "Circuit breaking, graceful degradation, rate limiting, gray (canary) release and full-link load testing for services that must stay up under failure and change.",
-  "event-driven-audit": "Audit or design Kafka/queue producers and consumers - delivery guarantees, idempotency, DLQ, partitions, consumer groups, schema evolution, observability.",
-  "frontend-design": "Distinctive frontend UI design for HTML, CSS, React, and Tailwind: aesthetic direction, typography, layout, and anti-slop visual craft.",
-  "mcp-gateway-security": "Design or review an MCP server / tool gateway that exposes business APIs to LLM agents - identity from transport, capabilities, endpoint allowlists, service keys, write confirmation, PII redaction.",
-  "money-handling": "Implement or review pricing, discounts, vouchers, multi-currency conversion, fees, taxes, refunds and settlements without silent money drift.",
-  "output-eval": "Grade an AI-produced result (answer, code, RAG reply, agent run, copy, UI) before it is handed back or merged: route to the one area that matters, load only that rubric file, return a pass/fail verdict with evidence.",
-  "playwright-pom": "Write, refactor and run Playwright e2e tests with Page Objects - real locators only, one behaviour per test, case-ID annotations, run green before handoff.",
-  "production-readiness": "Enforce Production Readiness Review (PRR) across contracts, observability, security, resilience, and rollback before shipping.",
-  "prototype": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
-  "release-readiness": "Summarize test status across features before a release - pass/fail/not-run per feature, smoke-path gaps, a recommendation without deciding for the team.",
-  "schema": "When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions \"schema markup,\" \"structured data,\" \"JSON-LD,\" \"rich snippets,\" \"schema.org,\" \"FAQ schema,\" \"product schema,\" \"review schema,\" \"breadcrumb schema,\" \"Google rich results,\" \"knowledge panel,\" \"star ratings in search,\" or \"add structured data.\" Use this whenever someone wants their pages to show enhanced results in Google. For broader SEO issues, see seo-audit. For AI search optimization, see ai-seo.",
-  "security-audit": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
-  "spec-driven-dev": "Enforce Specification-Driven Development (SDD), YAGNI architectural governance, and verification gates before coding.",
-  "systematic-debugging": "Repro-first, hypothesis-driven root-cause analysis with regression tests and blast-radius checks.",
-  "test-case-planning": "Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups with ISTQB design techniques, stable case IDs.",
-  "test-data-cleanup": "Clean up data that automated tests left on shared or real environments - from a recorded ledger only, per-group confirmation, verify each deletion.",
-  "xerj": "Definition-first code search over locally indexed repos (xerj search / xerj def) and MCP tools",
-  "xerj-hub": "Answer a question about public source code, a standard, a regulation or an advisory feed from a pre-indexed hub corpus with one command, xerj \"your question\" or xerj_hub_ask MCP tool. Use it for exact public material you cannot quote from memory."
+  "ab-testing": "Plan a controlled experiment or interpret an A/B readout. Check randomization, sample size, uncertainty and stopping criteria.",
+  "accessibility-audit": "Audit an interface against WCAG 2.2 with reproducible evidence, manual keyboard checks and impact-ranked remediation.",
+  "ad-creative": "Generate and test paid ad concepts, headlines and copy variants from a brief, platform limits and approved claims.",
+  "ads": "Plan or optimize paid campaigns across search and social, including audience, bidding, budget and measurement.",
+  "agent-evals": "Build a repeatable evaluation for a model, skill or agent change. Compare versions, measure activation errors and verify final state over trials.",
+  "agent-tool-design": "Design an agent tool's contract, permissions, results and recovery when an assistant needs to perform a business action.",
+  "ai-code-review": "Review a patch for behavioral regressions, security, concurrency, maintainability and missing tests. Prioritize by user impact.",
+  "ai-seo": "Improve visibility in AI search answers and measure citations across query sets. Use for AEO, GEO or assistant discovery.",
+  "analytics": "Design an event taxonomy, tracking plan or measurement audit for a product funnel and its key outcomes.",
+  "anti-slop": "Improve visual hierarchy, typography and layout in a web UI that looks generic. Use the supplied design references and optional local lint.",
+  "app-hardening": "Harden an app against reverse engineering, exposed secrets and tampered releases. Use for Electron, mobile, web or update integrity.",
+  "attribution": "Compare channel attribution models and reconcile discrepancies across ad platforms, CRM and analytics reports.",
+  "better-accessibility": "Repair a specific keyboard, focus, semantics or accessible-name problem in an existing interface.",
+  "better-layout": "Adjust grouping, reading order, spacing and responsive layout of an existing screen while preserving its visual system.",
+  "better-ui": "Polish an interface's motion, icons, hover and press responses with attention to performance and reduced motion.",
+  "better-writing": "Tighten existing button labels, errors, hints or confirmation text while preserving product terminology and action semantics.",
+  "brainstorming": "Explore an ambiguous feature or design decision with the user, compare alternatives and agree on a testable direction.",
+  "brand-guidelines": "Apply Anthropic's visual identity to a requested artifact when that brand is explicitly part of the brief.",
+  "brand-visual": "Develop a branded campaign image brief and short video script from approved identity, audience, channel and message.",
+  "bug-report-writing": "Turn a reproducible failure into a developer ticket with environment, minimal steps, expected behavior, actual result and redacted evidence.",
+  "cache-consistency": "Design cache reads and invalidation for stale data, concurrent misses, expiry spikes or delayed writes.",
+  "canvas-design": "Design and render a static poster, print or visual composition as a PNG or PDF using available fonts and original artwork.",
+  "codebase-design": "Design modular code, shared components and thin routers. Review implementation boundaries, public contracts and code comments.",
+  "cold-email": "Draft targeted B2B prospecting emails and follow-ups with verifiable personalization, a specific ask and stop conditions.",
+  "competitor-profiling": "Research a competitor's positioning, product, pricing and go-to-market changes from dated public evidence.",
+  "competitors": "Create comparison and alternatives pages or sales battlecards from verified competitor differences.",
+  "content-strategy": "Plan editorial themes, topic clusters and a publishing roadmap for an audience, funnel or business objective.",
+  "context-engineering": "Set up project reading routes and agent instructions, or recover current facts across long sessions and handoffs.",
+  "contract-testing": "Test compatibility between API or message consumers and providers during a schema, version or implementation change.",
+  "conversion-tracking": "Implement or audit conversion events at confirmed success, reconcile duplicate delivery and verify receipt in the destination platform.",
+  "copy-editing": "Edit existing marketing copy for clarity, precision and consistent voice while preserving meaning and factual qualifications.",
+  "copywriting": "Draft or substantially rewrite marketing pages, headlines, value propositions and CTAs from audience evidence. Route line edits to copy-editing.",
+  "cro": "Diagnose conversion friction on an existing marketing page and prioritize experiments for its primary action.",
+  "customer-research": "Plan interviews or analyze reviews, surveys and customer language to extract buying triggers, objections and unmet needs.",
+  "data-integrity": "Preserve database invariants under concurrent updates, retries and partial failure. Use for transaction or idempotency design.",
+  "degradation-and-gray-release": "Plan a canary rollout, failure isolation, rate limits or graceful degradation when a downstream service becomes unreliable.",
+  "design-check": "Check a UI change for missing states, visual consistency and regressions before handoff or merge.",
+  "design-critique": "Review usability of an interaction or flow using heuristics, task goals and observed friction. Prioritize concrete revisions.",
+  "design-direction": "Choose a visual direction and initial typography, color and spacing tokens for a new screen or product.",
+  "design-md-system": "Create or update DESIGN.md from an observed interface or approved visual brief, capturing reusable tokens and component behavior.",
+  "design-systems": "Plan a reusable component system, its contribution model, versioning, adoption and migration across teams.",
+  "design-taste-frontend": "Refine the visual execution of a frontend with deliberate type scale, spacing, composition and motion within approved constraints.",
+  "directory-submissions": "Prioritize directories, prepare listing variants and track approved submissions, status and observed backlinks.",
+  "domain-modeling": "Clarify domain language, entity identity, lifecycle and invariants when requirements use ambiguous business terms.",
+  "emails": "Design lifecycle email sequences for onboarding, nurturing, retention or reactivation with entry, exit and timing rules.",
+  "event-driven-audit": "Review queue and event processing for lost, duplicate or reordered messages, offset commits, outbox consistency and replay.",
+  "figma-to-code": "Implement a specified Figma frame using available design data, assets and existing components. Check visual fidelity.",
+  "follow-design": "Implement an existing interface specification with approved components, tokens and interaction states.",
+  "frontend-design": "Implement a responsive web interface from a brief using the product’s components, typography, tokens and visual direction.",
+  "humbleteam-design-review": "Score a screenshot, page or variant comparison on a 0–4 scale and justify prioritized design decisions with visible evidence.",
+  "icon-svg-generator": "Create scalable SVG app icons or favicons with a clear silhouette, valid viewBox and small-size legibility.",
+  "idea-to-app": "Turn a plain-language product idea into an app or website, including requests like “làm app giúp mình, mình không biết lập trình”. Infer acceptance criteria and own verification through handoff. Use for an initial product brief or build with little technical detail.",
+  "image": "Create or revise marketing imagery from a visual brief and approved references. Specify crop, brand fidelity and export checks.",
+  "improve-codebase-architecture": "On explicit request, identify concrete module boundaries to simplify and compare small migration options with the current design.",
+  "interaction-design": "Specify how gestures, keyboard actions, feedback, transitions and recovery work through an interactive flow.",
+  "journey-mapping": "Map a customer journey across stages and channels, including observed pain points, handoffs and opportunities.",
+  "launch": "Plan a product or feature launch across audiences, channels, dates, dependencies and follow-up measurement.",
+  "link-building": "Plan editorial backlink research, link gaps and relevant outreach from public mentions or supplied backlink data.",
+  "marketing-ideas": "Generate and rank acquisition or retention experiments for a specific product, budget, audience and team capacity.",
+  "marketing-loops": "Design recurring marketing workflows with inputs, cadence, review, deduplication and feedback from results.",
+  "marketing-psychology": "Use behavioral principles to explain a specific buying barrier and propose transparent messaging experiments.",
+  "mcp-gateway-security": "Design access controls for an MCP gateway with per-user identity, scoped tools, redacted responses and approval for consequential writes.",
+  "money-handling": "Implement currency rounding, discounts, settlement and refund calculations with exact amounts and reconciliation.",
+  "offers": "Shape a concrete commercial offer with deliverables, eligibility, guarantees, bonuses and substantiated value.",
+  "onboarding": "Improve activation after signup through first-run flows, empty states, product tours and time-to-value experiments.",
+  "output-eval": "Grade a specific AI answer, RAG result, patch or agent trace against its task and evidence. Select only the applicable rubrics.",
+  "paywalls": "Design or improve in-product upgrade prompts, paywalls and plan limits at the point users encounter a restriction.",
+  "playwright-pom": "Build Playwright end-to-end tests with page objects, reliable locators, isolated fixtures and assertions on user-visible outcomes.",
+  "popups": "Design or optimize overlays, exit prompts and banners for a defined audience, trigger and conversion goal.",
+  "pricing": "Evaluate pricing metrics, packaging, plan boundaries and changes for new and existing customers.",
+  "product-brand": "Define a product mark, tagline and image-use rules for a brand brief, including bilingual variants when required.",
+  "product-marketing": "Build or revise a positioning brief with target customer, alternatives, differentiation, proof and reusable messaging.",
+  "product-telemetry": "Implement or verify tracking across an app, from user journeys and conversion events to production metrics, logs, traces and alerts. Use for questions like “khách bỏ bước nào” or “làm sao biết app đang lỗi”.",
+  "production-readiness": "Prepare a production deployment or decide if an app is ready to launch. Verify build identity, configuration, data, access, cost, monitoring, staged rollout and recovery.",
+  "programmatic-seo": "Design scalable search landing pages from structured data while controlling duplicate intent, thin pages and indexing.",
+  "project-foundation": "Start a new software project, app or service from scratch. Design its boundaries, build the first working flow and verify clean setup.",
+  "prototype": "Explore an uncertain interaction or state transition with a disposable, runnable prototype scoped to a specific question.",
+  "public-relations": "Develop a press angle, media shortlist, pitch or response plan based on a verifiable newsworthy event.",
+  "receiving-code-review": "Verify incoming review feedback against the current implementation before applying fixes or explaining disagreement.",
+  "referrals": "Design referral, affiliate or invite programs with incentives, eligibility, measurement and cost limits.",
+  "release-readiness": "Reconcile QA results, retries, missing cases and artifact evidence for a specific build before a release decision.",
+  "requesting-code-review": "Prepare a focused review request for a diff or worktree, including scope, expected behavior, risks and existing checks.",
+  "schema": "Implement or validate Schema.org structured data and JSON-LD against visible page content and relevant rich result requirements.",
+  "secure-implementation": "Design and implement secure application features, API permissions, session handling, data protection and CI secrets. Verify controls with isolated tests.",
+  "security-audit": "Review defensive controls and evidence for an approved software release. Document coverage, missing evidence and remediation owners.",
+  "seo-audit": "Audit an existing site's crawlability, indexing, metadata and on-page search performance from observed URLs and reports.",
+  "signup": "Improve registration, trial signup and account creation forms through fewer barriers and clearer validation.",
+  "site-architecture": "Plan page hierarchy, navigation, internal links and URL transitions for site discovery or a content migration.",
+  "sms": "Draft SMS campaigns and automations with segment, consent status, timing, opt-out and message length checks.",
+  "social": "Draft and adapt organic social posts, threads or a channel calendar to audience, voice and platform constraints.",
+  "spec-driven-dev": "Specify a feature, API or migration with ambiguous contracts, invariants or recovery behavior before implementation.",
+  "systematic-debugging": "Diagnose a failing test, intermittent bug or incident by reproducing it, isolating the cause and verifying the smallest repair.",
+  "test-case-planning": "Own verification when a user asks to check an app, even without a test plan. Choose and run unit, integration, contract and E2E tests by project type and risk. Reconcile runner reports.",
+  "test-data-cleanup": "Reconcile leftover test records against a run ledger and remove only approved, verified test fixtures in the specified environment.",
+  "test-driven-development": "Implement a behavior change with a failing regression case, a minimal passing fix and a verified refactor.",
+  "theme-factory": "Apply a supplied theme or one of the bundled palettes and font pairings to an artifact, or derive a custom theme.",
+  "token-architecture": "Define primitive, semantic and component tokens, resolve theme aliases and document state variants for components or slides.",
+  "ui-orchestrator": "Coordinate a multi-screen UI audit or redesign from current product constraints through scoped implementation and visual verification.",
+  "ui-ux-product-design": "Map user intent to a screen flow and recovery paths before choosing components or writing a detailed interface spec.",
+  "ui-ux-spec": "Write an implementation-ready interface specification with state transitions, copy, responsive behavior and accessible controls.",
+  "ux-research": "Design a usability study or synthesize UX evidence from tasks, observations and interviews for a product decision.",
+  "ux-strategy": "Set UX priorities, outcomes and research investments across a product roadmap based on user and business evidence.",
+  "ux-writing": "Design product microcopy across states and user flows, including voice, localization and accessible recovery instructions.",
+  "verification-before-completion": "Verify a completion or fix claim against fresh command results, relevant scope and remaining untested behavior.",
+  "video": "Plan or produce marketing video using a script, shot list, timing, approved assets and an available rendering workflow.",
+  "visual-design-critique": "Critique screenshot composition, spacing, typography and hierarchy using visible details and concrete adjustments.",
+  "visual-qa-playwright": "Use Playwright to compare rendered states across viewports or releases and reproduce visual regressions with artifacts.",
+  "writing-plans": "Turn an agreed specification into an ordered implementation plan with file ownership, dependencies and observable acceptance checks.",
+  "xerj": "Find definitions and callers in a local indexed repository using XERJ. Verify results against the checkout and fall back to local search.",
+  "xerj-hub": "Look up an exact passage in a public repository or standard through an available XERJ hub. Keep private workspace queries local."
  }
 }

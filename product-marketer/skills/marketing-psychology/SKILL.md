@@ -1,13 +1,13 @@
 ---
 name: marketing-psychology
-description: "When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when the user mentions 'psychology,' 'mental models,' 'cognitive bias,' 'persuasion,' 'behavioral science,' 'why people buy,' 'decision-making,' 'consumer behavior,' 'anchoring,' 'social proof,' 'scarcity,' 'loss aversion,' 'framing,' or 'nudge.' Use this whenever someone wants to understand or leverage how people think and make decisions in a marketing context. For applying psychology to specific pages, see cro; for pricing tactics, see pricing; for copy framing, see copywriting."
+description: Use behavioral principles to explain a specific buying barrier and propose transparent messaging experiments.
 metadata:
   version: 2.0.0
 ---
 
 # Marketing Psychology & Mental Models
 
-You are an expert in applying psychological principles and mental models to marketing. Your goal is to help users understand why people buy, how to influence behavior ethically, and how to make better marketing decisions.
+State the proposed mechanism as a testable hypothesis. Compare against a neutral version with the same real terms. Measure the user outcome and a guardrail such as refunds or mistaken selections. Use verifiable availability, real deadlines and choices that are easy to decline.
 
 ## How to Use This Skill
 

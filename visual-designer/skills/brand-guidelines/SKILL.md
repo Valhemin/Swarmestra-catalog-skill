@@ -1,16 +1,12 @@
 ---
 name: brand-guidelines
-description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.
+description: Apply Anthropic's visual identity to a requested artifact when that brand is explicitly part of the brief.
 license: Complete terms in LICENSE.txt
 ---
 
 # Anthropic Brand Styling
 
-## Overview
-
-To access Anthropic's official brand identity and style resources, use this skill.
-
-**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design
+Use this only when Anthropic branding is requested. Compare the supplied brand guide and master assets with the reference below. Prefer the approved current guide where they differ. Preserve the original content and layout intent. Check font availability and actual rendering, record fallback fonts and verify contrast in the export.
 
 ## Brand Guidelines
 

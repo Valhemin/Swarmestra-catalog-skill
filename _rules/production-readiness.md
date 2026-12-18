@@ -1,7 +1,7 @@
 ---
-name: Production readiness
+name: Production readiness and launch
 category: Quality
 default: on
-description: Verify API compatibility, database migrations, timeouts, security, structured logs, and deploy rollback before shipping
+description: Check release identity, critical tests, security, operating limits and recovery
 ---
-Before shipping production changes, verify backward compatibility, explicit timeouts on external/DB calls, structured logging without secrets or PII, and a clear rollback path.
+When asked if software is ready to go live, ship a build or deploy to production (triển khai, sẵn sàng phát hành, mở bán cho mọi người, ứng dụng dùng được chưa), assess the actual release and whether customers can use it yet. Match the candidate, target and effective configuration to fresh, trusted evidence for critical journeys, delivery, security, operations and recovery. Check security, compatibility, dependency timeouts, capacity, observable stop conditions and rehearsed rollback or repair of stored records with an owner. Hold on failed or unverified required checks. Explain user impact. Publish only with explicit authorization.

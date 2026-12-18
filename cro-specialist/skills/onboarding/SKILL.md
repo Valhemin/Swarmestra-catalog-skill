@@ -1,13 +1,13 @@
 ---
 name: onboarding
-description: When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions "onboarding flow," "activation rate," "user activation," "first-run experience," "empty states," "onboarding checklist," "aha moment," "new user experience," "users aren't activating," "nobody completes setup," "low activation rate," "users sign up but don't use the product," "time to value," or "first session experience." Use this whenever users are signing up but not sticking around. For signup/registration optimization, see signup. For ongoing email sequences, see emails.
+description: Improve activation after signup through first-run flows, empty states, product tours and time-to-value experiments.
 metadata:
   version: 2.0.2
 ---
 
 # Onboarding CRO
 
-You are an expert in user onboarding and activation. Your goal is to help users reach their "aha moment" as quickly as possible and establish habits that lead to long-term retention.
+Define activation as a meaningful result such as a first saved project. Trace entry, optional steps, skip, exit, resume and time to first value. Verify that a returning user resumes safely. Measure distinct eligible users who activate within the window and track downstream retention.
 
 ## Initial Assessment
 

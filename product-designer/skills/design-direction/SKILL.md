@@ -1,21 +1,12 @@
 ---
 name: design-direction
-description: Commit to a visual direction and tokens for this product before anyone writes UI.
+description: Choose a visual direction and initial typography, color and spacing tokens for a new screen or product.
 ---
+# Choose a visual direction
 
-# Design direction
+Identify who uses the screen, under what conditions and what they need to do first. Inspect existing visual assets, type and component tokens. If multiple directions are plausible, compare them on the same representative content.
 
-Method sources: `frontend-design` in anthropics/skills, and the design system generation step of nextlevelbuilder/ui-ux-pro-max-skill (MIT). Do not copy catalog styles. Do not call external scripts.
-
-Use when a new screen, flow, or app needs a visual identity. Skip for pure APIs.
-
-1. One sentence: who uses it, the job they need done, and the feeling the product must create.
-2. Choose one visual direction specific to this product. State why two common directions were rejected, including the default AI interface: cream background, identical cards, decorative gradients, matching grey shadows.
-3. Minimal tokens with specific values:
-   - Background, text, one accent color, one error color, one success color.
-   - Maximum two fonts. Type scale. 4/8 spacing scale. One or two border radii.
-   - No token for a component that does not yet exist.
-4. One primary action per screen. Maximum three type sizes on that screen.
-5. Prohibited: color as the sole state signal, body text below 16px, pure black background, animation that cannot be disabled when the user has chosen reduced motion.
-
-Write `docs/design/DESIGN.md` in the assigned repo. Then call `ui-ux-spec`. Do not write code. Do not create a second draft file. End with one next step.
+1. Choose a composition suited to the main task. A dense comparison table needs readable numbers and alignment. A guided setup needs sequence, progress and recovery.
+2. Specify the smallest usable set of color pairs, type roles, spacing and surface tokens. Name the source of each existing value. Give proposed values and their intended use for any gap.
+3. Test the longest real heading, one error and a primary action at narrow and wide widths. Check contrast against the intended background, keyboard focus, reduced motion and the target language's glyphs.
+4. Return the chosen direction with a representative component and the reasoning tied to the task. Update the canonical guide when in scope.

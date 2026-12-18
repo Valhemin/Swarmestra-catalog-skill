@@ -1,15 +1,15 @@
 ---
 name: better-accessibility
-description: Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom in your project against WCAG 2.2.
+description: Repair a specific keyboard, focus, semantics or accessible-name problem in an existing interface.
 ---
 
 # Accessibility
 
-This skill reviews and fixes semantics, keyboard and focus behavior, accessible names, forms, announcements, motion and zoom. It reports each failure against the WCAG criterion it breaks and writes the fix in the project's styling system.
+Prefer native semantics and test with a keyboard before changing ARIA. For a modal, open from the trigger, verify the initial focus and internal tab sequence, close with Escape and return focus to the trigger or a logical successor. Test dismissal after the trigger disappears. For a non-modal popover, preserve access to the surrounding page.
 
 Reviewing means two walks. Keyboard-only, where every flow completes without a mouse. Then screen-reader, where every control announces a name, a role and its state. When unsure, take the platform default over a custom rebuild, and remove ARIA rather than add it.
 
-Contrast measurement and color fixes belong to `better-colors`. Text sizing, iOS input zoom and language metadata belong to `better-typography`. Spacing between targets and spatial RTL belong to `better-layout`. Label, error and alt-text wording belong to `better-writing`. Animation recipes, hover styling and scroll containment belong to `better-ui`.
+Measure actual foreground and background pairs. Test zoom, text spacing, focus visibility and accessible names in their rendered context.
 
 ## Criteria, not conventions
 
@@ -77,7 +77,7 @@ This skill decides which contrast requirement applies:
 | 1.4.3 AA | Large text, at least `24px` or `18.67px` bold | 3:1 |
 | 1.4.11 AA | UI component boundaries, states and meaningful graphics | 3:1 |
 
-Inactive controls and logos are exempt. Use `better-colors` to measure the rendered pair. When it fails, report the pair and the criterion it misses, and leave the colors alone unless asked.
+Measure contrast using the rendered pair, including overlays and text on images. Identify the applicable criterion and exceptions for the control or text being evaluated.
 
 ## Honor prefers-reduced-motion
 
@@ -103,7 +103,7 @@ Use headings that describe their sections and form a coherent outline. Expose on
 
 ## Survive zoom and text resize
 
-Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). Text containers take `min-height`, not `height`, and `better-layout` owns the rest of that fix. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. iOS input zoom is fixed with `better-typography`'s `16px` rule instead.
+Check 200% text resizing and reflow at 320 CSS pixels. Allow two-dimensional scrolling where the content inherently requires it. Keep browser zoom available and let text containers grow.
 
 ## Before you finish
 

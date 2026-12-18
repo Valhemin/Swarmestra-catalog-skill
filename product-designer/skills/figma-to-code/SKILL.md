@@ -1,31 +1,17 @@
 ---
 name: figma-to-code
-description: "Convert Figma designs to code using Figma MCP (cloud) or Figma Desktop MCP (local). Enable one before use."
+description: Implement a specified Figma frame using available design data, assets and existing components. Check visual fidelity.
 ---
 
-TRIGGER: a Figma link, selection, or design reference is provided
-OUTPUT: detailed — components created/modified with paths, tokens added/reused, design decisions, state gaps flagged
-SKIP: UI implementation without a Figma reference (use design-taste-frontend instead)
+# Implement a Figma frame
 
----
-
-
-Use when a Figma link, selection, or design reference is provided.
-
-## MCP Options
-
-| MCP | When to use | Enable |
-|---|---|---|
-| **figma** (cloud) | Figma not open locally, or working from shared links | `"disabled": false` in mcp.json |
-| **figma-desktop** | Figma Desktop app running with Dev Mode | `"disabled": false` in mcp.json |
-
-Only enable one at a time.
+Record the frame or node, revision, dimensions and supplied assets. Use the available authorized Figma integration or exported design data. If only screenshots are available, label inferred measurements and missing variants. Preserve existing tool configuration.
 
 ## Protocol
 
 1. **Inspect existing code first** — check project components, tokens, design system.
 
-2. **Read Figma deeply** via MCP — do not just collect tokens:
+2. **Read the available design data** — do not just collect tokens:
    - Layer structure, grouping, naming — these reveal intent
    - Auto-layout direction, gap, padding, alignment — map to flexbox/grid
    - Constraints (left/right/center/stretch) — map to responsive behavior
@@ -35,13 +21,13 @@ Only enable one at a time.
    - Design tokens (colors, spacing, typography) — map to CSS variables
 
 3. **Responsive assessment (mandatory):**
-   - Evaluate layout on mobile (≤768px), tablet (768–1280px), desktop (>1280px)
+   - Use project breakpoints and test narrow, intermediate and wide layouts, including just before and after the relevant transition
    - Figma is often desktop-only — proactively propose responsive adaptations if mobile not designed
    - Flag layouts that will break on small screens and propose fixes
    - Prefer fluid/relative units (%, rem, fr) over fixed px for layout dimensions
 
 4. **Component and style decomposition:**
-   - Extract reusable components — if a pattern appears 2+ times, make it a component
+   - Compare repeated elements by meaning, state and interaction. Reuse a primitive or variant where contracts match. Keep feature-specific behavior local.
    - Separate concerns: layout wrapper / content component / style variants
    - Style: use design tokens + utility classes where available, avoid inline styles
    - Name components and props to reflect design intent, not implementation detail
@@ -52,7 +38,7 @@ Only enable one at a time.
 
 6. **Handle all states**: hover, focus, active, disabled, loading, error, empty — not just happy path
 
-7. **Verify visually** — use Playwright MCP if available for screenshot comparison
+7. **Compare the render.** Capture the same frame size, data and font. Inspect alignment, line breaks, crop and interactive states. Repeat at a narrow width. Exercise keyboard focus and a second consumer of any updated primitive. Record inaccessible assets or remaining differences.
 
 ## Output
 

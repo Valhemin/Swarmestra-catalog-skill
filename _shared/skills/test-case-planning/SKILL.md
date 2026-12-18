@@ -1,56 +1,49 @@
 ---
 name: test-case-planning
-description: Turn a feature brief into a reviewable test-case table before any test code - clarify, survey the real UI, cover 7 edge-case groups with ISTQB design techniques, stable case IDs.
+description: Own verification when a user asks to check an app, even without a test plan. Choose and run unit, integration, contract and E2E tests by project type and risk. Reconcile runner reports.
 ---
-# Test-case planning (no code at this stage)
+# Design tests around decisions and effects
 
-Flow: brief -> clarify -> survey real UI -> case table -> human review -> only then automate.
+Read the requirement, public interfaces, nearby tests and relevant incident history. Establish expected outcomes independently of the implementation. Identify existing fixtures, supported clients, data owners, release criteria and how to run the tests. In planning mode deliver scenarios. When implementing, use the scenarios in the project suite.
 
-## 1. Clarify the brief in ONE batched message
-Ask everything missing at once, never piecemeal:
-- Required or optional per field; length limits; forbidden characters.
-- Exact wording of each error message; where the user lands after success.
-- Dependencies on other features (needs login, a product, an existing order).
-- Time rules (expiry, start/end windows): evaluated client-side or server-side? (client -> fake the clock; server -> set state through an API mid-test).
-- File upload: allowed formats and sizes.
-- Worst outcome if it breaks -> risk High/Medium/Low. High (blocks the user) -> smoke; else regression.
-Unanswered -> write `UNCLEAR` in the doc. Never fill a guessed value.
-Single screen vs multi-step flow: for a flow, list each screen, its URL, and how to reach it directly (API to seed state, stored session).
+Select [project profiles](references/project-profiles.md) from the actual entry points and risk. For automated checks, CI scheduling, report validation and test quality, follow the [automation guide](references/automation.md). When implementation is requested, execute the supported checks and diagnose failures instead of handing the user a list of commands.
 
-## 2. Survey the real UI (a survey, not a test run)
-Record exactly what you see: fields, types, required markers, placeholders, button states, exact error text, navigation after success. Note locators (role > label > test id > text) and mark them "may change".
-Brief and product disagree -> list under "Needs clarification". Do not decide which is right; it is often a bug found before any code.
+## Own the technical work
 
-## 3. Build the table
-Columns: `Case ID | Title | Steps | Expected | Risk | Automated | Result | Notes`.
-- ID `TC-<FEATURE>-<NNN>`: never changes, never reused after deletion.
-- Multi-step flow: one section per screen; first section holds the end-to-end happy path.
-- Cover the 7 edge-case groups (below). Group in brief -> as specified. Not in brief but applies -> add, tagged `[suggested]`. Not applicable -> say why.
-- Automated: yes, or no with reason (real email, real device).
-- Steps is never blank, including manual cases. Self-check before saving.
-- Footer: `Total n · Automated a · Manual b · From brief x · Suggested y`.
-- One case = one distinct check. No padding.
+When the user supplies only an idea or symptom, derive a risk inventory from their goal, authoritative examples and supported behavior. Translate each important outcome into at least one observable check before looking at implementation details. Choose the stack-appropriate test layers, environments, fixtures and quality targets yourself. For a disputed business rule ask what should happen in a concrete example. Keep testing everything independent of that answer.
 
-## The 7 edge-case groups
-1. Happy path. 2. Empty / missing required. 3. Wrong format (invalid email, negative number, special chars). 4. Boundaries (min/max length, 0, max quantity). 5. Special account/data states (locked, expired, deleted, duplicate). 6. System/network errors (timeout, 5xx) - only if an API result surfaces in the UI. 7. Access control (no permission, logged out).
-Responsive: ask whether this needs a full breakpoint sweep (new screen) or just mobile/tablet/desktop renders. Mobile vs desktop differences -> needs clarification, not a verdict.
+| Scope | Agent responsibility |
+|---|---|
+| Plan or explain | Supply prioritized, verifiable examples. Keep planned and executed work distinct |
+| Build, repair or “test it for me” | Prepare isolated data, write missing checks within scope, run the applicable suite, diagnose failures, fix authorized defects and retest. A test-only request permits checks and evidence. Product changes require that scope |
+| Candidate review | Compare the required inventory to complete results on the actual build and supported targets. Hold any critical unverified path |
+| Access or device unavailable | Exercise the nearest safe boundary, clearly label the substitute and finish other checks. Ask for the minimum secure access only if essential. A simulated provider or viewport leaves real delivery or physical device behavior unverified |
 
-## Pick a technique per input (ISTQB)
-- Ranges/limits: equivalence partitions (one valid, one invalid each) plus boundary values (min-1, min, max, max+1).
-- Several conditions combining to one outcome (roles x state x flag): decision table, one case per distinct rule.
-- Status lifecycles (order, account): state transitions; cover each valid transition once and try the invalid ones.
-- Test low-level cases at the cheapest layer (unit/API); keep the table's UI cases for user flows (test pyramid).
+Keep subjective validation, accessibility judgments beyond tooling and owner-only actions specific. For example, ask whether the shop accepts late cancellations. Keep clock setup, concurrency and rollback testing with the agent. Prefer an approved device lab or sandbox where available. Give the user an outcome in their language and a way to try it, with the exact consequence of any remaining gap.
 
-## Add when relevant
-- Idempotency and concurrency: same request twice, double click, two users on the last item; expected result is one effect.
-- Money/stock cases: rounding boundary, refund after partial discount, state after timeout or lost callback.
-- Test data tiers: keep base data (static fixtures), per-test data (factory) and environment config separate; derive cases from real incident and production-bug history (regression-first), and tag each case with its layer.
+## Decide what can go wrong
 
-## Microservice layering
-For service-to-service behaviour pick the layer deliberately: unit and component tests (service with its own DB and stubbed neighbours) carry most cases; consumer-driven contract tests cover the interface (see `contract-testing`); keep few end-to-end flows on a shared stand. Prefer a disposable per-run environment (containers) over a long-lived shared stand that accumulates dirty state.
+Trace actor, action, data, state transitions, side effects and recovery. Prioritize irreversible changes, unauthorized access, financial impact, data loss, broken primary journeys and common regressions. Resolve material ambiguity in the expected behavior. Keep incidental UI text flexible unless exact wording is part of the requirement.
 
-## Reviewing someone else's case list
-Read the requirement and the existing specs first (name the files read). Output `| # | Group | Existing case | Suggested case |` plus "Needs clarification". Out-of-scope case -> ask, don't drop or add silently. Risks outside the 7 groups -> raise for a human, not a mandatory case.
+| Risk | Most direct check | Extra evidence when needed |
+|---|---|---|
+| Policy, parsing, calculations | Unit or property test for an invariant and boundary examples | Compare with hand-verified values, including units, timezone and rounding |
+| UI states, focus, validation | Component test using accessible controls | Keyboard, screen reader, narrow layout or real device for behavior the runner cannot observe |
+| Query, file, migration, transaction or IPC | Integration test with the real adapter and an isolated resource | Upgrade from supported old data, interrupted recovery, two independent writers |
+| Versioned API or event | Contract tests from both sides, including an older consumer | Recorded fixture decoded by the real reader, error shapes and mixed-version rollout |
+| Critical user outcome | End-to-end journey from the normal entry point | Verify visible result, fresh read of stored state, denial and recovery |
+| Operational limit or degraded dependency | Controlled failure or representative load within approved limits | Compare latency, saturation, errors, correctness and recovery with baseline |
 
-## Never
-Generate test code here. Invent an error message. Decide brief-vs-product conflicts. Assume the reviewer is done without an explicit "approved".
+Use the lowest layer that can observe the failure. Add a cross-layer check for important wiring. Preserve existing end-to-end coverage. Use coverage gaps to find missing behavior and inspect what the assertions actually protect.
+
+## Choose fixtures and assertions
+
+- Partition valid and invalid inputs. Check the boundary itself and the nearest values on both sides. For permissions, combine actor, tenant, action and state in a decision table. For lifecycles include invalid and repeated transitions.
+- Isolate accounts, clocks, storage, workers and external integrations. Stub third-party side effects at the boundary. Use the real component under test. Exercise retries, cancellation and timeouts where relevant. Synchronize concurrent requests explicitly.
+- For each case capture the initial state, action, expected response, final state and effects that must never occur. Include cleanup, risk, layer and evidence. Reuse the existing tracker and stable IDs when present. Flag unknown behavior and proposals separately. Keep plan, actual execution, retry history and omissions distinguishable.
+
+## Example — redeem a single-use code
+
+For a contract valid until but excluding 12:00 UTC, set a controlled clock just before expiry and at the boundary. Use independent valid fixtures for each test. Verify a successful redemption writes one credit, expired or wrong-tenant attempts write none and a second redemption cannot add another credit. Start two independent transactions at the same time against one valid code. Require one winner, the documented rejection or replay for the other, one credit and one consumption record. Confirm a lost response followed by a retry under the supported key preserves the result.
+
+Prove the case detects the intended defect with a failing baseline or a controlled change in a disposable copy. Run focused checks and affected journeys after the final edit. A case that only fails because setup is broken leaves the intended behavior unverified.

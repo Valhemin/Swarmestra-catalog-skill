@@ -2,37 +2,26 @@
 
 AI visibility work splits into two layers: what your content says (the rest of this skill) and whether an agent can *get to it at all*. This reference covers the second layer — the access/discovery/parseability audit — plus the emerging shift from agent-*readable* to agent-*actionable* sites.
 
-Two free scoring tools shipped in August 2026 and turned this into a measurable discipline:
-
-| Tool | Run it | Method |
-|---|---|---|
-| **Is Agentic** (Vercel + Ora) | `npx is-agentic yourdomain.com` or [is-agentic.com](https://is-agentic.com) | 100+ checks; Essential checks carry most of the score; Recommended checks activate only when evidence shows you have that surface (API, MCP server, commerce); not-applicable checks are excluded, not failed; includes an observed agent journey showing where a real agent hit friction |
-| **Frase Agent Readiness Checker** | [frase.io/tools/agent-readiness](https://www.frase.io/tools/agent-readiness) | Access / Discovery / Parseability triad; 80+ = agents can reliably use the site, 60–79 = solid with gaps, <60 = real access problems |
-
-Run one before and after any agent-readiness work — the score is a shareable artifact and the failed checks are your worklist. (Both are vendor tools with a product behind them; the *checks* are the value, not the pitch.)
+Sample the public pages that matter for the target task. Use existing crawl reports, approved public URLs or supplied exports. Keep the raw evidence so changes can be compared under the same conditions. Treat third-party scores as secondary diagnostics.
 
 ## The three questions
 
 ### 1. Access — can an agent get to the page and see real content?
 
-- **Core content in the initial HTML response.** Most agents never execute JavaScript. If the content only exists after client-side rendering, it doesn't exist. This is the #1 essential check in both tools.
-- **No bot challenge or firewall block** on the intended discovery path. Blocking `OAI-SearchBot`, `PerplexityBot`, or `Claude-SearchBot` may reduce search visibility. Blocking model-development crawlers such as `GPTBot` or `ClaudeBot` can be an intentional training opt-out and is not, by itself, a visibility failure. Audit what your CDN/WAF actually does to each user agent — many sites block them by default without anyone deciding to.
+- Compare source HTML with the rendered page. Record what the target client can retrieve and how navigation exposes important content.
+- Respect the owner's access policy. Verify public discovery settings for the intended client against current documentation. Treat a blocked page as a coverage limit.
 - **Correct HTTP behavior**: real status codes (no soft-404s), stable canonical URLs, recoverable errors.
 
 ### 2. Discovery — do your files tell agents what's here?
 
 - **robots.txt with an explicit AI-crawler stance** — name the relevant user agents and state a purpose-specific policy, rather than leaving it to be assumed (see the bot-access guidance in SKILL.md).
 - **A sitemap that loads and parses cleanly.**
-- **llms.txt at the domain root** (see Machine-Readable Files in SKILL.md).
-- **`llms-full.txt`** — the newer companion: your entire site content in one file, so an agent gets everything in a single request instead of crawling. Emerging, cheap to generate alongside llms.txt, and scored as bonus signal by both tools.
-- **robots.txt content-usage statements** — an emerging convention for declaring what AI may do with your content (train / cite / summarize), so the answer comes from you instead of being assumed.
+- Evaluate optional alternate formats only for known consumers. Check their accuracy, maintenance and parity with published content.
 
 ### 3. Parseability — once there, can the agent tell what the page is?
 
 - **Valid, substantive structured data** (JSON-LD — see the `schema` skill).
-- **A Markdown representation of the page.** This is the newest technique in the stack, two implementations:
-  - **Content negotiation**: serve compact Markdown at the *same canonical URL* when the request asks for `Accept: text/markdown`, with a `Vary` header keeping the HTML and Markdown cache entries separate. (This is how Is Agentic serves its own reports — agents get Markdown, browsers get HTML, one URL.)
-  - **Link header**: an HTTP `Link` header on the HTML page pointing to a parallel Markdown version — discoverable without guessing URLs.
+- If content negotiation is in use, confirm the requested representation, content type and cache behavior for each client.
 - Clear document structure — one H1, headings that answer sub-questions, extractable answer blocks (the content-patterns reference).
 
 ## Emerging: agent-actionable, not just agent-readable

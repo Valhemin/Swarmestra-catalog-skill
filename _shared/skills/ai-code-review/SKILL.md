@@ -1,35 +1,23 @@
 ---
 name: ai-code-review
-description: Senior AI-era code review and de-slopping focused on correctness, security boundaries, concurrency, and maintainability.
+description: Review a patch for behavioral regressions, security, concurrency, maintainability and missing tests. Prioritize by user impact.
 ---
+# Review a change from its public entry point
 
-# AI-Era Code Review & De-Slopping
+Read the requested behavior, base revision, diff, nearby tests and real callers. Keep the review read-only unless the user requests edits. Choose depth by the decisions affected. A one-line authorization or cache-key change can affect every tenant.
 
-Audit code with the skepticism of a senior engineer reviewing stochastic/AI-generated diffs: syntax and formatting often look spotless while subtle logic, security, or architectural defects hide underneath.
+| Change | Trace | Evidence |
+|---|---|---|
+| Local rendering or copy | Owning component, approved terms, layout | Rendered state at relevant widths and existing interactions |
+| Shared component, route or schema | Public contract, defaults, state owner, alternate consumers and existing data | Original path, another consumer and one deliberately different case |
+| Writes, auth, IPC, money, migration or update | Trusted identity, authorization, ordering, retries, failure recovery, older versions and deployment | Allowed and denied outcomes, durable effects, recovery and release evidence as applicable |
 
-## 1. High-Risk Defect Taxonomy
-1. **Hallucinated or Stale APIs**: Verify every new import, method name, flag, and config key exists in the installed dependency version (check `package.json`/lockfile/`.d.ts`).
-2. **Trust-Boundary & Security Flaws**: Check input validation, path traversal (`../`), SQL/command injection, SSRF, authn/authz enforcement, and secret exposure in logs/responses.
-3. **Silent Error Swallowing**: Flag empty `catch {}`, `|| true`, broad fallbacks returning default values, or unlogged rejections that mask real failures.
-4. **Concurrency & Resource Leaks**: Check for TOCTOU races, non-atomic read-modify-write, missing locks, unclosed streams/handles, leaked timers/listeners, and non-idempotent retries.
-5. **Performance & Hot-Path I/O**: Flag N+1 queries, unbounded loops/in-memory buffering, blocking sync I/O on request paths, and missing pagination or timeouts.
-6. **Contract & Edge-Case Drift**: Check null/empty/zero/unicode inputs, timezone/DST boundaries, off-by-one pagination, and backward compatibility with existing callers/data.
+## Inspect the risky paths
 
-## 2. De-Slopping Rules
-- Flag and remove dead code, unused imports, redundant pass-through wrappers, and over-engineered abstractions with a single caller.
-- Remove verbose "what" comments that merely restate the next line; keep only non-obvious "why" comments and public docstrings.
-- Consolidate duplicated blocks into one parameterized local helper.
+1. Verify imports, APIs and flags against the installed versions. Check runtime validation, absent fields, null, zero, time boundaries, encoding and compatibility. Inspect denied and error paths for disclosure or unintended effects.
+2. Follow a state transition through the user interaction, router, service and storage. Identify decisions copied between layers, duplicate component variants, conflicting state, cycles and private imports. Point to a specific divergence or cost of a future change. Preserve adapters that enforce a real contract.
+3. For concurrent work, write down an interleaving of two requests. Check lost updates, double delivery, stale results and cancellation. Trace resources, deadlines, unbounded calls, query counts, cleanup and errors hidden by fallbacks. For release changes check artifact contents, trusted signing and recovery.
+4. Compare names, units, docs and adjacent comments with behavior. Look for misleading examples, outdated workarounds and undocumented failure or mutation contracts. Prefer one clear name over a line-by-line explanation. Check whether a reader can identify the owner and the invariant a comment protects.
+5. Read the test diff independently. Check the expected outcome against the request or a verified example. Identify removed assertions, broad snapshots, hidden skips or fixtures that compute expectations using the same production logic. Ask which realistic defect could still pass. Run relevant checks within scope.
 
-## 3. Structured Review Output Template
-Group findings strictly by severity, citing exact `file:line`, impact, and a minimal concrete fix:
-```markdown
-### Blocker (must fix before merge)
-- `[file:L10-L25]` <defect + concrete failure scenario> -> **Fix:** <minimal change>
-
-### Major (should fix)
-- `[file:L40]` <performance/edge-case/maintainability issue> -> **Fix:** <minimal change>
-
-### Nit (optional)
-- `[file:L55]` <naming/simplification>
-```
-If no issues are found, state **No Blockers/Majors** and list the exact files and checks verified.
+Lead with findings by impact. For each give a precise location, input or event order, observed or predicted consequence, minimal repair and regression case. Distinguish reproduced failures from reasoned risks. If no actionable defects surface, state the reviewed scope and meaningful verification gaps.

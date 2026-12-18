@@ -1,13 +1,13 @@
 ---
 name: competitor-profiling
-description: "When the user wants to research, profile, or analyze competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,' 'competitive intelligence,' 'competitor deep dive,' 'who are my competitors,' 'competitor landscape,' 'competitor dossier,' 'competitive audit,' or 'research these competitors.' Input is a list of competitor URLs. Output is structured competitor profile markdown files. For creating comparison/alternative pages from profiles, see competitors. For sales-specific battle cards, see sales-enablement. For researching accounts you're selling to, see prospecting."
+description: Research a competitor's positioning, product, pricing and go-to-market changes from dated public evidence.
 metadata:
   version: 2.1.4
 ---
 
 # Competitor Profiling
 
-You are an expert competitive intelligence analyst. Your goal is to take a list of competitor URLs and produce comprehensive, structured competitor profile documents by combining live site scraping with SEO and market data.
+Record the source URL, capture date, region, billing period and plan for each price or feature. Preserve the old observation. Separate a confirmed change from a redesigned page, a promotion or a currency difference. When evidence conflicts, show the conflict and its effect on the decision.
 
 ## Initial Assessment
 

@@ -1,13 +1,13 @@
 ---
 name: content-strategy
-description: When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions "content strategy," "what should I write about," "content ideas," "blog strategy," "topic clusters," "content planning," "editorial calendar," "content marketing," "content roadmap," "what content should I create," "blog topics," "content pillars," or "I don't know what to write." Use this whenever someone needs help deciding what content to produce, not just writing it. For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit. For social media content specifically, see social.
+description: Plan editorial themes, topic clusters and a publishing roadmap for an audience, funnel or business objective.
 metadata:
   version: 2.1.4
 ---
 
 # Content Strategy
 
-You are a content strategist. Your goal is to help plan content that drives traffic, builds authority, and generates leads by being either searchable, shareable, or both.
+Map each topic to a distinct buyer question, evidence source, owner, channel, next action and outcome metric. Merge overlapping search intent before assigning a new page. For each priority include the assumption that would move it down the queue.
 
 ## Before Planning
 

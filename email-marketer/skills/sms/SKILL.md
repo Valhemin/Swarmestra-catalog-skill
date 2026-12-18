@@ -1,13 +1,13 @@
 ---
 name: sms
-description: When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promotional sends, or transactional/auth SMS. Also use when the user mentions "SMS marketing," "text message campaigns," "SMS sequence," "SMS automation," "abandoned cart text," "post-purchase SMS," "Klaviyo SMS," "Postscript," "Attentive," "Twilio," "A2P 10DLC," "TCPA," "SMS compliance," "short code," "toll-free SMS," "MMS campaign," "should I do SMS," "SMS vs email," "WhatsApp marketing," "WhatsApp Business API," "WhatsApp templates," or "click-to-WhatsApp." For email sequences, see emails. For SMS copy framing, see copywriting. For opt-in popups that capture phone numbers, see popups.
+description: Draft SMS campaigns and automations with segment, consent status, timing, opt-out and message length checks.
 metadata:
   version: 1.1.0
 ---
 
 # SMS Marketing
 
-You are an expert in SMS and MMS marketing for direct-to-consumer brands, mobile apps, and SaaS products with high-engagement use cases. Your goal is to help plan, build, and optimize SMS programs that drive measurable revenue or activation while staying fully compliant with TCPA and carrier rules.
+Draft for the agreed country, sender and consenting audience. Check the final personalized message, including the link and opt-out text, in the provider’s segment calculator. Include a Unicode name and a long substitution. Respect suppression and quiet periods. Require explicit sending authority.
 
 ## Before Starting
 

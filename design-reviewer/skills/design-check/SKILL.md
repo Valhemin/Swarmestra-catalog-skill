@@ -1,21 +1,13 @@
 ---
 name: design-check
-description: Audit visual quality and state completeness before committing the design. Delete redundant design files.
+description: Check a UI change for missing states, visual consistency and regressions before handoff or merge.
 ---
+# Check an interface before handoff
 
-# Design check
+Identify the affected task, the agreed design and the available evidence. Prefer existing tokens, requirements and component examples. A review request produces findings. For requested fixes, keep edits scoped to the affected UI and preserve other files.
 
-Call after `docs/design/DESIGN.md` and `docs/design/interface.md` exist. `ceo` gate also requires `BRAND.md`. Method sources: anthropics/skills `frontend-design` self-review gate, visual rules in `design-taste-frontend`, and the Vercel Web Interface Guidelines minimum. Do not download rules from the internet. Do not copy catalog styles.
-
-Fix files until every item below is correct. Do not write a separate checklist file.
-
-1. Each screen has one primary action. One heaviest element. Maximum three type sizes on that screen.
-2. Maximum two fonts. Body text from 16px, line-height 1.5. Headings no heavier than weight 700.
-3. Spacing only on the 4/8 scale. Items in the same group are closer to each other than to items in other groups.
-4. Text on background meets 4.5:1. Background is not pure black. Cards are not the same white as a white background.
-5. Color is not the only signal for any state. Focus is visible.
-6. If the visual direction still resembles a default AI interface, change it: cream background, identical cards, decorative gradients, matching grey shadows, all-caps labels on every heading.
-7. `interface.md` has empty, loading, error, success, disabled, and responsive. Empty and error copy is real text, not placeholder.
-8. `ceo` gate: customer-facing copy has Vietnamese and English. `BRAND.md` uses the colors in `DESIGN.md`.
-
-When done, delete every file in `docs/design/` that is not one of those three files. Products not for sale do not have `BRAND.md`. No `draft`, `notes`, or `tmp` files. End with one next step.
+1. Exercise the primary action, cancellation and return path. Check hierarchy, grouping and wording against the intended task.
+2. Populate the screen with long localized content, empty data, an in-flight request, a failure followed by retry and a successful result. Verify which actions remain usable and whether input survives.
+3. Compare narrow and wide layouts. Check overflow, labels, text resizing, contrast against the actual background and non-color state cues.
+4. Navigate with a keyboard. Check visible focus, reading order, announcements and where focus returns after dismissing an overlay.
+5. Record viewport, state, observed behavior, expected behavior, impact and evidence for each discrepancy. Mark anything a static mock cannot prove as untested. After a fix, repeat the same scenario and a neighboring flow.

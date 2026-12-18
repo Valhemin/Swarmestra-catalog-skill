@@ -1,21 +1,13 @@
 ---
 name: contract-testing
-description: Consumer-driven contract tests and compatibility checks for service and API boundaries, so services deploy independently without shared end-to-end stands.
+description: Test compatibility between API or message consumers and providers during a schema, version or implementation change.
 ---
+# Verify the consumer contract
 
-# Contract testing
+Identify the active versions, public boundary, supported clients and failure semantics. Trace fields and behavior that each real caller relies on. Derive expected outcomes from requirements and known-good examples independently of the implementation.
 
-Use when two services (or a frontend and its API) evolve separately and break each other on deploy.
-
-## Method
-- The consumer records the requests it makes and the response fields it actually uses (consumer-driven contract, e.g. Pact). Only used fields are pinned, so providers stay free to add fields.
-- The provider verifies every published consumer contract in its own CI against a real provider instance (Pact replays each recorded request and checks the response contains at least the expected data; stub the provider's own downstream calls); a red verification blocks the merge.
-- Publish contracts to a broker keyed by version/branch. Before deploy ask "can I deploy this version to this environment" (consumer and provider versions both verified) instead of running a shared end-to-end stand.
-- Messages and events get contracts too: schema registry with a compatibility mode (backward for consumers-first, full when both sides roll independently); never reuse or retype a field number or name.
-- HTTP APIs: diff the OpenAPI/proto spec on each PR and fail on breaking changes (removed field, narrowed type, new required input, changed enum meaning).
-
-## Rules
-- Breaking change = expand-and-contract: add the new shape, migrate consumers, then remove the old after the contract broker shows no consumer uses it.
-- Contract tests check shape and semantics of the interface, not business logic; keep them fast and deterministic.
-- Fixtures come from provider states ("order 42 exists, status paid") set up through an API or seed, never shared mutable data.
-- Provider-side error cases (404, 409, 5xx, timeout) are part of the contract the consumer relies on.
+1. Define isolated provider states, such as a paid order visible to one tenant. Exercise requests against the real boundary with controlled downstream dependencies. Check response shape, statuses, error meanings, ordering and relevant effects. Cover omitted fields, explicit nulls, unfamiliar enum values, expired permissions and timeouts.
+2. Run the oldest supported consumer against the new provider and the new reader against saved old payloads. Where versions coexist, check both deployment orders. For events verify actual decoding with the supported schema versions and compatibility policy. Preserve existing field identities.
+3. Use the repository's contract runner, schema diff or versioned broker. Pin the fields the consumer uses and check semantics through the real client. A compatible schema may still change authorization, retries, pagination or data visibility.
+4. For an implementation replacement, feed both paths the same sanitized inputs and controlled dependency results in isolated fixtures. Capture effects as intents. Never replay live charges, notifications or writes to compare implementations. Normalize only documented nondeterminism such as generated IDs while checking reference relationships. Compare status, fields, ordering, side effects and recovery. Turn unexplained differences into regression cases.
+5. For a rename, introduce dual readers and compatible outputs, switch producers and retire the old shape after supported consumers have migrated. Verify downgrade or forward repair, watch decode errors by version and record untested combinations. Publish contracts externally only through an authorized workflow.

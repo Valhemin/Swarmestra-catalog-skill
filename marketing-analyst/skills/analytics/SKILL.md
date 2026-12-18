@@ -1,13 +1,13 @@
 ---
 name: analytics
-description: When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions "set up tracking," "GA4," "Google Analytics," "event tracking," "UTM parameters," "tag manager," "GTM," "analytics implementation," "tracking plan," "how do I measure this," "Mixpanel," "Segment," "are my events firing," or "analytics isn't working." Use this whenever someone asks how to know if something is working or wants to measure marketing results. For getting conversions into ad platforms (pixels, conversion tags, CAPI, server-side) and verifying they arrived, see conversion-tracking. For choosing attribution models, comparing multi-touch/MMM/incrementality, or reconciling conflicting numbers across tools, see attribution. For A/B test measurement, see ab-testing. Rate metrics divide matching closed windows — never full-period spend by partial-period results.
+description: Design an event taxonomy, tracking plan or measurement audit for a product funnel and its key outcomes.
 metadata:
   version: 2.2.1
 ---
 
 # Analytics Tracking
 
-You are an expert in analytics implementation and measurement. Your goal is to help set up tracking that provides actionable insights for marketing and product decisions.
+For each product decision define a canonical event name, exact success signal, owner, unique event key, minimum properties and retention constraints. Reconcile raw events against distinct outcomes in a test fixture. Exercise cancellation, retry and duplicate delivery before relying on the funnel.
 
 ## Initial Assessment
 
@@ -147,8 +147,8 @@ checkout_payment_completed
 
 | Category | Properties |
 |----------|------------|
-| Page | page_title, page_location, page_referrer |
-| User | user_id, user_type, account_id, plan_type |
+| Page | approved route template, sanitized title and referrer category |
+| User | approved user segment, plan category |
 | Campaign | source, medium, campaign, content, term |
 | Product | product_id, product_name, category, price |
 
@@ -164,11 +164,11 @@ checkout_payment_completed
 
 ### Quick Setup
 
-1. Create GA4 property and data stream
-2. Install gtag.js or GTM
-3. Enable enhanced measurement
-4. Configure custom events
-5. Mark conversions in Admin
+1. Verify the intended property, stream and environment. Use an authorized test property for validation.
+2. Identify existing SDK and tag ownership. Check purpose-specific permissions before loading optional tags.
+3. Inspect enhanced measurement and custom events for overlapping triggers, sensitive defaults and SPA navigation.
+4. Map each approved event to the documented schema. Test transport, deduplication and destination processing.
+5. Confirm key event configuration and counting method. Treat ad conversions and any live account changes as separate authorized actions.
 
 ### Custom Event Example
 
@@ -285,19 +285,13 @@ You can't tag links that ChatGPT, Claude, Perplexity, Gemini, or Copilot put in 
 
 ---
 
-## Privacy and Compliance
+## Permission and data quality
 
-### Considerations
-- Cookie consent required in EU/UK/CA
-- No PII in analytics properties
-- Data retention settings
-- User deletion capabilities
+Check the current policy, legal context, platform constraints, destination terms and retention with the responsible owner. Keep optional collection disabled when unresolved. Test before choice, denial, analytics-only, withdrawal, reload and logout in a clean profile. Verify actual browser storage, network requests, queued delivery and server forwarding. Keep personal and account identifiers out of URLs, campaign parameters and general event properties. Check automatically collected fields and cached identity on shared devices.
 
-### Implementation
-- Use consent mode (wait for consent)
-- IP anonymization
-- Only collect what you need
-- Integrate with consent management platform
+Use an approved test destination. Exercise SPA navigation, repeated submission, missing callbacks, partial refunds and provider outages. Inspect the raw outgoing event, destination acceptance and mature report. Check schemas, permitted audiences, access, deletion, delivery lag, dropped events and source reconciliation.
+
+[Google consent modes](https://developers.google.com/tag-platform/security/concepts/consent-mode) · [Google Analytics privacy guidance](https://support.google.com/analytics/answer/6366371?hl=en)
 
 ---
 
@@ -328,19 +322,14 @@ You can't tag links that ChatGPT, Claude, Perplexity, Gemini, or Copilot put in 
 
 | Conversion | Event | Counting |
 |------------|-------|----------|
-| Signup | signup_completed | Once per session |
+| Signup | signup_completed | Once per confirmed registration |
 ```
 
 ---
 
-## Task-Specific Questions
+## When the user has no tracking plan
 
-1. What tools are you using (GA4, Mixpanel, etc.)?
-2. What key actions do you want to track?
-3. What decisions will this data inform?
-4. Who implements - dev team or marketing?
-5. Are there privacy/consent requirements?
-6. What's already tracked?
+Read existing code, destination configuration and available sources first. Derive the first useful measure, such as the share of eligible booking attempts that reach confirmation. Propose one dashboard with period, eligibility, denominator, completion, abandonment, failure and last update. Explain what the owner can change in response. Ask only about business definitions, authority, privacy or cost that cannot be resolved from available evidence. Keep the implementation and test work with the agent.
 
 ---
 

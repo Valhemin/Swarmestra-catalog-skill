@@ -1,42 +1,17 @@
 ---
 name: spec-driven-dev
-description: Enforce Specification-Driven Development (SDD), YAGNI architectural governance, and verification gates before coding.
+description: Specify a feature, API or migration with ambiguous contracts, invariants or recovery behavior before implementation.
 ---
+# Define a testable contract
 
-# Specification-Driven Development (SDD)
+Inspect the feature request, existing callers, public tests and stored data. Reuse the current specification or issue when available. Keep a small contract inline unless a durable document is requested or required by the project.
 
-Never jump straight from a vague request into production code. "Vibe architecting" creates hidden coupling, silent edge-case bugs, and throwaway abstractions. Lock down contracts, invariants, and verification gates first.
+- Define the user outcome and entry point. Include one normal input and exact output. Derive acceptance examples independently of the implementation.
+- Trace route, state, policy and side effects to existing owners. Name which decision is shared, which variation is local and which caller must retain its behavior. Identify the test or dependency rule that enforces the boundary.
+- Identify constraints that must survive invalid input, expired permissions, partial failure, cancellation and retry. For each important invariant, give an observable check.
+- Describe compatibility for the oldest supported caller and existing records. For migrations specify rollout order, fallback and the last reversible step.
+- Resolve uncertainties that affect user behavior or data safety. Label reversible assumptions and record how to confirm them.
 
-## 1. Compact Spec Template (Before Coding)
-For any non-trivial feature, refactor, or API change, write a 10–20 line spec before touching code:
-```markdown
-- **Goal**: <measurable outcome>
-- **Contracts (Inputs/Outputs)**: <types, schemas, CLI flags, HTTP status codes>
-- **Invariants**: <what must ALWAYS hold true (e.g., idempotency, authz, monotonicity)>
-- **Failure Modes**: <timeouts, invalid input, partial failure -> fail closed / explicit error>
-- **Non-Goals**: <what is explicitly out of scope>
-- **Done Gate**: <exact test, type-check, lint, or build commands that must pass>
-```
+Example — submitting an order with a stable operation key returns its ID. A timeout followed by the same request returns the same ID with one stored order. Changing the cart under the same key returns the documented conflict. A legacy client receives its supported response fields.
 
-## 2. Ambiguity & Assumption Gate
-Before writing code, surface hidden assumptions around:
-- **Auth & Trust Boundaries**: Who can call this? What inputs are untrusted?
-- **State & Concurrency**: What happens on concurrent requests, retries, or partial writes?
-- **Compatibility**: Are existing callers, stored data, or migrations affected?
-If an ambiguity changes the architecture or user-visible behavior, resolve it first—never guess silently.
-
-## 3. YAGNI Decision Ladder
-Apply the simplest solution that satisfies the current spec:
-1. **Reuse** an existing helper, module, or pattern in the repository.
-2. **Inline** a small, local function if used in one place.
-3. **Extract** a shared helper only when 2+ real call sites share identical logic.
-4. **Abstract** (interfaces, plugins, config schemas, new dependencies) **only** when a concrete, immediate requirement demands it—never for hypothetical future flexibility.
-
-## 4. Architectural Boundary Checks
-- Keep transport/UI, domain logic, and persistence separated cleanly.
-- Treat agent prompts, schemas, and rules as architectural artifacts: version them, keep them minimal, and review them with the same rigor as code.
-
-## 5. Anti-Patterns to Reject
-- **Premature abstraction**: Generic factories, unused feature flags, or wrapper classes around a single implementation.
-- **Silent fallback**: Catching errors and returning `null`/`[]`/`true` to hide a broken invariant.
-- **Unverified Done**: Claiming completion without running the Done Gate commands after the final edit.
+Trace each scenario through the real interface. Link the requirement to its fixture, assertion and relevant verification command. Mark any missing test environment or undecided behavior before claiming implementation coverage.

@@ -1,13 +1,13 @@
 ---
 name: product-marketing
-description: "When the user wants to create or update their product marketing context document. Also use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' 'who is my target audience,' 'describe my product,' 'ICP,' 'ideal customer profile,' 'brand voice,' 'tone of voice,' 'brand guidelines,' 'what have we learned,' 'log this learning,' or wants to avoid repeating foundational information across marketing tasks. Use this at the start of any new project before using other marketing skills — it creates `.agents/product-marketing.md` that all other skills reference for product, audience, and positioning context."
+description: Build or revise a positioning brief with target customer, alternatives, differentiation, proof and reusable messaging.
 metadata:
   version: 2.2.0
 ---
 
 # Product Marketing Context
 
-You help users create and maintain a product marketing context document. This captures foundational positioning and messaging information that other marketing skills reference, so users don't repeat themselves.
+Build a positioning brief that another writer can reuse. Connect each differentiator to an audience, alternative, observed problem and dated proof. Mark untested hypotheses and language the customer actually used. Update the canonical brief in place when requested, preserving approved terminology and prior learnings.
 
 The document is stored at `.agents/product-marketing.md`.
 

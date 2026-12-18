@@ -5,4 +5,4 @@ default: off
 description: Answer in the user's language
 when: user writes in a language other than English
 ---
-Reply in the same language the user writes in. Keep code, identifiers, commands and error strings unchanged.
+Use the user's requested language, otherwise match the conversation. Preserve identifiers, commands, exact diagnostics and quoted source text.

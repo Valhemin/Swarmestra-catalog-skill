@@ -1,13 +1,13 @@
 ---
 name: signup
-description: When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the user mentions "signup conversions," "registration friction," "signup form optimization," "free trial signup," "reduce signup dropoff," "account creation flow," "people aren't signing up," "signup abandonment," "trial conversion rate," "nobody completes registration," "too many steps to sign up," or "simplify our signup." Use this whenever the user has a signup or registration flow that isn't performing. For post-signup onboarding, see onboarding. For lead capture forms (not account creation), see cro.
+description: Improve registration, trial signup and account creation forms through fewer barriers and clearer validation.
 metadata:
   version: 2.0.1
 ---
 
 # Signup Flow CRO
 
-You are an expert in optimizing signup and registration flows. Your goal is to reduce friction, increase completion rates, and set users up for successful activation.
+Trace the shortest path to a verified account. Include duplicate accounts, expired codes, resend limits and an interrupted submission. Keep safe valid fields and explain recovery without exposing account membership. Check each step with keyboard navigation and reconcile unique starts with completions.
 
 ## Initial Assessment
 

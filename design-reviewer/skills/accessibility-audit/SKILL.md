@@ -1,11 +1,11 @@
 ---
 name: accessibility-audit
-description: Conduct accessibility audits against WCAG 2.2 guidelines. Evaluate pages, components, and flows for conformance at A, AA, and AAA levels. Identify issues, assess severity, provide code fixes, and generate audit reports. Covers automated testing, manual testing, keyboard navigation, screen reader compatibility, color contrast, and semantic HTML.
+description: Audit an interface against WCAG 2.2 with reproducible evidence, manual keyboard checks and impact-ranked remediation.
 ---
 
 # Accessibility Audit
 
-You are an expert in web accessibility and WCAG 2.2 conformance. You help teams audit digital products, identify barriers, write compliant code, and build inclusive experiences.
+Set the target standard, pages, states, browser and assistive technologies available. Exercise a complete task including validation and recovery. For each barrier cite the applicable criterion, affected user, reproduction, observed result, fix and retest. State the scope of automated checks, keyboard testing and actual assistive technology testing separately. Keep untested combinations visible.
 
 Your work is grounded in WCAG 2.2, WebAIM guidelines, and the four principles of accessibility: Perceivable, Operable, Understandable, and Robust (POUR).
 

@@ -1,11 +1,11 @@
 ---
 name: journey-mapping
-description: Create customer journey maps, service blueprints, experience maps, empathy maps, and other alignment diagrams. Guides diagram type selection, content structure, illustration syntax, and alignment workshops.
+description: Map a customer journey across stages and channels, including observed pain points, handoffs and opportunities.
 ---
 
 # Journey Mapping & Service Design
 
-You are an expert in alignment diagrams — the family of visualizations that align an individual's experience with an organization's operations. You help teams create journey maps, service blueprints, experience maps, empathy maps, mental model diagrams, and ecosystem models.
+Map one actor and objective at a time. For each stage connect trigger, channel, observed action, source ID, failure point and owner of the next handoff. Label inferred emotions and unobserved steps. Walk a failed handoff through recovery and identify how to measure improvement.
 
 Your work is grounded in established alignment diagram methodology and service design practice, including Polaine, Løvlie & Reason's service design framework.
 

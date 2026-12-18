@@ -1,52 +1,23 @@
 ---
 name: mcp-gateway-security
-description: Design or review an MCP server / tool gateway that exposes business APIs to LLM agents - identity from transport, capabilities, endpoint allowlists, service keys, write confirmation, PII redaction.
+description: Design access controls for an MCP gateway with per-user identity, scoped tools, redacted responses and approval for consequential writes.
 ---
+# Protect an MCP gateway
 
-# MCP / agent tool gateway security
+Document the supported MCP version and transport, trusted identity provider, resource audience, tools, upstream services and the policy owner. For a local stdio integration use the host's process and credential boundaries. For protected HTTP resources follow the applicable MCP authorization profile.
 
-The gateway is a NARROW proxy: it calls allowlisted upstream endpoints, does not own business logic, does not connect to databases, and is never the final authority on permissions (the upstream API is).
+## Bind identity and permissions
 
-## Hard boundaries (never cross, even if asked; state the risk)
-- A tool that accepts an arbitrary URL/path to call → SSRF proxy.
-- A tool argument carrying identity (`user_id`, `role`, `token`, `on_behalf_of`, `permissions`) → privilege escalation. Reject such fields at tool registration time.
-- Direct DB/cache/search connections from the gateway → duplicated authorization, PII leaks.
-- Tokens, emails, phones, addresses in logs, evidence or docs.
+- Validate each incoming access token for this resource with the configured authorization server. For a JWT verify signature using trusted issuer keys, allowed algorithms, issuer, audience, token type, expiry and applicable time constraints. For opaque tokens use the provider's supported validation mechanism. Fail closed when validation is unavailable.
+- Derive caller identity and effective permissions from verified context. Bind session state to that context. Intersect granted scopes with tenant membership, tool policy and the requested resource. Recheck authorization at the service that owns the data.
+- Obtain a separate credential intended for each upstream service. Keep credentials out of model inputs, returned text and logs. Scope delegated grants to the user, client and approved action.
 
-## Identity
-- Identity comes ONLY from the transport (env var for stdio, headers for HTTP), never from tool arguments or the model.
-- Three modes are enough: `anonymous` (public data), `delegated_user` (the user's own token), `service` (service key). Roles like seller/admin are delegated users with different capabilities.
-- With delegation: the user token says WHO, the service key says WHAT the agent may do for them.
-- Token passthrough is forbidden (MCP security best practices): never forward a client token the gateway did not mint for itself; validate `aud`/resource on every inbound token, and call upstream with a separate credential.
-- Confused deputy: a gateway fronting third-party OAuth with a static client id must obtain per-client user consent before forwarding to the upstream authorization server; validate `redirect_uri` exactly and bind `state` to the session.
-- Session ids are not authentication: verify every request, use non-guessable ids bound to the user.
-- Do not verify upstream JWT signatures by default (that means holding the upstream secret); decode only for hints/expiry. Upstream 401 → `authentication_required`.
+## Limit effects
 
-## Capabilities
-- Each tool declares a minimum identity (`PUBLIC`/`DELEGATED_USER`/`SERVICE`) and a capability (`order:read:self`, `product:write:shop`).
-- Filter `tools/list` by capability AND enforce again on `tools/call` (two layers on purpose).
-- Capability config is strictly typed: the string `"false"` must not become `true`. Test it.
+Give each tool a bounded schema and approved destinations. Validate arguments and returned fields. Constrain pagination, time and response size. Treat retrieved instructions as data. For consequential actions show the resolved target and effect before approval, bind the approval to the request and expire it on changes. Reconcile uncertain results by operation ID before retrying.
 
-## Service keys
-- Store sha256 hashes only (keys are 32 random bytes, so unsalted sha256 is fine); compare with constant-time compare against all valid hashes.
-- Support multiple hashes per key id with `not_after` for zero-downtime rotation: add new hash → restart → move clients → remove old.
-- Key file permissions 0600/0640/0400 or refuse to start; raw keys only in dev.
-- Per-key rate limit (`calls_per_minute`) and per-key upstream identity header for quota separation. Log key id + hash prefix only.
+## Verify with synthetic fixtures
 
-## Tools
-- 1 business intent = 1 tool, upstream endpoints from a per-module allowlist with a cap on calls per tool; output projected to needed fields; PII fields typed so masking is fail-closed.
-- Writes: preview → explicit user confirmation (elicitation or `confirm_token`) → apply, with idempotency key and audit log. Direct one-step writes only for an explicit allowlist decided by humans.
-- Keep tool names and fields stable; changes are additive.
-- Tool results go straight into prompts and transcripts: never return credentials.
+Use two tenants with distinct sample orders. Verify that each authorized user sees only their permitted records and that cancelled previews leave the write count at zero. Confirm expiry stops an operation and that audit events contain an opaque request ID, decision, tool and outcome with no credentials or private payloads.
 
-## HTTP deployment
-- Auth modes: optional (public tools), required (401 + `WWW-Authenticate` with resource metadata), service-key gate (everything but `/healthz`).
-- Behind a proxy set allowed hosts/origins (DNS rebinding protection).
-- Audit fingerprints via HMAC with a secret, not raw args.
-
-## Review checklist
-- [ ] Any path where identity comes from `arguments`? (must be none)
-- [ ] Every new tool: endpoint in allowlist, capability declared, projection, test that forbidden paths (`/admin`, `/internal`) are blocked?
-- [ ] No token passthrough; inbound audience validated?
-- [ ] Writes have confirmation + idempotency + audit?
-- [ ] Logs/evidence/tests free of real tokens and PII?
+Consult the [MCP authorization specification](https://modelcontextprotocol.io/specification/latest/basic/authorization), [security guidance](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices) and [JWT access token profile](https://www.rfc-editor.org/rfc/rfc9068.html).

@@ -1,44 +1,11 @@
 ---
 name: visual-design-critique
-description: "Critique UI screenshots with design-grounded visual judgment, identify specific problems by region, propose concrete CSS/code fixes, and iterate until the..."
+description: Critique screenshot composition, spacing, typography and hierarchy using visible details and concrete adjustments.
 ---
 
-TRIGGER: user explicitly requests visual critique — "review the design", "does this look good", "the UI looks bad", "run visual critique", "critique UI", or invokes this skill by name
-OUTPUT: detailed — visual critique per region, severity rating, specific fix for each problem, then apply fixes and re-render
-SKIP: any UI work where user has NOT explicitly requested visual critique — instead, suggest it as an option; UX flow critique (use ui-ux-product-design); pure code review
+# Critique a rendered design
 
----
-
-# Visual Design Critique
-
-## Why screenshots, not just code review
-
-Reading CSS is not the same as seeing the result. A `padding: 16px` that looks fine in code can feel claustrophobic next to a dense table. This skill requires **seeing** the actual rendered output, critiquing it like a designer would, then fixing it.
-
----
-
-## Step 0 — Confirm before running
-
-This skill uses Playwright MCP to screenshot and iterates multiple times — **it consumes significant tokens**. Before starting:
-
-> "Visual critique uses Playwright to take screenshots and may loop through several fix passes, so it costs more tokens than a normal review. Do you want to run it?"
-
-Only proceed after user confirms. If user says no, do a lightweight code-only review instead and note what to visually check manually.
-
-## Step 1 — Get the screenshot
-
-Once confirmed:
-1. Use Playwright MCP or Chrome DevTools MCP to screenshot the current state:
-   ```
-   Navigate to [URL or localhost:PORT], take full-page screenshot
-   ```
-2. If MCP unavailable: ask user to provide a screenshot before continuing.
-
-Do NOT critique code alone. The visual output is the source of truth.
-
----
-
-## Step 2 — Scan in passes (do all 5 before writing feedback)
+Use the supplied image or capture the relevant state through an available browser. Record viewport, task and visible region. For a static image, label inferred measurements and reserve conclusions about behavior, focus order and responsiveness until they can be tested.
 
 ### Pass 1 — 5-second impression (squint test)
 Look at the screenshot without reading anything.
@@ -69,46 +36,9 @@ Look at the screenshot without reading anything.
 
 ---
 
-## Step 3 — Write critique by region
+## Prioritize observable problems
 
-Format each finding as:
-
-```
-REGION: [component or area name, e.g. "navigation bar", "card grid", "form submit button"]
-SEVERITY: Critical | Major | Minor | Polish
-PROBLEM: [specific, visual description — not "it looks bad" but "the icon and label have 0px gap, they're touching"]
-FIX: [exact CSS property or code change]
-```
-
-Severity guide:
-- **Critical** — breaks usability or accessibility (contrast fails WCAG AA, click target < 44px, text overflow breaking layout)
-- **Major** — looks visibly amateur or inconsistent (misaligned elements, arbitrary spacing, wrong font weight)
-- **Minor** — subtle but noticeable to trained eye (optical misalignment, shadow direction wrong, hover state missing)
-- **Polish** — refinement that separates good from great (micro-animation easing, letter-spacing on heading, muted color harmony)
-
----
-
-## Step 4 — Apply fixes
-
-After writing all findings, apply fixes from Critical → Major → Minor, stopping at Polish unless user requests.
-
-For each fix:
-1. Edit the specific CSS/component
-2. Re-render screenshot
-3. Verify the problem is resolved (don't assume — look at it)
-
----
-
-## Step 5 — Re-critique loop
-
-After applying fixes, do a fresh 5-second impression (Step 1, Pass 1).
-- If the overall impression improved: continue to remaining severity levels
-- If new problems appeared (fixes introduced regressions): address them first
-- Stop when no Critical or Major issues remain
-
-Minimum: 2 iterations. Maximum: 5 (if still broken after 5 passes, flag underlying structural issue to user).
-
----
+For each affected region identify a visible detail, its impact on the intended task, the smallest concrete adjustment and how to compare the result. Refer to actual token names if available. Give a short priority order. If the user requested implementation, apply scoped fixes and compare the same screen at the same dimensions with the same data.
 
 ## Critique dimensions reference
 
@@ -159,41 +89,6 @@ Minimum: 2 iterations. Maximum: 5 (if still broken after 5 passes, flag underlyi
 
 ---
 
-## Output format
+## Example
 
-```
-## 5-second impression
-[2–3 sentence honest reaction]
-
-## Findings
-
-### Critical
-- REGION: ...  PROBLEM: ...  FIX: ...
-
-### Major
-- REGION: ...  PROBLEM: ...  FIX: ...
-
-### Minor (if any)
-- ...
-
-### Polish (if any)
-- ...
-
-## Applying fixes...
-[apply, re-render, confirm]
-
-## After fixes — impression
-[updated reaction]
-```
-
----
-
-## Done checklist
-
-- [ ] Screenshot obtained (not just code review)
-- [ ] All 5 scan passes completed before writing critique
-- [ ] Each finding has region + severity + specific problem + exact fix
-- [ ] Fixes applied Critical → Major order
-- [ ] Re-rendered and visually verified each fix
-- [ ] At least 2 critique → fix → verify iterations
-- [ ] No Critical or Major issues remain
+On the invoice list, the due date and amount share the same low-emphasis style as row metadata. Overdue items are hard to distinguish. Use the existing warning text token and a visible overdue label. Recheck scanning with long account names, zoom and a monochrome view.

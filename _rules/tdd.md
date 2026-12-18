@@ -5,4 +5,4 @@ default: off
 description: Write the failing test first
 when: the team asks for test-first development
 ---
-Use test-driven development when tests are practical: write a failing test, make it pass with the minimum code, then refactor. Do not edit tests to make them pass.
+For test-first work, demonstrate the expected failure, implement the smallest correction, then refactor and rerun the relevant suite. Preserve existing work and assertion strength.

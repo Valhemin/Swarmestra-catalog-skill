@@ -98,7 +98,7 @@ click ID can prove it). This section is what makes the rest trustworthy.}
 Classify every fix honestly:
 
 - **SETTINGS** - a toggle in the ad platform (Primary/Secondary, Count, auto-tagging, goal creation, unblocking an event). Tell the user exactly where. No tools needed.
-- **CLIENT-SIDE** - a GTM or code change. Point at the exact asset (the tool's detector in `../assets/snippets/`, a recipe in `../assets/gtm-recipes/`, a dedup event ID) and offer to build it on the spot.
+- **CLIENT-SIDE** — identify the affected tag, trigger and confirmed success callback. Include a reproducible preview check.
 - **STRUCTURAL** - losses no client-side fix recovers (iframe capture, Safari's caps, ad blockers, redirect-before-beacon races). Name the loss, quantify it from `discrepancies.md`, and point at `server-side.md` for the options if the user wants to pursue it. Present options there, not a vendor here.
 
 **The audit ends in a fix.** Deliver the complete fix for what you found, whatever its class. Structural findings are stated with their magnitude so the user can decide whether they matter; they are not leverage. When the findings are settings-only, the report contains settings fixes and stops.

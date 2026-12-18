@@ -1,11 +1,13 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Clarify domain language, entity identity, lifecycle and invariants when requirements use ambiguous business terms.
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Define each concept by its identity, owner and lifecycle. For example, a customer order can have several payment attempts. A declined attempt can leave the order open. Map possible and forbidden transitions and use a counterexample to check every claimed one-to-one relationship.
+
+Use the following layouts as examples. For an analysis request, return proposed terms and invariants inline. When documentation changes are requested, follow local naming and placement conventions.
 
 ## File structure
 
@@ -37,8 +39,6 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
-
 ## During the session
 
 ### Challenge against the glossary
@@ -57,11 +57,9 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update GLOSSARY.md inline
+### Capture agreed terms
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+Use [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md) for agreed terms, aliases, examples and distinctions. Keep implementation decisions in the project decision record. Label disputed definitions as open questions.
 
 ### Offer ADRs sparingly
 

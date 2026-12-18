@@ -4,4 +4,4 @@ category: Quality
 default: on
 description: Smallest correct change
 ---
-Smallest change that solves the task: no unrelated refactors or renames, no files outside the task.
+Keep each change tied to an acceptance criterion. Include necessary caller, test and documentation updates. Leave unrelated refactors and renames out.

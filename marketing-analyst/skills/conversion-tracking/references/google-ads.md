@@ -16,7 +16,7 @@ Guided setup for wiring a form or booking tool to Google Ads. The agent usually 
 You need three things:
 
 - Access to the Google Ads account (the user has this, you guide them).
-- The form or booking tool in play. This skill has detection recipes for 22 form and booking tools, plus 4 universal patterns (phone clicks, file downloads, thank-you pages, and generic AJAX forms). The full list with canonical dataLayer event names lives in `../assets/gtm-recipes/event-map.json` and `../assets/snippets/README.md`. Example, Gravity Forms pushes `gravity_form_submitted`. Supported tools are Acuity Scheduling, Cal.com, Calendly, Contact Form 7, Divi Forms, Elementor Forms, Fluent Forms, Formidable Forms, Forminator, Framer Forms, Gravity Forms, HubSpot Forms, Jotform, Ninja Forms, Squarespace Forms, Tally, Typeform, Webflow Forms, Wix Forms, Wix Bookings, WPForms, and WS Form.
+Verify the installed integration and use its documented completion signal. Test with the site’s existing tag setup before rollout.
 - A decision on the install path. Check the site's page source for a `GTM-` container snippet, or ask the user. If GTM is installed, use Path A. If not, use Path B. Never do both, that double counts.
 
 Also do a quick duplicate pre-check before installing anything. Fetch the page source and look for an existing `AW-` ID, a `gtag('event', 'conversion'` call, or an existing Google Ads conversion tag inside the GTM container. If the same real-world action is already being tracked, fix or replace that setup rather than adding a second one on top. Two tags for one form is the classic overcounting setup.
@@ -50,24 +50,7 @@ End state, GTM does all the listening and firing, and nothing gets pasted into t
 - **Expect to see.** A Conversion ID that is all digits (like 123456789) and a Conversion label that is a short mixed-case string (like AbCdEfGhIj).
 - **On error.** No "Tag setup" section usually means the action was created as a URL-based or imported action, which has no label. Recreate it manually per Step 1. If the ID they read starts with AW-, just strip that prefix, the script also strips it for you.
 
-**Step 3 - Build the import file**
-- **Goal.** Produce 1 GTM container file that bundles the tool's detection tag, the Google Ads conversion tag, and a Conversion Linker tag.
-- **Do this.** Run this, substituting the tool key from `../assets/gtm-recipes/event-map.json` and the 2 values from Step 2. `python3 ../scripts/build_recipe.py --tool {tool} --send google-ads --conversion-id {id} --conversion-label {label} -o import-me.json` The script uses only the Python standard library and can run from any folder, paths resolve relative to the script file.
-- **Expect to see.** The script prints "wrote import-me.json" plus which dataLayer event it detects and where it sends.
-- **On error.** "invalid choice" on --tool means the tool key is misspelled or unsupported, check the 26 keys in `../assets/gtm-recipes/event-map.json`. A complaint about missing --conversion-id or --conversion-label means Step 2 values were not passed.
-- **Acuity only.** Acuity needs a second file. Paste `../assets/snippets/acuity-scheduling-field.html` into Acuity's Custom Conversion Tracking field (Integrations, then Custom Conversion Tracking) with the site's own address in `SITES`, or no booking ever reaches the page. Acuity runs that field for package and gift certificate purchases too, so count only events where `acuity_type` is `appointment`.
-
-**Step 4 - Import the file into GTM**
-- **Goal.** Load the 3 tags and their trigger into the site's existing GTM container without touching anything already there.
-- **Do this.** In Google Tag Manager open the site's container, click Admin, then Import Container. Choose the import-me.json file, pick the Existing workspace (usually Default Workspace), choose Merge, then Rename conflicting tags, triggers, and variables. Review the preview dialog and click Confirm.
-- **Expect to see.** The preview dialog lists roughly 3 added tags and 1 added trigger, no deletions. After confirming, the workspace shows the new tags.
-- **On error.** If the container already had a Conversion Linker tag, the import creates a renamed duplicate. Keep 1 and delete the other. If the preview shows deletions, stop, Overwrite was selected instead of Merge.
-
-**Step 5 - Preview, test, publish**
-- **Goal.** Prove the tags fire on a real submission before making them live.
-- **Do this.** In GTM click Preview, connect to the page carrying the form, and submit a test entry (ask the user first before submitting on a production site). In the Tag Assistant window, look for the tool's event (for example `gravity_form_submitted`) in the left timeline and confirm the "Google Ads Conversion" tag fired on it. Then go back to GTM and click Submit, then Publish.
-- **Expect to see.** The detection event appears exactly once per submission, and the conversion tag shows as Fired.
-- **On error.** If the detection event never appears, the form may sit inside an iframe from another domain, or the tool guess was wrong. Recheck against the table in `../assets/snippets/README.md`. If the event appears twice, the detection snippet is installed twice (pasted in the site head and imported into GTM), remove one.
+**Configure the trigger and verify.** In a preview workspace, bind one confirmed completion event to the conversion ID and label from the target action. Check expected parameters and consent. Confirm a failed submit emits nothing and a retry cannot double-count. Publish only with authorization.
 
 ### Path B, no Google Tag Manager
 
@@ -79,55 +62,7 @@ End state, 3 pieces of code sit in the site's `<head>` via the platform's custom
 - **Expect to see.** A conversion action with status "Unverified", plus the ID and label written down.
 - **On error.** Same failure modes as Steps 1 and 2.
 
-**Step 7 - Install the detection snippet**
-- **Goal.** Make the site announce each submission as a dataLayer event.
-- **Do this.** Copy the matching `../assets/snippets/{tool}.js` file from this repo and paste it inside a `<script>` tag in the site's `<head>`, using the platform's custom code setting (for example WordPress header scripts, Webflow custom code, Framer custom code).
-- **Expect to see.** After a test submission, running `window.dataLayer.filter(e => e.event)` in the browser console shows the tool's event (for example `typeform_form_submitted`) exactly once.
-- **On error.** Nothing in the dataLayer means the snippet is not on the page carrying the form, or the wrong tool's snippet was used. The event firing twice means it was installed twice.
-- **Acuity only.** Acuity needs a second file. Paste `../assets/snippets/acuity-scheduling-field.html` into Acuity's Custom Conversion Tracking field (Integrations, then Custom Conversion Tracking) with the site's own address in `SITES`, or no booking ever reaches the page. Acuity runs that field for package and gift certificate purchases too, so count only events where `acuity_type` is `appointment`.
-
-**Step 8 - Add the Google tag and the conversion listener**
-- **Goal.** Load Google's tag and fire a conversion whenever the detection event appears.
-- **Do this.** Paste this into the site's `<head>`, after the detection snippet is also in place. Replace `AW-XXXXXXXXX` with AW- plus the Conversion ID, `YYYYYYYYYYY` with the Conversion Label, and `TOOL_EVENT_NAME` with the canonical event from `../assets/gtm-recipes/event-map.json`.
-
-```html
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-XXXXXXXXX');
-</script>
-
-<!-- Conversion listener. Fires when the detection event is pushed -->
-<script>
-  (function () {
-    window.dataLayer = window.dataLayer || [];
-    var originalPush = window.dataLayer.push;
-    window.dataLayer.push = function (obj) {
-      var result = originalPush.apply(this, arguments);
-      if (obj && obj.event === 'TOOL_EVENT_NAME') {
-        gtag('event', 'conversion', {
-          'send_to': 'AW-XXXXXXXXX/YYYYYYYYYYY'
-        });
-      }
-      return result;
-    };
-  })();
-</script>
-```
-
-- **Expect to see.** On a test submission, the browser's Network tab shows a request to googleadservices.com or google.com containing `/pagead/conversion/` with the ID and label.
-- **On error.** No conversion request usually means a placeholder was left unreplaced (search the page source for XXXXXXXXX) or the event name does not match the canonical name exactly. A 400 style response often means the label is wrong.
-
-### Auto-tagging check (both paths)
-
-**Step 9 - Confirm auto-tagging is on**
-- **Goal.** Make sure every ad click carries a gclid, the click ID Google uses to match a conversion back to the ad. Without it, tagged conversions cannot be credited.
-- **Do this.** Ask the user to click the Admin icon in Google Ads, then Account settings, then the Auto-tagging section, and confirm the box "Tag the URL that people click through from my ad" is checked. If not, check it and click Save.
-- **Expect to see.** The box checked. Clicking one of their own ads lands on a URL containing `?gclid=`.
-- **On error.** If the box is on but landing URLs have no gclid, the site is stripping URL parameters through a redirect. See the click ID chain checks in Part B below and in `audit-playbook.md`.
+**Connect the success callback.** Inspect the integration version and its documented completion event. Bind the existing tag once. Verify with approved test traffic and compare the event count with confirmed submissions. Keep deployment separate from setup.
 
 ### Enhanced conversions
 
@@ -153,7 +88,7 @@ For anything that goes wrong after setup (statuses stuck on Unverified, Tag inac
 
 Compiled August 2026 from Google Ads Help documentation, practitioner blogs (Analytics Mania, Adalysis, Adnan Agic, PPC Land, Cometly, TagFly, Elevar, ConversionTracking.io), and community threads.
 
-**Fix assets.** From-zero setup steps are in Part A above. Missing or wrong triggers are usually fixed by this skill's tested assets: `../assets/snippets/`, `../assets/gtm-recipes/`, merged and ID-injected by `../scripts/build_recipe.py`.
+Verify the installed integration and use its documented completion signal. Test with the site’s existing tag setup before rollout.
 
 ### Part B.1: Diagnostic Surfaces (check these first, in this order)
 

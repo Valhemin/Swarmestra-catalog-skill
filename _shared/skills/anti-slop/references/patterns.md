@@ -35,7 +35,7 @@ One filled primary a page (F4); the quiet one goes somewhere else. Error and suc
 .caption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
 ```
 
-The `<img>` comes from `theme.mjs photos`; `base.css` supplies the cover fit, the loading wash and the theme's treatment. The credit goes in the footer's *Photographs* line; the caption is a fact from the prompt, outside the frame. A product sample takes the same kind of slot with no `<img>`: the interface built at full size (`imagery.md` § 4).
+Use an approved image, set dimensions and object-fit in the project styles and keep any required credit with the asset.
 
 ## A choice between a few
 

@@ -1,11 +1,11 @@
 ---
 name: ux-research
-description: Plan, conduct, and analyze UX research using proven methodologies. Use when planning user research, writing interview scripts, creating test plans, recruiting participants, analyzing qualitative data, or synthesizing findings into actionable insights. Covers generative, evaluative, and continuous discovery research with specific frameworks, scoring rubrics, and templates.
+description: Design a usability study or synthesize UX evidence from tasks, observations and interviews for a product decision.
 ---
 
 # UX Research
 
-Plan, conduct, and analyze user research that produces actionable insights for product design. This skill provides frameworks, methods, and practical guidance for every stage of the research process — from defining the right question to presenting findings that drive decisions.
+Name the product decision and the observation that could change it. Recruit for relevant behavior, use neutral tasks and define success before observing. Record consent, anonymized participant IDs, deviations and negative cases. Distinguish spontaneous success from success after prompting. Explain sample limits.
 
 ## When to Use This Skill
 

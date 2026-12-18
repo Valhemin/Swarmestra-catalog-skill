@@ -1,6 +1,6 @@
 ---
 name: money-handling
-description: Implement or review pricing, discounts, vouchers, multi-currency conversion, fees, taxes, refunds and settlements without silent money drift.
+description: Implement currency rounding, discounts, settlement and refund calculations with exact amounts and reconciliation.
 ---
 
 # Money handling in commerce backends
@@ -17,7 +17,8 @@ Apply the `money-safety` rule; this skill is the working method.
 - One conversion module with few explicit functions (e.g. `toMarket`, `toMarketGoodsPrice`, `fromMarketGoodsPrice`); never inline `x * rate`.
 - Removing a markup has its own inverse; a plain reverse conversion does not remove it, by design. Round-trips are not identity.
 - Represent money as a value object (amount + currency, Fowler's Money pattern): arithmetic across currencies throws; comparisons and sums stay inside the type.
-- Splitting (fees, discounts across lines, installments): allocate by largest remainder so parts sum exactly to the total; never round each part independently.
+- Allocate in exact minor units by largest remainder. Break ties by stable line identity. Ten units across three equal lines yield 4, 3 and 3 in canonical order even when the input order changes. Persist allocations for later refunds.
+- Reconcile provider-specific precision with currency metadata. Record the rounding mode and stage. Test fees, partial refunds and a repeated refund request after a lost response. Cumulative confirmed refunds must stay within the captured amount.
 - Decimals come from ISO 4217 minor units per currency (JPY 0, USD 2, KWD 3), not a global `* 100`.
 - Per-market config in one table (currency, decimals, taxes with min values, lead times, surcharges); markets differ, do not assume uniform tax.
 - Type guards for "is supported market" so config lookups need no casts.

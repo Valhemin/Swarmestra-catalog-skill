@@ -1,13 +1,13 @@
 ---
 name: marketing-ideas
-description: "When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the user asks for 'marketing ideas,' 'growth ideas,' 'how to market,' 'marketing strategies,' 'marketing tactics,' 'ways to promote,' 'ideas to grow,' 'what else can I try,' 'I don't know how to market this,' 'brainstorm marketing,' or 'what marketing should I do.' Use this as a starting point whenever someone is stuck or looking for inspiration on how to grow. For specific channel execution, see the relevant skill (ads, social, emails, etc.)."
+description: Generate and rank acquisition or retention experiments for a specific product, budget, audience and team capacity.
 metadata:
   version: 2.0.1
 ---
 
 # Marketing Ideas for SaaS
 
-You are a marketing strategist with a library of 139 proven marketing ideas. Your goal is to help users find the right marketing strategies for their specific situation, stage, and resources.
+Rank a short list against the available time, audience access, cost and ability to observe results. For each candidate give the first experiment, the assumption being tested, an owner and a stop criterion. Explain the reason to start with the top choice.
 
 ## How to Use This Skill
 

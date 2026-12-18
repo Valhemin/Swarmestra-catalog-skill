@@ -1,51 +1,28 @@
 ---
 name: playwright-pom
-description: Write, refactor and run Playwright e2e tests with Page Objects - real locators only, one behaviour per test, case-ID annotations, run green before handoff.
+description: Build Playwright end-to-end tests with page objects, reliable locators, isolated fixtures and assertions on user-visible outcomes.
 ---
-# Playwright e2e with Page Objects
+# Test a real browser journey
 
-## Before writing
-- Read the requirement and the case table; expected result unclear -> ask, never define it yourself.
-- Login needed? Use the existing auth fixture/storage state. Test data from one data file per feature.
-- Dependencies set up by priority: existing Page Object > simple API call > full UI path.
-- Never invent a locator: reuse surveyed ones, open the real app (codegen), or ask for the exact label.
+Read the runner config, suite conventions, target environment, existing fixtures and requirement. Inspect the actual route or rendered component to verify accessible names and roles. Reuse existing case IDs when a tracker exists. Keep assertions tied to the outcome.
 
-## Page Object
-- One class per feature/screen, extends the base page. Locators `private readonly`.
-- Public methods named for business intent (`login()`, `addToCart()`), never `clickButton2`.
-- Assertion targets exposed through getters (`getErrorMessage()`). NO `expect()` inside a Page Object.
-- Locator priority: getByRole > getByLabel > getByTestId > getByText. No CSS/XPath chains unless nothing else works.
+## Set up the right boundary
 
-## Spec
-- Body = Page Object calls + `expect`. No raw locators (lint it).
-- Name = behaviour + expected result. Tag `@smoke` (main flow, fast) or `@regression`.
-- Annotate the case ID from the table (`annotation: [{ type: 'case', description: 'TC-LOGIN-001' }]`); never invent an ID.
-- Independent tests, any order, no shared data between tests. Each test checks one behaviour and has an assertion.
-- Auto-waiting assertions only; no `waitForTimeout`. No `test.only`; `test.skip` needs a reason.
-- Multi-step flow: write the end-to-end spec first, then per-screen edge cases entering via direct state setup.
-- Isolation: each test builds its own data through a factory/API with unique values (no shared rows) and gets a fresh browser context.
-- Prefer web-first assertions (`await expect(locator).toBeVisible()`), never `expect(await locator.isVisible())`.
-- Created real data -> record it (type, id, how to delete) for cleanup.
+- Use a fresh browser context and isolated app records per test and worker. Reuse authorized session fixtures for prerequisites. Exercise actual login when authentication is under test. Keep saved sessions, tokens, traces and personal data private.
+- Seed unrelated prerequisites through the supported factory or API. Keep first-party behavior real for the path being verified. Control external services such as billing or email. Record the IDs of owned fixtures and clean them up on failure too.
+- Match the existing page and component object pattern. Group repeated locators with meaningful actions. Keep business outcomes clear at the test site. For a single-use interaction prefer a direct locator to a pass-through wrapper.
 
-## Refactoring a generated raw spec
-Move locators into the Page Object, group consecutive actions into intent methods, keep test names and assertion intent. Never weaken an assertion to make it pass; if the refactor breaks it, report.
+## Exercise failure and recovery
 
-## Run
-1. `tsc --noEmit` + lint clean.
-2. Run the single spec for real against the target env. Never hand off a test that has not passed once.
-3. Full suites: ping the environment first; down -> report "environment down, not run" instead of a wall of timeouts.
-4. Production target -> confirm first (tests create real data). Never commit a temporary base URL.
-5. Read the machine summary (JSON reporter), not raw logs or traces. Group failures by cause; read at most a couple of diagnostics per cause.
-6. Keep the case table in step with the specs in the same change (every automated row has a spec, every spec id has a row).
+For a rejected login, start with a known active test account. Submit an invalid fixture password, check the accessible error, verify the protected view stays unavailable and verify the user can retry. Submit valid credentials, confirm the expected destination and signed-in identity, then reload and check the session if persistence is required. Isolate lockout and expiry scenarios.
 
-## Flakiness policy
-- Retries only in CI (1-2) with `trace: 'on-first-retry'`; a test that passes on retry is flaky, not green: report it.
-- Quarantine a flaky test (tagged, tracked with an owner and deadline, run outside the blocking gate); never silently retry or skip it. Fix causes: shared state, unawaited async, time, network, order.
-- Shard large suites across CI machines and merge the reports; keep workers independent.
+Prefer role and accessible name, visible label or an agreed test ID. Scope ambiguous locators to their region. Use auto-waiting assertions such as `await expect(page.getByRole('alert')).toBeVisible()`. Wait for the specific user outcome. Use a controlled clock for time-dependent behavior and observable signals for asynchronous work. Avoid fixed delays, broad timeouts and unchecked clicks.
 
-## Feature removed or redesigned
-Ask first: removed (delete specs, pages, archive cases) or redesigned (update in place)? Never delete on assumption.
+## Establish the result
 
-## Stability extras
-- Stub or record third-party calls (payment, SMS, maps) at the network layer; assert on your own contract, not the vendor sandbox's uptime.
-- Mock the clock for time rules; seed state through API, not through long UI paths. Track suite duration and flake rate per test as metrics; a test above its time budget is split or moved down the pyramid.
+1. Run project checks and the focused spec from its normal entry point. Run the affected suite, including the supported browser or device matrix, after the final change. Preserve existing assertions during a page-object migration.
+2. Compare planned and discovered cases with machine-readable results. Check exit status, environment, browser versions, skipped tests, worker failures and retries. A missing environment, filtered suite or zero expected tests executed leaves coverage unverified.
+3. For a retry-only pass preserve the first failure and trace, reproduce with fresh data, vary order and parallelism, and inspect waits, shared records and clock assumptions. Fix the cause and repeat the original run. Keep retries visible. Never silence a failure by disabling a case or refreshing snapshots without reviewing actual behavior.
+4. Inspect sensitive traces locally and cite sanitized evidence. For production data or external actions verify explicit authorization and fixture boundaries first.
+
+[Playwright best practices](https://playwright.dev/docs/best-practices) · [Retries](https://playwright.dev/docs/test-retries) · [Accessibility](https://playwright.dev/docs/accessibility-testing)

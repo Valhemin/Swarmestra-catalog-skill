@@ -1,23 +1,13 @@
 ---
 name: icon-svg-generator
-description: "Generate high-quality SVG app icons, favicons, launcher icons, and brand marks using a render-verify-fix loop. Produces crisp, scalable output across all..."
+description: Create scalable SVG app icons or favicons with a clear silhouette, valid viewBox and small-size legibility.
 ---
 
-TRIGGER: user requests icon, logo, app icon, favicon, launcher icon, splash icon, brand mark, PWA icon, store listing graphic, or any visual identity asset
-OUTPUT: detailed — SVG source + rendered PNG variants + platform-wired build config
-SKIP: photo-realistic images or illustrations requiring raster AI generation; existing icon system already in place and only needs resizing
+# Create a scalable icon
 
----
+Use the requested format and target sizes. Parse the SVG as XML, verify its viewBox and remove active content, event handlers and remote resources. Inspect the rendered silhouette at 16px and at its intended size. Use accessible naming for meaningful inline icons and hide purely decorative duplicates from assistive technology. Export additional platform variants or change build settings only when requested.
 
-# Icon & SVG Generator
-
-## Core problem this skill solves
-
-AI generates ugly icons because it writes SVG once and never sees the result. This skill enforces a **render → inspect → fix loop** until the icon looks right.
-
----
-
-## Step 0 — Gather intent (ask these, then proceed)
+## Step 0 — Resolve missing design constraints from the brief
 
 1. **Type** — app icon / favicon / logo / brand mark / illustration? (different workflows below)
 2. **Platform targets** — web favicon / PWA / iOS / Android / macOS / Electron / all?
@@ -193,20 +183,9 @@ for s in [16, 32, 48, 192, 512]:
 
 ---
 
-## Step 5 — Wire into build system
+## Step 5 — Integrate when requested
 
-| Project type | Config to update |
-|---|---|
-| Web / Next.js | `app/favicon.ico`, `app/icon.png`, `<link rel="icon">` in layout |
-| PWA | `manifest.json` → `icons` array |
-| React Native (Expo) | `app.json` → `icon`, `splash`; run `npx expo prebuild` |
-| React Native (bare) | `android/app/src/main/res/`, `ios/AppName/Images.xcassets/` |
-| Flutter | `pubspec.yaml` + `flutter_launcher_icons` package |
-| Electron | `build.icon` in `package.json`; `build/icons/` dir |
-| Tauri | `tauri.conf.json` → `bundle.icon` |
-| macOS / iOS native | Xcode `Assets.xcassets/AppIcon.appiconset/` |
-
----
+Identify the platform’s current asset convention and existing build process. Preserve adaptive and monochrome layers. Check that manifest references resolve to the exported files, then inspect an actual launcher or browser preview when available. Name any unverified platform.
 
 ## Anti-patterns to avoid
 
@@ -226,17 +205,9 @@ for s in [16, 32, 48, 192, 512]:
 
 ---
 
-## Done checklist
+## Final check
 
-- [ ] SVG renders crisply at 512×512
-- [ ] Reads at 32×32 (simplified if needed)
-- [ ] No pure black or pure white
-- [ ] Correct padding for circular mask
-- [ ] PNG variants exported for all target platforms
-- [ ] Wired into build config
-- [ ] Source `icon.svg` committed to repo
-
----
+Confirm XML validity, viewBox bounds, optical alignment, small-size distinction, requested dimensions and actual exported files. If rendering is unavailable, state which checks remain open.
 
 ## Appendix — Style consistency table
 

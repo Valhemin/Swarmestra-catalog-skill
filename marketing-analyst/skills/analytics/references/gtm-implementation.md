@@ -320,31 +320,15 @@ v15: Added purchase conversion tracking
 
 ---
 
-## Consent Management
+## Consent management
 
-### Consent Mode Integration
+Choose the implementation required by the project. For a no-transmission requirement, block optional tags and SDKs before loading them. Advanced mode can send cookieless requests under denied storage. A banner alone cannot establish the observed behavior.
 
-```javascript
-// Default state (before consent)
-gtag('consent', 'default', {
-  'analytics_storage': 'denied',
-  'ad_storage': 'denied'
-});
+- Check the consent management platform and container defaults before other tags. In a GTM consent template use the documented `setDefaultConsentState` and `updateConsentState` APIs with the actual purpose-specific choices. For a direct Google tag integration follow the corresponding gtag consent guide.
+- Map analytics storage, advertising storage, ad user data and personalization independently. Keep ungranted purposes denied. Apply updates before navigation. Reevaluate withdrawal, persisted choices, delayed initialization and changes across tabs. Verify custom tags and server forwarding independently.
+- Test in a new profile with recording active before navigation. Check pre-choice, refusal, analytics-only, grant, withdrawal, reload and queued retries. Verify storage and network traffic for each vendor against the approved policy. Keep container publication separately authorized.
 
-// Update on consent
-function grantConsent() {
-  gtag('consent', 'update', {
-    'analytics_storage': 'granted',
-    'ad_storage': 'granted'
-  });
-}
-```
-
-### GTM Consent Overview
-
-1. Enable Consent Overview in Admin
-2. Configure consent for each tag
-3. Tags respect consent state automatically
+[Consent template APIs](https://developers.google.com/tag-platform/tag-manager/templates/consent-apis) · [Google tag consent setup](https://developers.google.com/tag-platform/security/guides/consent) · [Basic and advanced modes](https://developers.google.com/tag-platform/security/concepts/consent-mode)
 
 ---
 

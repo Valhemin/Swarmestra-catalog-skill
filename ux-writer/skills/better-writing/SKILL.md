@@ -1,15 +1,15 @@
 ---
 name: better-writing
-description: Writes and reviews your interface copy, from labels and errors to empty states and confirmations, so it matches your product's voice and tells people what to do next.
+description: Tighten existing button labels, errors, hints or confirmation text while preserving product terminology and action semantics.
 ---
 
 # Writing
 
-This skill writes and reviews interface copy such as labels, errors, empty states and confirmations, along with the terms that run through them. It matches the product's existing voice and flags copy that misleads people or leaves them without a way forward.
+Name the action, its object and any irreversible consequence in the space available. For a destructive confirmation, read the title, body and both controls together. Make it clear which choice preserves the item. Keep product terms, variables and plural forms intact, then test the longest localized version.
 
 A deliberate brand voice is not a defect. Raise a departure from plain language only when it creates inconsistency, ambiguity, translation risk or a tone the stakes don't support. Rewording that merely suits your taste is not a finding.
 
-How copy renders, including `text-transform`, truncation and smart punctuation, belongs to `better-typography`. Error markup, announcements and the attributes that carry accessible names belong to `better-accessibility`. Room for translated strings belongs to `better-layout`.
+Check copy in context for truncation, screen reader announcements, translation and matching accessible names.
 
 ## Inventory the existing strings first
 
@@ -95,7 +95,7 @@ Confirm before acting when the action cannot be reversed, affects other people o
 - The buttons are verb plus object, `Delete project` and `Cancel`, never `Yes` and `No`.
 - For an account, a workspace or a repository, ask the person to type the object's name.
 
-Templates are in [patterns.md](patterns.md#destructive-flows). The destructive button's distinct color is `better-colors`'.
+Templates are in [patterns.md](patterns.md#destructive-flows). Use the project’s destructive action token and an unambiguous label.
 
 ## Empty states point forward
 

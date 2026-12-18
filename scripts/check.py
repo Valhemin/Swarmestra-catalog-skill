@@ -1,48 +1,50 @@
-# Catalog check: index.json matches the tree, every linked skill exists, no symlinks. Run: python3 -I scripts/check.py
-import json, os, re, sys
-def fm(p):
-    m = re.match(r'^---\n(.*?)\n---\n', open(p, encoding='utf-8').read(), re.S)
-    return dict(re.findall(r'^([\w-]+):\s*(.*)$', m.group(1), re.M)) if m else {}
-err = []
-for d, dirs, files in os.walk('.'):
-    if '.git' in d: continue
-    for n in dirs + files:
-        if os.path.islink(os.path.join(d, n)): err.append('symlink: ' + os.path.join(d, n))
-idx = json.load(open('index.json'))
-import subprocess; before = open('index.json', 'rb').read(); subprocess.run([sys.executable, '-I', 'scripts/index.py'], check=True, capture_output=True)
-if open('index.json', 'rb').read() != before: err.append('index.json is stale: run python3 -I scripts/index.py and commit it')
-if idx.get('format') != 1: err.append('index.json format must be 1')
-shared = set(os.listdir('_shared/skills'))
-roles = {r for r in os.listdir('.') if os.path.isfile(os.path.join(r, 'ROLE.md'))}
-if roles != {r['id'] for r in idx['roles']}: err.append(f'index.json roles differ from folders: {sorted(roles ^ {r["id"] for r in idx["roles"]})}')
-for r in sorted(roles):
-    m = fm(os.path.join(r, 'ROLE.md'))
-    if not m.get('name'): err.append(f'{r}: ROLE.md has no name')
-    for s in [x.strip() for x in m.get('shared-skills', '').split(',') if x.strip()]:
-        if s not in shared: err.append(f'{r}: shared skill {s} not in _shared/skills')
-for s in shared:
-    if not os.path.isfile(os.path.join('_shared/skills', s, 'SKILL.md')): err.append(f'_shared/skills/{s}: no SKILL.md')
-oe = '_shared/skills/output-eval'  # every rubric the route table names must exist
-for ref in set(re.findall(r'\b(quality|rag|safety|agent)/([A-Z_]+)\b', open(f'{oe}/SKILL.md', encoding='utf-8').read())):
-    if not os.path.isfile(f'{oe}/references/{ref[0]}/{ref[1]}.md'): err.append(f'{oe}: route names missing rubric {"/".join(ref)}')
-for f in os.listdir('_rules'):
-    if fm(os.path.join('_rules', f)).get('default', 'off') not in ('on', 'off'): err.append(f'_rules/{f}: default must be on|off')
-if os.path.isfile('marketplace.json'):
+"""Read-only verification of the generated index and marketplace feed."""
+import json
+from pathlib import Path
+import re
+import sys
+
+# -I deliberately omits the script directory. Import only our sibling builder.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from index import build_index, encode
+
+
+def check_marketplace(path):
+    feed = json.loads(path.read_text(encoding="utf-8"))
+    packs = feed.get("packs") if isinstance(feed, dict) else None
+    if not isinstance(packs, list) or len(packs) > 200:
+        raise ValueError(f"{path}: expected a list of up to 200 packs")
+    repos, names = set(), set()
+    for i, pack in enumerate(packs):
+        location = f"{path}[{i}]"
+        if not isinstance(pack, dict):
+            raise ValueError(f"{location}: expected an object")
+        for key in ("repo", "name", "when"):
+            if not isinstance(pack.get(key), str) or not pack[key].strip():
+                raise ValueError(f"{location}: missing {key}")
+        repo, name = pack["repo"].strip(), pack["name"].strip()
+        if ".." in repo or not re.fullmatch(r"[\w.-]{1,39}/[\w.-]{1,100}", repo, re.ASCII):
+            raise ValueError(f"{location}: invalid repo {repo}")
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,60}", name):
+            raise ValueError(f"{location}: invalid name {name}")
+        if repo.lower() in repos or name.lower() in names:
+            raise ValueError(f"{location}: duplicate name or repo {name} / {repo}")
+        names.add(name.lower())
+        repos.add(repo.lower())
+
+
+def main():
+    expected = build_index()
+    if Path("index.json").read_bytes() != encode(expected):
+        raise ValueError("index.json is stale: run python3 -I scripts/index.py")
+    check_marketplace(Path("marketplace.json"))
+    print(f"catalog ok: {len(expected['roles'])} roles, {len(expected['skills'])} skills "
+          f"({len(expected['shared'])} shared), {len(expected['rules'])} rules")
+
+
+if __name__ == "__main__":
     try:
-        mp = json.load(open('marketplace.json', encoding='utf-8'))
-        packs = mp.get('packs') if isinstance(mp, dict) else None
-        if not isinstance(packs, list): err.append('marketplace.json: packs must be a list')
-        else:
-            seen_repos = set()
-            for i, p in enumerate(packs):
-                if not isinstance(p, dict): err.append(f'marketplace.json[{i}]: must be an object'); continue
-                repo, name, when = str(p.get('repo', '')).strip(), str(p.get('name', '')).strip(), str(p.get('when', '')).strip()
-                if not re.match(r'^[\w.-]{1,39}/[\w.-]{1,100}$', repo) or '..' in repo: err.append(f'marketplace.json[{i}]: invalid repo {repo!r}')
-                elif repo in seen_repos: err.append(f'marketplace.json[{i}]: duplicate repo {repo!r}')
-                seen_repos.add(repo)
-                if not re.match(r'^[a-z0-9][a-z0-9._-]{0,60}$', name, re.I): err.append(f'marketplace.json[{i}]: invalid name {name!r}')
-                if not when: err.append(f'marketplace.json[{i}]: missing when')
-    except Exception as e:
-        err.append(f'marketplace.json: {e}')
-print('\n'.join(err) or f'catalog ok: {len(roles)} roles, {len(shared)} shared skills, {len(os.listdir("_rules"))} rules')
-sys.exit(1 if err else 0)
+        main()
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error))

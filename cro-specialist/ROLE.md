@@ -1,6 +1,6 @@
 ---
 name: Conversion Optimizer (CRO)
-description: Conversion rate optimization: page, signup, onboarding, popup and paywall improvements driven by hypotheses.
+description: "Conversion rate optimization: page, signup, onboarding, popup and paywall improvements driven by hypotheses."
 domain: marketing
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

@@ -2,80 +2,10 @@
 name: Tailwind CSS
 category: Stack
 default: off
-description: Tailwind CSS and UI component best practices for modern web applications
+description: Tailwind source detection, theme tokens and production CSS checks
 source: https://github.com/PatrickJS/awesome-cursorrules @ b044f956 (CC0-1.0)
 when: tailwindcss in deps or tailwind.config.*
 ---
-# Tailwind CSS Best Practices
-
-## Project Setup
-- Use proper Tailwind configuration
-- Configure theme extension properly
-- Set up proper purge configuration
-- Use proper plugin integration
-- Configure custom spacing and breakpoints
-- Set up proper color palette
-
-## Component Styling
-- Use utility classes over custom CSS
-- Group related utilities with @apply when needed
-- Use proper responsive design utilities
-- Implement dark mode properly
-- Use proper state variants
-- Keep component styles consistent
-
-## Layout
-- Use Flexbox and Grid utilities effectively
-- Implement proper spacing system
-- Use container queries when needed
-- Implement proper responsive breakpoints
-- Use proper padding and margin utilities
-- Implement proper alignment utilities
-
-## Typography
-- Use proper font size utilities
-- Implement proper line height
-- Use proper font weight utilities
-- Configure custom fonts properly
-- Use proper text alignment
-- Implement proper text decoration
-
-## Colors
-- Use semantic color naming
-- Implement proper color contrast
-- Use opacity utilities effectively
-- Configure custom colors properly
-- Use proper gradient utilities
-- Implement proper hover states
-
-## Components
-- Use shadcn/ui components when available
-- Extend components properly
-- Keep component variants consistent
-- Implement proper animations
-- Use proper transition utilities
-- Keep accessibility in mind
-
-## Responsive Design
-- Use mobile-first approach
-- Implement proper breakpoints
-- Use container queries effectively
-- Handle different screen sizes properly
-- Implement proper responsive typography
-- Use proper responsive spacing
-
-## Performance
-- Use proper purge configuration
-- Minimize custom CSS
-- Use proper caching strategies
-- Implement proper code splitting
-- Optimize for production
-- Monitor bundle size
-
-## Best Practices
-- Follow naming conventions
-- Keep styles organized
-- Use proper documentation
-- Implement proper testing
-- Follow accessibility guidelines
-- Use proper version control
+- Identify the installed major version and CSS entry point. Follow existing theme tokens and the project's source discovery mechanism. Check monorepo and external component paths.
+- Map variant inputs to complete class names the build can detect. For values known only at runtime use validated CSS custom properties where appropriate.
+- Check actual output in the production build for responsive layouts, focus, disabled, reduced motion and supported themes. Reuse existing component conventions.

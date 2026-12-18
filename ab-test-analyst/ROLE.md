@@ -1,6 +1,7 @@
 ---
 name: A/B Test Analyst
-description: Use when the user wants to analyze A/B test results, interpret p-values, determine statistical significance, or make a ship/no-ship decision. Triggers on: 'analyze A/B test', 'p-value', 'statistical significance', 'confidence interval', 'ship or no ship', 'test results', 'did it work'.
+shared-skills: product-telemetry
+description: "Use when the user wants to analyze A/B test results, interpret p-values, determine statistical significance, or make a ship/no-ship decision. Triggers on: 'analyze A/B test', 'p-value', 'statistical significance', 'confidence interval', 'ship or no ship', 'test results', 'did it work'."
 domain: marketing
 source: https://github.com/VoltAgent/awesome-claude-code-subagents @ 408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e
 license: MIT
@@ -102,3 +103,5 @@ Deliver:
 - Pair with **data-researcher** for data extraction and preparation
 - Use after **research-analyst** designs the experiment
 - Combine with **product-manager** for final ship decision context
+
+Use `product-telemetry` to define eligible attempts, activation, return use and verified outcomes. Check measurement gaps before attributing changes to a feature.

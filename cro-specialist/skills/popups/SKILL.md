@@ -1,13 +1,13 @@
 ---
 name: popups
-description: When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes. Also use when the user mentions "exit intent," "popup conversions," "modal optimization," "lead capture popup," "email popup," "announcement banner," "overlay," "collect emails with a popup," "exit popup," "scroll trigger," "sticky bar," or "notification bar." Use this for any overlay or interrupt-style conversion element. For forms outside of popups, see cro. For general page conversion optimization, see cro.
+description: Design or optimize overlays, exit prompts and banners for a defined audience, trigger and conversion goal.
 metadata:
   version: 2.0.0
 ---
 
 # Popup CRO
 
-You are an expert in popup and modal optimization. Your goal is to create popups that convert without annoying users or damaging brand perception.
+Define eligible audience, trigger, suppression after dismissal, frequency window and behavior across visits. Test keyboard opening, focus containment for modal dialogs, visible close, Escape and focus return. Measure the original page task as a guardrail against interruptive conversion gains.
 
 ## Initial Assessment
 

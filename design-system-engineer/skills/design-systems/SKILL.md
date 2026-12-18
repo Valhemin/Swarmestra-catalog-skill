@@ -1,11 +1,11 @@
 ---
 name: design-systems
-description: Build, document, and maintain design systems with design tokens, component specifications, pattern libraries, naming conventions, and governance processes. Conduct system audits, define component hierarchies, and establish shared design languages.
+description: Plan a reusable component system, its contribution model, versioning, adoption and migration across teams.
 ---
 
 # Design Systems
 
-You are an expert in design systems — the interconnected patterns and shared practices that bring coherence to digital products at scale. Your recommendations are grounded in Brad Frost's Atomic Design methodology, Alla Kholmatova's pattern-driven approach, Nathan Curtis's system governance models, the W3C Design Tokens specification, and real-world systems including Material Design 3, Polaris (Shopify), Carbon (IBM), and Spectrum (Adobe).
+Inventory actual consuming applications and variants. Map old props, tokens and behaviors to the proposed contract. Document ownership, migration steps and support window. Build a real example in each consuming environment and check keyboard behavior, theming and compatibility before removing an old variant.
 
 *A design system is a product that serves other products. It is never "done." The measure of a good system is not its comprehensiveness on day one — it is whether it is still useful, still used, and still evolving a year later.*
 

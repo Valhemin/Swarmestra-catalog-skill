@@ -58,7 +58,7 @@ Name precedence: `aria-labelledby` > `aria-label` > native label (`<label>`, tex
 </button>
 ```
 
-Keeping brand names and code tokens out of auto-translation with `translate="no"` belongs to `better-typography`.
+Use the correct page and passage language. Preserve fixed brand names and code identifiers when translating.
 
 ## Common ARIA mistakes
 

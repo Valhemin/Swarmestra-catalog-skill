@@ -1,12 +1,6 @@
 ---
 name: brand-visual
-description: Produce one ad image and one short video from BRAND.md that drive action, not just recognition. CEO gate requires bilingual versions.
----
-
-TRIGGER: launch-sprint needs ad assets — one image and one short video for the committed channel
-OUTPUT: detailed — prompt or file for each asset in docs/launch/, bilingual versions, stops before rendering at WAITING REVIEW
-SKIP: logo or brand identity creation — that belongs to designer; illustration or decorative art not tied to a launch
-
+description: Develop a branded campaign image brief and short video script from approved identity, audience, channel and message.
 ---
 
 # Brand Visual
@@ -14,10 +8,7 @@ SKIP: logo or brand identity creation — that belongs to designer; illustration
 Read before starting:
 - `docs/design/BRAND.md` — colors, fonts, logo, tagline, brand voice
 - `docs/design/DESIGN.md` — design tokens
-- `../shared/01_Projects/<domain>/<project-name>/audience-channel.md` — channel and buyer group
-- `../shared/01_Projects/<domain>/<project-name>/launch-sprint.md` — core message (outcome, not feature)
-
-If `BRAND.md` is missing: stop. State that `designer` must create it first.
+- Use the supplied channel, audience and verified benefit. If a brand document is unavailable, use approved brand assets and identify missing decisions before rendering.
 
 ---
 
@@ -39,7 +30,7 @@ The image has one job: stop the scroll and make the viewer want to read the mess
 ### Image composition requirements
 
 1. **One focal point.** The eye should land on one thing within 2 seconds. If there are two competing focal points, remove one.
-2. **Text on image: maximum 7 words.** Any more and it won't be read on mobile. Use the core message sentence from `launch-sprint.md`, shortened.
+2. **Text on image: maximum 7 words.** Any more and it won't be read on mobile. Condense the approved campaign message.
 3. **Brand colors from DESIGN.md.** Never introduce a new color not in the token system.
 4. **Readable at 200×200px.** Test this — ad thumbnails are often tiny. If the text is illegible at small size, remove it or enlarge it.
 5. **No generic stock photo people.** Use brand assets, product output, or abstract representation. Stock photos of smiling people in offices have zero credibility.
@@ -101,29 +92,8 @@ Duration: [Xs]
 
 ---
 
-## `ceo` gate — bilingual versions
+## Deliver and verify
 
-**Image**: produce one version with Vietnamese text, one with English text — same layout, same composition, only text changes.
+Use the requested channels, languages and file formats. When localization is requested, keep the claim and visual intent consistent, then check each language for line breaks, font coverage and voiceover duration. Verify that scene times sum to the requested runtime. Keep the logo within the safe area.
 
-**Video**: one version with Vietnamese on-screen text (and Vietnamese VO if applicable), one with English. Voiceover language follows the channel target audience.
-
-Write both versions' prompts to `docs/launch/`. Label clearly: `ad-image-vi.png`, `ad-image-en.png`, `video-vi.mp4`, `video-en.mp4`.
-
----
-
-## Do not
-
-- Change the brand identity (colors, logo, font) — if it's wrong, stop and return to `designer`
-- Introduce a new visual direction not in BRAND.md
-- Render in bulk — write the prompt/script first, stop at WAITING REVIEW before paying for any render
-- Use the product name as the headline — use the outcome instead
-
----
-
-## Output
-
-Write prompts and scripts to `docs/launch/`:
-- `ad-image-brief-vi.md` + `ad-image-brief-en.md` — image brief with prompt
-- `video-script-vi.md` + `video-script-en.md` — shooting script or AI video prompt
-
-Stop at WAITING REVIEW before paying for any render or API call. End with one next step.
+Deliver the requested brief or script in the existing campaign workspace or in the response. Label produced assets separately and inspect any rendered files. Obtain authorization before paid rendering or external publication.

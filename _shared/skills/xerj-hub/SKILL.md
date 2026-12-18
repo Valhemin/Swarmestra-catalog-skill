@@ -1,19 +1,12 @@
 ---
 name: xerj-hub
-description: Answer a question about public source code, a standard, a regulation or an advisory feed from a pre-indexed hub corpus with one command, xerj "your question" or xerj_hub_ask MCP tool. Use it for exact public material you cannot quote from memory.
+description: Look up an exact passage in a public repository or standard through an available XERJ hub. Keep private workspace queries local.
 ---
 <!-- xerj-init-version: 6 -->
 
-# XERJ hub: ask, do not clone
+# Public corpus lookup
 
-Pick the source before you search:
-
-- **HUB**: public material you cannot quote exactly. A library's source at a pinned commit, a
-  standard, a regulation, an advisory feed.
-- **LOCAL**: files only this machine has. This project, private documents, exports.
-  `xerj autoindex <folder> --prefix <name>` once, then pass that `--prefix <name>` to
-  `xerj search` and `xerj def`. Without `--prefix` they search the default `ax` prefix.
-- **NEITHER**: a fact you can already state exactly. Retrieval on memorised content only adds cost.
+Use the hub only for public identifiers and allowed network access. For private questions search the local checkout. Verify the CLI or MCP capability first. Fall back to the primary public source when unavailable. Check revision, date and exact passage before citing any result.
 
 ## Ask the hub
 

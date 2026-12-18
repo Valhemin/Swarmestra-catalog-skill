@@ -1,40 +1,22 @@
 ---
 name: context-engineering
-description: Curate high-signal context, isolate sub-agent state, verify dependency versions, and avoid context drift.
+description: Set up project reading routes and agent instructions, or recover current facts across long sessions and handoffs.
 ---
+# Keep a task resumable
 
-# Context Engineering
+Start from the latest user request, changes to earlier requirements and outstanding constraints. Retrieve the smallest useful source for each unresolved decision. Check the current checkout and installed version when behavior depends on a mutable file, dependency or external API.
 
-Treat the context window as a finite, high-signal working set—not a dump. Attention degrades as irrelevant tokens accumulate ("context rot"). Optimize **signal per token**, not raw token volume.
+For onboarding, AGENTS.md, CLAUDE.md or repeated navigation errors, use the [project map](references/project-map.md). Check the current host and the actual instruction scope before adding guidance.
 
-## 1. Search-Before-Read Protocol
-1. **Locate first**: Run `rg -n` / `grep -rn` or symbol search to find exact file paths and line numbers before opening any file.
-2. **Read narrowly**: Open only the target function or block (`StartLine`..`EndLine`, typically 40–150 lines). Never read entire multi-hundred-line files unless editing the whole file.
-3. **Never re-read**: Do not re-read a file you just edited or already inspected in this session unless an external process modified it.
-4. **Filter noisy outputs**: Pipe long test/build logs through `tail -n 60` or `rg -n "FAIL|ERROR|error:"` instead of pasting megabytes of stdout.
+## Select and compact
 
-## 2. Version-Grounding Protocol (Zero Stale-API Hallucination)
-Before calling any framework, SDK, or CLI API:
-- Read the project's manifest (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`) and lockfile (`package-lock.json`, `uv.lock`, `pnpm-lock.yaml`) to confirm the **exact installed major/minor version**.
-- Inspect local type definitions (`node_modules/**/*.d.ts`, `.pyi` stubs, or source docstrings) for exact signatures, option names, and deprecations—never rely on memorized training-cutoff defaults.
+- Keep active decisions, evidence, open uncertainties and the next discriminating check. Replace repeated logs with the failing command, exit status, relevant excerpt and artifact location.
+- Read adjacent callers or a full short contract when a narrow match hides invariants. Reread volatile files after edits, merges or a long pause.
+- Split work only if the host allows it and separate contexts reduce interference. Give each worker a bounded question, ownership, evidence requirements and completion condition. Reconcile contradictory results at the source.
+- Before compaction preserve pending writes, operation IDs, user approvals and their scope. After resuming, confirm the actual result before retrying. A summary can describe an approval but cannot create or extend it.
 
-## 3. Sub-Agent Isolation & Brief Template
-When a task splits into independent research, multi-file audits, or parallel implementation, spawn a sub-agent with a **fresh context** using this exact brief structure:
-```text
-Goal: <1-sentence outcome>
-Scope: <exact files/dirs owned; what NOT to touch>
-Constraints: <runtime/version/style/non-goals>
-Done when: <exact command or output expected back>
-```
+## Durable memory
 
-## 4. Structured Handoff & Compaction Contract
-When summarizing progress or handing off between agents/turns, pass **only verified facts**:
-- Modified/inspected files with exact line ranges (`path:L10-L45`)
-- Exact commands run and their observed exit code + key output
-- Confirmed root causes, open blockers, and next concrete step
-- **Never** pass raw conversation transcripts, speculative guesses, or unverified file paths.
+Persist only authorized, reusable facts. Bind them to the correct project and user. Include source, revision or date, and a condition for rechecking. Prefer current evidence when a note conflicts with live state. Correct or retire superseded notes and avoid carrying sensitive excerpts forward.
 
-## 5. Anti-Patterns to Reject
-- **Context poisoning**: Keeping disproven hypotheses, failed stack traces, or wrong-file contents in the active prompt.
-- **Global prompt bloat**: Stuffing domain-specific instructions into root `CLAUDE.md`/`AGENTS.md` instead of scoped skills/rules loaded on demand.
-- **Silent drift**: Starting implementation on a long task without re-checking the original spec/constraints before the final edit.
+A handoff should let a fresh reader answer what is required, what changed, which checks ran against which revision, what is blocked and where to continue. Test by resuming from the summary and verifying one high-impact fact against the original.

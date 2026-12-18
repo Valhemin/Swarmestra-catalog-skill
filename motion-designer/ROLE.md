@@ -1,6 +1,6 @@
 ---
 name: Motion Designer
-description: Use when adding or reviewing UI motion and polish: transitions, enter/exit, icon states, surfaces, timing, performance, reduced motion.
+description: "Use when adding or reviewing UI motion and polish: transitions, enter/exit, icon states, surfaces, timing, performance, reduced motion."
 domain: design
 source: https://github.com/jakubkrehel/skills @ 4c66b1fa86e9ab70187b43d7da9b6fdb29f2ef63
 license: MIT

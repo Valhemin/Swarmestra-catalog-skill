@@ -1,14 +1,13 @@
 ---
 name: product-brand
-description: Commit to a brand mark, tagline, and image usage rules. CEO version includes Vietnamese and English.
+description: Define a product mark, tagline and image-use rules for a brand brief, including bilingual variants when required.
 ---
+# Define a product identity
 
-# Product brand
+Read the approved product promise, audience, languages, existing assets and design tokens. Distinguish fixed brand elements from new proposals. For an established identity, build from the approved master mark.
 
-Use in the same session as `DESIGN.md` when the product will be sold. Skip for `developer-work` tasks.
+- Specify the mark's shape, token colors, minimum size, clear space, monochrome treatment and placement on light, dark and photographic surfaces. Use existing measurements or flag proposed values for proofing.
+- Draft the tagline from a supported product benefit. For bilingual work, compare action, tone and implied claims in both directions. Check diacritics and wrapping at the smallest placement.
+- Show one appropriate use and one failure case per requested channel. Include which source asset to use and what to do when space is insufficient.
 
-1. One mark: what it looks like, which color from `DESIGN.md`, where it must not be placed.
-2. One tagline. `ceo` gate: a Vietnamese sentence and an English sentence, same meaning.
-3. Usage rules for ad images, videos, and guides. Do not introduce a second visual direction.
-
-Write `docs/design/BRAND.md`. `ceo` gate: two sections `## Vietnamese` and `## English`. Do not export image files. `creator-visual` produces images from this document. End with one next step.
+Update the existing brand guide when requested. Otherwise return the decisions inline, identifying which asset or usage rights still need confirmation. Check consistency against the supplied design tokens.

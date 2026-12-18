@@ -1,15 +1,15 @@
 ---
 name: better-layout
-description: Helps with grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.
+description: Adjust grouping, reading order, spacing and responsive layout of an existing screen while preserving its visual system.
 ---
 
 # Layout
 
-This skill sets grouping, alignment, spacing and responsive structure. It then stress-tests that structure by resizing it, translating it and mirroring it for RTL.
+Trace the reading order and tab order in the current layout. Resize across the actual breakpoints with long translated strings, zoom and right-to-left content. Check headers, sticky controls and action groups for clipped focus and horizontal overflow. Fix the containing constraint and retest the original content.
 
 Write every fix in the project's styling system. The numbers below apply only where the project has no spacing scale or density system; otherwise use its tokens. A finding needs a failure you can show, such as a clip, an overlap, a broken mirror or a misread group. A value that differs from these starting points is not one.
 
-Hit areas and focus behavior belong to `better-accessibility`. Radius, shadows and animation belong to `better-ui`. Line length, text spacing and truncation mechanics belong to `better-typography`. The words themselves belong to `better-writing`.
+Check translated labels, touch targets and focus visibility after each layout change.
 
 ## Group with space, not lines
 
@@ -33,13 +33,13 @@ The most important content sits near the top and the leading edge. Within a row,
 
 ## One primary action per view
 
-Give each view one primary action. Put secondary actions behind a menu once there are more than 3. Prefer a short view that links deeper over one long view that shows everything at the top level. `better-colors` owns how color marks the primary action.
+Make the main action easy to locate. Keep frequent secondary actions available and label less common ones clearly when grouping them in a menu.
 
 ## Hint at hidden content
 
 Every piece of off-screen or collapsed content needs a visible cue. Use the project's established cue, let the next item peek `16–32px` past the scroll edge or show a disclosure control.
 
-A truncated value the user needs has a way to the full text: an expand control, a detail view or a tooltip that is also keyboard-reachable. Truncation mechanics are `better-typography`'s. Recipes are in [spacing-and-adaptivity.md](spacing-and-adaptivity.md#hint-at-hidden-content).
+Provide an accessible way to read the full value, including with keyboard and touch. See [overflow examples](spacing-and-adaptivity.md#hint-at-hidden-content).
 
 ## Borderless controls need more clearance
 

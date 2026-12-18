@@ -1,6 +1,6 @@
 ---
 name: cache-consistency
-description: Cache-aside correctness, stampede/penetration/avalanche defences, distributed locks with fencing, and hot-inventory (flash sale) write paths.
+description: Design cache reads and invalidation for stale data, concurrent misses, expiry spikes or delayed writes.
 ---
 
 # Cache consistency and hot-key writes
@@ -9,7 +9,8 @@ Use when adding a cache, a lock, or a counter/inventory path that must survive t
 
 ## Consistency
 - Default is cache-aside: read cache, miss -> load DB -> set with TTL. On write: update DB first, then DELETE the key (do not update it in place; concurrent writers leave stale values).
-- Residual race (stale read repopulates after delete): use delayed double delete or consume the DB change log (binlog/CDC) to invalidate; always keep a TTL as the safety net.
+- Reproduce a stale refill with barriers. Pause a reader holding v1, commit v2, invalidate, then release the v1 reader. For a strict no-regression contract, atomically compare a retained version watermark on refill or bypass the cache. Deleting the only version marker loses the protection. A timed second delete and TTL only limit exposure under timing assumptions.
+- Simulate cache loss during a read and after a committed write. Bound fallback concurrency, record missed invalidations for replay and verify recovery against the source of truth.
 - Pick the staleness budget per data type and write it down; money, stock and permissions need stronger paths than profile or counters.
 - Never cache the result of a failed or partial load; never cache per-user data under a shared key.
 

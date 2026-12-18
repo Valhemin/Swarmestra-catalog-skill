@@ -1,11 +1,11 @@
 ---
-name: design-review
-description: Run a structured UX critique on a screenshot, URL, or HTML snippet - a 0-4 score, up to 6 prioritized issues each with Before/After/Why, and one citation per claim. Given two or more variants, compares them on shared dimensions and names a winner. Given a screen plus a decision question, answers the question with the screen as evidence instead of returning a critique. Trigger phrases - "review this design", "critique this screen", "what's wrong with this UI", "score this design", "which of these two is better", "did the redesign improve this", "should I use a modal or a drawer". Do not use for WCAG-only accessibility audits (use accessibility-audit) or turning a mockup into a dev spec (use design-handoff).
+name: humbleteam-design-review
+description: Score a screenshot, page or variant comparison on a 0–4 scale and justify prioritized design decisions with visible evidence.
 ---
 
 # Design review
 
-Critique a UI artifact or answer a design decision question, always with a citation behind every claim.
+Compare variants using the same user task, viewport, content and scoring anchors. Ground each score in a visible region. Explain how the strongest trade-off affects the task and what evidence would reverse the decision. Leave unobservable behavior unscored.
 
 ## Step 0 - load the rubric
 

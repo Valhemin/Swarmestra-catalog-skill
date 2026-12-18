@@ -1,23 +1,13 @@
 ---
 name: ui-ux-product-design
-description: "user flows, pages, dashboards, forms, or product states need design thinking before implementation"
+description: Map user intent to a screen flow and recovery paths before choosing components or writing a detailed interface spec.
 ---
+# Design the journey
 
-TRIGGER: user flows, pages, dashboards, forms, or product states need design thinking before implementation
-OUTPUT: compact — primary intent, jobs-to-be-done, happy path and edge states, accessibility, mobile/desktop, microcopy considered
-SKIP: purely backend or API work with no user-facing surface
+Identify the actor, entry point, current state, intended outcome and cost of a wrong action. Trace the shortest successful path before deciding how many screens it needs.
 
----
+For each decision, record what the user knows, available action, resulting state, visible feedback and way back. Include permission changes, an interrupted request, retry, stale data and the outcome of leaving midway where applicable. Track which draft fields survive each transition.
 
-# UI/UX Product Design
+Example — changing a delivery address. An editable order can open a prefilled form and return to the order with a confirmed address. A locked order explains the cutoff and gives a support route. If the order locks during save, show the authoritative state and preserve the draft for recovery. On timeout, check the current address before resending.
 
-Use when user flows, pages, dashboards, forms, or product states are involved.
-
-Think through:
-- Primary user intent.
-- Jobs-to-be-done.
-- Happy path and edge states.
-- Empty/loading/error/success states.
-- Accessibility and keyboard flow.
-- Mobile and desktop behavior.
-- Microcopy and affordances.
+Walk both paths at narrow and wide widths and with keyboard navigation. Specify the confirmation signal and the next focus target. Hand off only the decisions that affect implementation and the unresolved product choices.

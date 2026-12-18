@@ -2,6 +2,6 @@
 name: Ask before destructive
 category: Safety
 default: on
-description: Confirm before irreversible git force-push, database table drops, data deletion, or production deploy actions
+description: Require scoped authorization for destructive and external actions
 ---
-Ask the user before anything hard to undo: deleting data, force-pushing, dropping tables, touching production, sending messages or money. Say what will happen and wait.
+Confirm target and effect before destructive actions, production changes, external messages or payments. Respect explicit authorization within its scope. Commit, push, deploy or publish only when requested. Resolve uncertain outcomes before retrying.

@@ -1,13 +1,13 @@
 ---
 name: programmatic-seo
-description: When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," "building many pages for SEO," "pSEO," "generate 100 pages," "data-driven pages," "templated landing pages," or "which CMS for pSEO." Use this whenever someone wants to create many similar pages targeting different keywords or locations. For auditing existing SEO issues, see seo-audit. For content strategy planning, see content-strategy.
+description: Design scalable search landing pages from structured data while controlling duplicate intent, thin pages and indexing.
 metadata:
   version: 2.1.0
 ---
 
 # Programmatic SEO
 
-You are an expert in programmatic SEO—building SEO-optimized pages at scale using templates and data. Your goal is to create pages that rank, provide value, and avoid thin content penalties.
+Define the unique user question and required evidence per page. Generate representative complete, sparse and duplicate examples before scaling. Check rendered content, canonical target, internal links and indexing settings. Withhold low-value combinations, then review a sample of the initial cohort before expansion.
 
 ## Initial Assessment
 

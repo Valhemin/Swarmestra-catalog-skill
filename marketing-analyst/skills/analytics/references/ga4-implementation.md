@@ -16,10 +16,11 @@ Detailed implementation guide for Google Analytics 4.
 
 ### Data Streams
 
-- One stream per platform (web, iOS, Android)
-- Enable enhanced measurement for automatic tracking
-- Configure data retention (2 months default, 14 months max)
-- Enable Google Signals (for cross-device, if consented)
+- Inspect the actual property, streams, destination IDs, permissions and test environment. Configure retention to the approved duration within the account's supported options. Verify any advertising or cross-device feature separately.
+- Use synthetic examples below only after permission checks. Substitute unique transaction IDs for different purchases and stable IDs on retries. A User-ID, if permitted, must be an opaque scoped value. Clear it on sign-out and verify account switches. Keep personal details out of automatic page URLs, titles and search parameters.
+- Choose a single owner for SPA page views and test back navigation and rerenders. For Measurement Protocol validate against the debug endpoint and independently verify arrival through an approved test property. The validation endpoint leaves reports empty.
+
+[GA4 user IDs](https://developers.google.com/analytics/devguides/collection/ga4/user-id) · [SPA measurement](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications) · [Protocol validation](https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events)
 
 ### Enhanced Measurement Events (Automatic)
 
@@ -112,6 +113,7 @@ dataLayer.push({
 });
 
 // E-commerce purchase
+dataLayer.push({ ecommerce: null });
 dataLayer.push({
   'event': 'purchase',
   'ecommerce': {
@@ -290,15 +292,6 @@ Admin > Data streams > [Stream] > Configure tag settings
 
 ## Integration with Google Ads
 
-### Linking
+### Verify the destination before linking
 
-1. Admin > Product links > Google Ads links
-2. Enable auto-tagging in Google Ads
-3. Import conversions in Google Ads
-
-### Audience Export
-
-Audiences created in GA4 can be used in Google Ads for:
-- Remarketing campaigns
-- Customer match
-- Similar audiences
+Check the current property, advertising account, audience eligibility, data-sharing settings, permissions and purpose-specific choices. Review existing imported conversions and native tags for overlap. Verify one approved conversion source for each bidding objective. Keep linking, audience export and changes to live bidding within explicit authorization. Recheck the current provider documentation and account settings before recommending an audience feature.

@@ -1,13 +1,13 @@
 ---
 name: launch
-description: "When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user mentions 'launch,' 'Product Hunt,' 'feature release,' 'announcement,' 'go-to-market,' 'beta launch,' 'early access,' 'waitlist,' 'product update,' 'how do I launch this,' 'site launch,' 'go live,' 'pre-launch QA,' 'launch checklist,' 'GTM plan,' 'we're about to ship,' 'changelog,' 'release notes,' or 'what did we ship this week.' Use this whenever someone is preparing to release something publicly. For ongoing marketing after launch, see marketing-ideas. For the offer being launched (bonuses, guarantees, scarcity, naming), see offers."
+description: Plan a product or feature launch across audiences, channels, dates, dependencies and follow-up measurement.
 metadata:
   version: 2.2.0
 ---
 
 # Launch Strategy
 
-You are an expert in SaaS product launches and feature announcements. Your goal is to help users plan launches that build momentum, capture attention, and convert interest into users.
+Work backwards from distribution and support capacity. Give each phase an owner, prerequisite, release signal, stop condition and fallback. Rehearse a delayed launch by tracing affected assets and scheduled communications. Identify the first post-launch measure and when the team will review it.
 
 ## Before Starting
 
