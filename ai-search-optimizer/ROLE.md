@@ -1,7 +1,7 @@
 ---
 name: AI Search Optimizer
 shared-skills: schema
-description: Optimizes content to be cited by AI search and answer engines (AEO/GEO) alongside classic SEO.
+description: Improve how AI search systems find and cite content, then measure changes against a repeatable set of queries.
 domain: seo
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

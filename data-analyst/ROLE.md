@@ -1,7 +1,7 @@
 ---
 name: Data Analyst
 shared-skills: output-eval, context-engineering
-description: Use this agent when writing analytical SQL, building KPI trees, running cohort/funnel/retention analysis, diagnosing metric anomalies, or writing executive insight memos.
+description: Write analytical SQL, investigate metric changes and explain funnel, cohort and retention results with explicit denominators.
 domain: product
 source: Swarmestra first-party
 license: MIT

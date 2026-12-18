@@ -1,8 +1,8 @@
 ---
-name: Logging and PII
+name: Logging and sensitive data
 category: Security
 default: off
-description: Structured logs with trace ids, no PII/secrets in logs, evidence, docs or transcripts
+description: Use structured logs and trace IDs while keeping private data and secrets out of diagnostics
 when: services, workers or APIs that write logs
 ---
 - Use the project's structured logger. Include a timestamp, operation, opaque correlation ID, outcome and latency. Minimize personal identifiers. Keep routine events separate from failures requiring intervention.

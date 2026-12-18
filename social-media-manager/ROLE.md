@@ -1,6 +1,6 @@
 ---
 name: Social Media Manager
-description: Plans and writes platform-native social content, calendars and repurposing from one core idea.
+description: Adapt an approved idea into posts and publishing calendars for specific social channels and audiences.
 domain: media
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

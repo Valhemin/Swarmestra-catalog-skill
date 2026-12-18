@@ -1,7 +1,7 @@
 ---
 name: Mobile Developer
 shared-skills: context-engineering, spec-driven-dev, systematic-debugging, frontend-design, production-readiness, codebase-design, app-hardening, project-foundation, secure-implementation, test-case-planning, idea-to-app, release-readiness, product-telemetry
-description: Use this agent when building, optimizing, or debugging iOS, Android, React Native / Expo, or Flutter mobile applications.
+description: Build, optimize and troubleshoot iOS, Android, React Native, Expo and Flutter applications on supported devices.
 domain: tech
 source: Swarmestra first-party
 license: MIT

@@ -78,20 +78,7 @@ We'll know this is true when [metrics].
 
 ## Sample Size
 
-### Quick Reference
-
-| Baseline | 10% Lift | 20% Lift | 50% Lift |
-|----------|----------|----------|----------|
-| 1% | 150k/variant | 39k/variant | 6k/variant |
-| 3% | 47k/variant | 12k/variant | 2k/variant |
-| 5% | 27k/variant | 7k/variant | 1.2k/variant |
-| 10% | 12k/variant | 3k/variant | 550/variant |
-
-**Calculators:**
-- [Evan Miller's](https://www.evanmiller.org/ab-testing/sample-size.html)
-- [Optimizely's](https://www.optimizely.com/sample-size-calculator/)
-
-**For detailed sample size tables and duration calculations**: See [references/sample-size-guide.md](references/sample-size-guide.md)
+Specify the baseline, minimum detectable effect, allocation, significance level, power and analysis method before sampling. Use the [sample size and duration guide](references/sample-size-guide.md) for a reproducible calculation. Report units per arm and the time needed to observe the outcome. Check feasibility against actual eligible traffic. Use a design-specific method for sequential, clustered or unequal allocation experiments.
 
 ---
 
@@ -108,7 +95,7 @@ We'll know this is true when [metrics].
 
 ### Guardrail Metrics
 - Things that shouldn't get worse
-- Stop test if significantly negative
+- Apply the predefined harm threshold and safety stop procedure. Preserve evidence when stopping early.
 
 ### Example: Pricing Page Test
 - **Primary**: Plan selection rate
@@ -186,7 +173,7 @@ We'll know this is true when [metrics].
 - Add traffic from new sources
 
 ### The Peeking Problem
-Looking at results before reaching sample size and stopping early leads to false positives and wrong decisions. Pre-commit to sample size and trust the process.
+Monitor safety and data quality throughout. Use the planned analysis time for a fixed-horizon test. Early efficacy decisions require a prespecified sequential design. Record any safety stop and limit conclusions accordingly.
 
 ---
 
@@ -204,7 +191,7 @@ These distinctions follow the [American Statistical Association's p-value statem
 
 1. **Reach sample size?** If not, result is preliminary
 2. **Statistically significant?** Check confidence intervals
-3. **Effect size meaningful?** Compare to MDE, project impact
+3. **Effect size meaningful?** Compare the interval with the business decision threshold, costs and risk
 4. **Secondary metrics consistent?** Support the primary?
 5. **Guardrail concerns?** Anything get worse?
 6. **Segment differences?** Mobile vs. desktop? New vs. returning?
@@ -275,17 +262,9 @@ Score each hypothesis 1-10 on three dimensions:
 
 Run highest-scoring experiments first. Re-score monthly as context changes.
 
-### Experiment Velocity
+### Experiment performance
 
-Track your experimentation rate as a leading indicator of growth:
-
-| Metric | Target |
-|--------|--------|
-| Experiments launched per month | 4-8 for most teams |
-| Win rate | 20-30% is common for mature programs (sustained higher rates may indicate conservative hypotheses) |
-| Average test duration | 2-4 weeks |
-| Backlog depth | 20+ hypotheses queued |
-| Cumulative lift | Compound gains from all winners |
+Track decision time, invalid experiments, eligible exposure, guardrail breaches and results that held up after rollout. Choose review intervals from the planned sample, exposure patterns and the time it takes for outcomes to settle. Compare cohorts under consistent definitions. When changes overlap, measure their combined effect against a suitable comparison group before attributing cumulative gains.
 
 ### The Experiment Playbook
 
@@ -307,17 +286,9 @@ When a test wins, don't just implement it — document the pattern:
 
 Over time, your playbook becomes a library of proven growth patterns specific to your product and audience.
 
-### Experiment Cadence
+### Experiment cadence
 
-**Weekly (30 min)**: Review running experiments for technical issues and guardrail metrics. Don't call winners early — but do stop tests where guardrails are significantly negative.
-
-**Bi-weekly**: Conclude completed experiments. Analyze results, update playbook, launch next experiment from backlog.
-
-**Monthly (1 hour)**: Review experiment velocity, win rate, cumulative lift. Replenish hypothesis backlog. Re-prioritize with ICE.
-
-**Quarterly**: Audit the playbook. Which patterns have been applied broadly? Which winning patterns haven't been scaled yet? What areas of the funnel are under-tested?
-
----
+Monitor assignment, logging and safety throughout the run. Make efficacy decisions at the planned analysis points. Review completed tests, including losses and inconclusive results, before prioritizing a follow-up.
 
 ## Common Mistakes
 

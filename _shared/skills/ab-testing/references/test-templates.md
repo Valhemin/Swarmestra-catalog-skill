@@ -78,9 +78,9 @@ We'll know this is true when [metrics].
 - [Other relevant segments]
 
 ## Success Criteria
-- Winner: [Primary metric improves by X% with 95% confidence]
-- Loser: [Primary metric decreases significantly]
-- Inconclusive: [What we'll do if no significant result]
+- Adopt: [Planned benefit threshold, uncertainty criterion and guardrail limits]
+- Hold: [Evidence of harm, allocation mismatch or incomplete outcome data]
+- Inconclusive: [Decision if the interval includes meaningful benefit and harm]
 
 ## Pre-Launch Checklist
 - [ ] Hypothesis documented and reviewed
@@ -127,7 +127,9 @@ We'll know this is true when [metrics].
 | Control | X% | [X%, Y%] | — |
 | Variant | X% | [X%, Y%] | +X% |
 
-**Statistical significance**: p = X.XX (95% = sig / not sig)
+**Assignment check**: [Planned split, observed counts, exclusions and data quality]
+**Treatment effect**: [Absolute difference and interval for the difference, relative change where defined]
+**Inference**: [Planned analysis, stopping point, significance level, adjusted p-value if applicable]
 **Practical significance**: [Is this lift meaningful for the business?]
 
 ### Secondary Metrics

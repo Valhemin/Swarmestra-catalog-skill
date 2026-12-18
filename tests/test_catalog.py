@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -37,6 +38,28 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1 if fails else 0, output)
         return output
 
+    def test_export_rejects_stale_catalog_and_cleans_up_after_copy_failure(self):
+        with tempfile.TemporaryDirectory() as parent:
+            destination = Path(parent) / "project"
+            cmd = [sys.executable, "-I", "scripts/export.py", "codex", "ai-engineer", str(destination)]
+            self.skill.write_text(self.skill.read_text().replace("Forecast demand", "Predict demand"))
+            stale = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, timeout=15)
+            self.assertEqual(stale.returncode, 2)
+            self.assertIn("stale index.json", stale.stderr)
+            self.assertFalse(destination.exists())
+
+            self.cli("index")
+            shutil.copy(ROOT / "LICENSE", self.root)
+            missing = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, timeout=15)
+            self.assertEqual(missing.returncode, 2)
+            self.assertIn("SOURCES.md", missing.stderr)
+            self.assertFalse(destination.exists())
+
+            shutil.copy(ROOT / "SOURCES.md", self.root)
+            subprocess.run(cmd, cwd=self.root, capture_output=True, check=True, timeout=15)
+            guide = destination / ".agents/skills/forecast/SKILL.md"
+            self.assertIn("Predict demand", guide.read_text())
+
     def test_discover_local_and_shared_from_index(self):
         self.cli("check")
         data = json.loads(self.index.read_text())
@@ -51,6 +74,32 @@ class CatalogTest(unittest.TestCase):
         for names in roles.values():
             for name in names:
                 self.assertTrue(data["skills"][name].strip())
+
+    def test_role_discovery_matches_the_installed_metadata(self):
+        data = json.loads(self.index.read_text())
+        role = next(r for r in data["roles"] if r["id"] == "ai-engineer")
+        src = (self.root / "ai-engineer/ROLE.md").read_text()
+        for key in ("name", "description", "model-tier", "domain"):
+            self.assertIn(f"{key}: {role[key]}\n", src)
+        changed = src.replace(role["description"], "Evaluate retrieval with representative queries.")
+        (self.root / "ai-engineer/ROLE.md").write_text(changed)
+        self.assertIn("stale", self.cli("check", fails=True))
+
+    def test_refuse_ambiguous_roles_rules_and_invalid_tiers(self):
+        role = self.root / "debugger/ROLE.md"
+        rule = self.root / "_rules/test-strategy.md"
+        for path, key, value, reason in (
+            (role, "name", "AI   engineer", "duplicate display name"),
+            (rule, "name", "security BASICS", "duplicate display name"),
+            (role, "model-tier", "maximal", "model-tier"),
+        ):
+            with self.subTest(path=path, key=key):
+                source = path.read_text()
+                path.write_text(re.sub(f"^{key}: .*", f"{key}: {value}", source, flags=re.M))
+                try:
+                    self.assertIn(reason, self.cli("index", fails=True))
+                finally:
+                    path.write_text(source)
 
     def test_read_only_check_and_idempotent_regeneration(self):
         before = self.index.read_bytes()
@@ -216,9 +265,23 @@ class ProductionCatalogTest(unittest.TestCase):
             self.assertTrue(marker.is_file(), "the self-test removed the user's cache")
             self.assertEqual(marker.read_text(), "previously downloaded")
 
+    def test_experiment_plan_example_is_reproducible(self):
+        skill = ROOT / "_shared/skills/ab-testing"
+        guide = (skill / "references/sample-size-guide.md").read_text(encoding="utf-8")
+        example = guide.split("```python\n", 1)[1].split("```", 1)[0]
+        result = subprocess.run([sys.executable, "-I", "-c", example], text=True, capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "8158")
+        self.assertIn("8,158 units per arm", guide)
+        self.assertIn("16,316 total", guide)
+        self.assertIn("references/sample-size-guide.md", (skill / "SKILL.md").read_text(encoding="utf-8"))
+
     def test_engineering_workflows_reach_the_roles_that_apply_them(self):
         developers = {"frontend-developer", "backend-developer", "fullstack-developer", "mobile-developer"}
         workflows = {
+            "ab-testing": {"ab-test-analyst", "marketing-analyst", "ads-specialist", "email-marketer",
+                           "product-marketer", "growth-marketer", "cro-specialist"},
+            "schema": {"seo-structure-architect", "seo-specialist"},
             "product-telemetry": developers | {"marketing-analyst", "product-manager", "qa-expert",
                                                  "test-automator", "sre-engineer", "devops-engineer",
                                                  "release-manager", "ai-engineer", "data-engineer"},
@@ -280,8 +343,10 @@ class ProductionCatalogTest(unittest.TestCase):
         routes = links("AGENTS.md")
         self.assertIn("index.json", routes)
         for entry in (routes, links("README.md"), links("README.vi.md")):
+            self.assertIn("scripts/export.py", entry)
             self.assertIn("_shared/skills/idea-to-app/SKILL.md", entry)
             self.assertIn("_shared/skills/idea-to-app/references/booking.md", entry)
+            self.assertIn("_shared/skills/idea-to-app/references/product-validation.md", entry)
             self.assertIn("_shared/skills/product-telemetry/SKILL.md", entry)
             self.assertIn("_shared/skills/product-telemetry/references/verification.md", entry)
             self.assertIn("_shared/skills/product-telemetry/references/operations.md", entry)
@@ -305,6 +370,82 @@ class ProductionCatalogTest(unittest.TestCase):
                 for link in links:
                     if not link.startswith(("https://", "#")):
                         self.assertTrue((ROOT / link.partition("#")[0]).exists(), link)
+
+
+class ClientExportTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.index = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
+
+    def export(self, client, role, destination, *options, fails=False):
+        command = [sys.executable, "-I", "scripts/export.py", client, role, str(destination), *options]
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 2 if fails else 0, result.stderr)
+        return result.stderr
+
+    def test_client_entry_points_include_the_role_rules_and_installed_resources(self):
+        layouts = {
+            "codex": ("AGENTS.md", ".agents/skills"),
+            "claude": ("CLAUDE.md", ".claude/skills"),
+            "gemini": ("GEMINI.md", ".gemini/skills"),
+            "copilot": (".github/copilot-instructions.md", ".github/skills"),
+            "cursor": ("AGENTS.md", ".cursor/skills"),
+            "opencode": ("AGENTS.md", ".opencode/skills"),
+            "antigravity": ("GEMINI.md", ".agents/skills"),
+        }
+        role = next(row for row in self.index["roles"] if row["id"] == "architect-reviewer")
+        prompt = (ROOT / role["id"] / "ROLE.md").read_text().split("---", 2)[2].strip()
+        manual = "improve-codebase-architecture"
+        for client, (entry, skills) in layouts.items():
+            with self.subTest(client=client):
+                dest = self.root / client
+                self.export(client, role["id"], dest, "--rule", "stack-react")
+                text = (dest / entry).read_text(encoding="utf-8")
+                self.assertIn(prompt, text)
+                for rule in self.index["rules"]:
+                    heading = "## " + rule["name"] + "\n"
+                    enabled = rule["default"] == "on" or rule["id"] == "stack-react"
+                    self.assertEqual(text.count(heading), int(enabled), rule["id"])
+                installed = dest / skills
+                expected = set(role["skills"])
+                if client in ("claude", "codex", "cursor", "opencode"):
+                    self.assertFalse((dest / ".swarmestra/manual" / manual).exists())
+                    self.assertIn("disable-model-invocation: true", (installed / manual / "SKILL.md").read_text())
+                    self.assertIn("allow_implicit_invocation: false",
+                                  (installed / manual / "agents/openai.yaml").read_text())
+                else:
+                    expected.remove(manual)
+                    path = f".swarmestra/manual/{manual}/SKILL.md"
+                    self.assertIn(path, text)
+                    self.assertTrue((dest / path).is_file())
+                    self.assertTrue((dest / path).with_name("HTML-REPORT.md").is_file())
+                    self.assertFalse((installed / manual).exists())
+                self.assertEqual({p.name for p in installed.iterdir()}, expected)
+                for name in expected:
+                    owner = "_shared" if name in self.index["shared"] else role["id"]
+                    original = ROOT / owner / "skills" / name
+                    for path in original.rglob("*"):
+                        if path.is_file():
+                            copy = installed / name / path.relative_to(original)
+                            self.assertEqual(copy.read_bytes(), path.read_bytes(), str(copy))
+                for filename in ("LICENSE", "SOURCES.md"):
+                    self.assertEqual((dest / ".swarmestra" / filename).read_bytes(), (ROOT / filename).read_bytes())
+
+    def test_export_preserves_existing_work_and_validates_selection(self):
+        dest = self.root / "my project"
+        self.export("codex", "unknown-role", dest, fails=True)
+        self.export("codex", "fullstack-developer", dest, "--rule", "unknown-rule", fails=True)
+        self.assertFalse(dest.exists())
+        self.export("codex", "fullstack-developer", dest)
+        guide = dest / ".agents/skills/idea-to-app/references/product-validation.md"
+        self.assertTrue(guide.is_file())
+        entry = dest / "AGENTS.md"
+        entry.write_text("My project instructions")
+        self.export("codex", "debugger", dest, fails=True)
+        self.assertEqual(entry.read_text(), "My project instructions")
+        self.assertTrue(guide.is_file())
 
 
 class TrackingTest(unittest.TestCase):
@@ -653,6 +794,32 @@ class BehaviorEvidenceTest(unittest.TestCase):
 
     def test_accepts_complete_reviewed_pair(self):
         self.assertIn("passed=2", self.evaluate(self.rows, 0))
+
+    def test_trial_evidence_must_be_distinct_even_through_a_hard_link(self):
+        positive, negative = self.rows
+        original = self.root / positive["evidence"]
+        alias = self.root / "same-trace.txt"
+        os.link(original, alias)
+        for name in (original.name, alias.name):
+            with self.subTest(name=name):
+                output = self.evaluate([positive, dict(negative, evidence=name)], 1)
+                self.assertIn("reused evidence", output)
+
+    def test_repeated_trials_require_their_own_evidence(self):
+        rows = list(self.rows)
+        for row in self.rows:
+            second = self.root / ("second-" + row["evidence"])
+            second.write_text(json.dumps({"trial": 2, "request": row["prompt"]}))
+            rows.append(dict(row, trial=2, evidence=second.name))
+        self.assertIn("passed=4", self.evaluate(rows, 0, "--trials", "2"))
+        rows[-1]["evidence"] = rows[1]["evidence"]
+        self.assertIn("reused evidence", self.evaluate(rows, 1, "--trials", "2"))
+
+    def test_evidence_paths_must_be_relative(self):
+        positive, negative = self.rows
+        absolute = str(self.root / positive["evidence"])
+        output = self.evaluate([dict(positive, evidence=absolute), negative], 1)
+        self.assertIn("relative", output)
 
     def test_routing_errors_are_independent_of_grades(self):
         positive, negative = self.rows

@@ -1,7 +1,7 @@
 ---
 name: Localization Specialist
 shared-skills: output-eval, anti-slop
-description: Use this agent when localizing UI copy, docs, or marketing into multiple languages, managing i18n keys/glossaries, or checking pluralization, RTL, and locale formatting.
+description: Localize interfaces, documentation and campaigns. Verify terminology, plural forms, right-to-left layouts and locale-specific formatting.
 domain: product
 source: Swarmestra first-party
 license: MIT

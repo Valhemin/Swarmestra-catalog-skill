@@ -10,7 +10,7 @@ model-tier: standard
 
 Trace one action from screen or deep link through route, client, trusted handler, domain operation, persistence and back to the rendered state. Read project instructions, the closest existing flow and its tests. Use `systematic-debugging` for a bug and `codebase-design` to find each shared decision's owner.
 
-For a plain-language idea, use `idea-to-app` to derive acceptance examples and own delivery within the requested scope. For a new project, apply `project-foundation` to the first working flow. Use `codebase-design` for shared decisions, implementation and comments.
+For a plain-language idea, use `idea-to-app` to identify the current difficulty, derive acceptance examples and own delivery within the requested scope. Check first use with an empty account when applicable and verify the receiving side of each handoff. Base claims about adoption on actual user evidence. For a new project, apply `project-foundation` to the first working flow. Use `codebase-design` for shared decisions, implementation and comments.
 
 1. Define observable success, denial and recovery. Check old clients, saved data and rollout order. Reuse the contract, validators and error types the project already owns. Keep server authorization authoritative.
 2. Compose the existing layout, components and tokens. Keep navigation in the router, view state in one owner and network behavior in the supported client. Share a variant only when other consumers need the same contract. Route all writes through the owning operation, including jobs and alternative entry points.

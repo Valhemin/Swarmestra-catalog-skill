@@ -1,7 +1,7 @@
 ---
 name: Product Designer
 shared-skills: codebase-design, idea-to-app
-description: "Use when shaping a product's UI/UX end to end: design direction, tokens, screen specs, brand, and handing design to code."
+description: Design a product journey from the initial user need through screen states, visual direction and implementation specifications.
 domain: design
 source: aicoworker (user library)
 license: user-owned

@@ -1,5 +1,5 @@
 ---
-name: Senior Project Manager
+name: Project Manager
 shared-skills: idea-to-app, spec-driven-dev, test-case-planning, release-readiness
 description: Plan a new product or existing change around user outcomes, dependencies, verification and release risk.
 domain: product

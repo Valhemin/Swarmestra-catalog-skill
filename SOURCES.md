@@ -36,6 +36,20 @@ Swarmestra duy trì các rule chung, công cụ tạo và kiểm tra catalog, da
 - **Tìm kiếm và đo lường.** Kiểm tra tính nhất quán của nội dung hiển thị, dữ liệu cấu trúc và sự kiện thực tế. [Google Search AI](https://developers.google.com/search/docs/appearance/ai-features) · [Chính sách dữ liệu cấu trúc](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) · [Google Tag Manager](https://developers.google.com/tag-platform/tag-manager/datalayer)
 - **Xác thực và nhất quán dữ liệu.** Áp dụng kiểm tra token theo dịch vụ đích, lưu sự kiện cùng giao dịch và đối chiếu định danh đơn hàng. [MCP Authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) · [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [GA4 Transaction IDs](https://support.google.com/analytics/answer/12313109?hl=en)
 
+## Cách các công cụ AI nhận hướng dẫn dự án
+
+Đối chiếu đường dẫn tệp của từng công cụ khi xuất vai trò. Với kỹ năng chỉ gọi theo yêu cầu, kiểm tra cách công cụ xử lý `disable-model-invocation` hoặc `allow_implicit_invocation`. Nếu chưa xác định được cách giới hạn quyền gọi, đặt tài liệu bên ngoài thư mục tự động nạp.
+
+| Công cụ | Hướng dẫn dự án | Kỹ năng |
+|---|---|---|
+| Codex | [AGENTS.md](https://developers.openai.com/codex/guides/agents-md) | [Agent Skills](https://developers.openai.com/codex/skills) |
+| Claude Code | [CLAUDE.md](https://code.claude.com/docs/en/memory.md) | [Skills](https://code.claude.com/docs/en/skills.md) |
+| Gemini CLI | [GEMINI.md](https://geminicli.com/docs/cli/gemini-md/) | [Agent Skills](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot | [Repository instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) | [Agent Skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) |
+| Cursor | [Rules](https://cursor.com/docs/context/rules) | [Skills](https://cursor.com/docs/context/skills) |
+| OpenCode | [Instructions](https://opencode.ai/docs/rules) | [Skills](https://opencode.ai/docs/skills) |
+| Antigravity | [Rules](https://antigravity.google/docs/rules-workflows/) | [Skills](https://antigravity.google/docs/skills/) |
+
 ## Kiến trúc, kiểm thử và bảo vệ ứng dụng
 
 - **Độ sâu review theo rủi ro.** Một thay đổi nhỏ về quyền hoặc cache có thể ảnh hưởng nhiều người dùng. Chọn đường chạy và bằng chứng cần kiểm tra theo tác động thực tế. [GitHub Copilot Day, đăng lúc 06:34 ngày 18/12/2026 giờ Việt Nam](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/) · [Google Engineering Practices](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
@@ -48,6 +62,10 @@ Swarmestra duy trì các rule chung, công cụ tạo và kiểm tra catalog, da
 - **Gói phát hành.** Đối chiếu cấu hình IPC, danh tính bên ký, tính toàn vẹn của gói, nguồn cập nhật và tín hiệu xác thực trên thiết bị theo nền tảng. [Electron](https://www.electronjs.org/docs/latest/tutorial/security) · [ASAR integrity](https://www.electronjs.org/docs/latest/tutorial/asar-integrity) · [Ký ứng dụng](https://www.electronjs.org/docs/latest/tutorial/code-signing) · [Play Integrity](https://developer.android.com/google/play/integrity/overview) · [Apple App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) · [TUF](https://theupdateframework.io/docs/overview/)
 
 ## Từ khởi tạo đến phát hành
+
+- **Nội dung tìm kiếm.** Viết theo nhu cầu của người đọc, đối chiếu tiêu đề với nội dung chính và kiểm tra cách trang xuất hiện trong kết quả tìm kiếm. [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) · [Google về tiêu đề trong kết quả tìm kiếm](https://developers.google.com/search/docs/appearance/title-link)
+
+- **Hiệu quả của sản phẩm.** Quan sát cách người dùng hoàn thành một nhiệm vụ cụ thể. Đối chiếu kết quả với cách làm trước đây, tính cả phần việc phát sinh cho người tiếp nhận. [GOV.UK về kiểm thử với người dùng](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) · [GOV.UK về đo lường hiệu quả dịch vụ](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
 
 - **Từ ý tưởng đến nghiệm thu.** Lấy mục tiêu của người dùng làm căn cứ chọn hành vi cần kiểm chứng. Chạy từng luồng qua giao diện thật, ghi nhận giới hạn của công cụ và giữ phần cần con người đánh giá riêng. [GOV.UK về tiêu chí chấp nhận](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) · [Anthropic về kiểm tra từng tính năng](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Playwright về phạm vi kiểm tra tự động](https://playwright.dev/docs/accessibility-testing)
 - **Khởi tạo dự án.** Làm một luồng hoàn chỉnh, kiểm tra cách chạy từ môi trường sạch và tự động hóa bước xác minh. [Anthropic về cách tổ chức phiên phát triển](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Martin Fowler về tích hợp liên tục](https://martinfowler.com/articles/continuousIntegration.html)

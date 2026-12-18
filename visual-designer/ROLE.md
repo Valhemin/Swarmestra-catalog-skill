@@ -1,6 +1,6 @@
 ---
 name: Visual Designer
-description: "Visual designer for posters, brand assets and static art: design philosophy first, then museum-quality execution; applies brand guidelines."
+description: Create static artwork, posters and campaign visuals using the approved brand, composition and export requirements.
 domain: media
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT

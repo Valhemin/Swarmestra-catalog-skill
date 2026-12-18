@@ -1,6 +1,6 @@
 ---
 name: UX Researcher
-description: Use when planning research, synthesizing findings, mapping user journeys, or setting UX strategy and priorities.
+description: Plan usability research, synthesize observations, map user journeys and prioritize product questions.
 domain: design
 source: https://github.com/cuellarfr/design-skills @ 7e25e66e87f64f9d3dea22198f9e29937e7c48f5
 license: MIT

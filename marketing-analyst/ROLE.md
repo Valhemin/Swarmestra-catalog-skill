@@ -1,7 +1,7 @@
 ---
 name: Marketing Analyst
-shared-skills: product-telemetry
-description: "Marketing analytics: tracking plans, attribution, conversion tracking and experiment readouts."
+shared-skills: product-telemetry, ab-testing
+description: Plan campaign tracking, compare attribution sources, reconcile conversions and interpret controlled experiments.
 domain: marketing
 source: https://github.com/coreyhaines31/marketingskills @ e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b
 license: MIT
